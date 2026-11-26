@@ -51,20 +51,54 @@ jobs:
           python -m pip install -U pip
           python -m pip install -c constraints.txt -r requirements.txt
 
+      - name: Preflight — verify listed ledger test paths exist
+        run: |
+          set -euo pipefail
+          missing=0
+          paths=(
+            tests/programs/test_claims.py
+            tests/programs/test_evidence.py
+            tests/programs/test_claim_evidence_integration.py
+            tests/programs/test_verification_domain.py
+            tests/programs/test_verifier_context.py
+            tests/programs/test_independence.py
+            tests/programs/test_verification_decision.py
+            tests/programs/test_verification_integration.py
+            tests/programs/test_architect_citations.py
+            tests/programs/test_verification_hardening.py
+            tests/api/test_claims_api.py
+            tests/programs/test_program_store.py
+            tests/programs/test_seat_store.py
+            tests/programs/test_attempt_store.py
+            tests/programs/test_concurrency.py
+          )
+          for path in "${paths[@]}"; do
+            if [[ ! -f "$path" ]]; then
+              echo "::error file=${path}::ledger-regression listed test path is missing: ${path}"
+              missing=1
+            else
+              echo "ok ${path}"
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            echo "Preflight failed: one or more listed ledger test paths are missing."
+            exit 1
+          fi
+
       - name: Claim ledger and verification suite
         run: |
           set -euo pipefail
           python -m pytest -q -p no:cacheprovider \
             tests/programs/test_claims.py \
             tests/programs/test_evidence.py \
-            tests/programs/test_f4_claim_evidence_integration.py \
+            tests/programs/test_claim_evidence_integration.py \
             tests/programs/test_verification_domain.py \
             tests/programs/test_verifier_context.py \
             tests/programs/test_independence.py \
             tests/programs/test_verification_decision.py \
-            tests/programs/test_f4_verification_integration.py \
-            tests/programs/test_f4_architect_citations.py \
-            tests/programs/test_f4_5_hardening.py \
+            tests/programs/test_verification_integration.py \
+            tests/programs/test_architect_citations.py \
+            tests/programs/test_verification_hardening.py \
             tests/api/test_claims_api.py \
             --junitxml=ledger-${{ matrix.job_group }}-junit.xml
 
