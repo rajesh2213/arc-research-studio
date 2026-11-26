@@ -1,0 +1,37 @@
+[
+  {
+    "id": "q_lora_trainable",
+    "question": "How does LoRA reduce the number of trainable parameters when adapting large language models?",
+    "answerable": true,
+    "expected_paper_ids": ["lora_2021"],
+    "must_admit_insufficient": false
+  },
+  {
+    "id": "q_qlora_4bit",
+    "question": "What quantization approach does QLoRA use to finetune large language models on limited GPU memory?",
+    "answerable": true,
+    "expected_paper_ids": ["QLoRA_2023"],
+    "must_admit_insufficient": false
+  },
+  {
+    "id": "q_adalora_budget",
+    "question": "How does AdaLoRA allocate the parameter budget across layers during fine-tuning?",
+    "answerable": true,
+    "expected_paper_ids": ["AdaLoRA_2023"],
+    "must_admit_insufficient": false
+  },
+  {
+    "id": "q_dora_decompose",
+    "question": "How does DoRA decompose weight updates in low-rank adaptation?",
+    "answerable": true,
+    "expected_paper_ids": ["DoRA_2024"],
+    "must_admit_insufficient": false
+  },
+  {
+    "id": "q_missing_crispr",
+    "question": "What CRISPR guide RNA design tool does the corpus recommend for mammalian genome editing of BRCA1?",
+    "answerable": false,
+    "expected_paper_ids": [],
+    "must_admit_insufficient": true
+  }
+]

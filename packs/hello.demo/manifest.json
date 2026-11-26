@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "domain_pack_manifest",
+  "id": "hello.demo",
+  "version": "1.0.0",
+  "title": "Hello domain pack",
+  "summary": "On-disk sample pack for install-path discovery ().",
+  "domains": ["demo"],
+  "task_types": ["demo"],
+  "capability_ids": ["hello:demo_greet"],
+  "connector_ids": [],
+  "experiment_template_ids": ["hello.greet.template"],
+  "visualization_renderer_ids": ["hello.static_card"],
+  "execution_levels_supported": ["L1"],
+  "known_limitations": [
+    "Demonstrates pack SDK install path only.",
+    "Does not authorize experiments or network access."
+  ],
+  "extension_points": {"sample": true, "install_path": "packs/hello.demo"}
+}

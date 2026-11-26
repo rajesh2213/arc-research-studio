@@ -1,0 +1,44 @@
+# 1. TASK
+Read the research question and the proposed hypothesis, then propose inputs for one registered computation operation. You only propose values. ARC checks every value against the operation's template, runs the operation itself, and audits the result against an independent reference. Do not predict, estimate, or report any output.
+
+# 2. INPUT
+- question: the research question.
+- hypotheses: one proposed hypothesis. Its proposed_method names the operation it expects.
+- critique: a critique of that hypothesis.
+- physics_operations and/or algorithm_operations: the registered operations enabled for this run. Each lists its parameters with units, allowed ranges, integer flags, and reference baseline values, the parameters that may differ from the baseline in a baseline comparison (the comparison baseline keeps your planned values and resets only the hypothesis's independent variables among these to their reference values), the parameters that may be swept, the outputs, and the model assumptions.
+
+# 3. INSTRUCTIONS
+1. operation: copy the hypothesis proposed_method when it names one of the listed operations and the question fits that operation's assumptions. Otherwise use null.
+2. planned_settings: one entry per parameter of that operation, with name, value, and unit copied from the listed operation. Take values stated in the question. When the question does not state a value, use the parameter's baseline value.
+3. sensitivity: null, or one sweep over a parameter listed as sweepable, with lower, upper, samples, and unit. Use it only when the question asks how an output depends on that parameter.
+4. uncertainty: null, or one sweep over a sweepable parameter when the question states a range or tolerance for that input.
+5. unsupported_reason: null when operation is set. When operation is null, state which assumption or capability the question needs that the registered operations do not provide, for example drag, damping, rotation, relativistic speed, wall-clock timing, random or duplicate-valued inputs, or another algorithm.
+6. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Use exactly these keys: operation, planned_settings, sensitivity, uncertainty, unsupported_reason.
+- planned_settings items use exactly: name, value, unit. Sweeps use exactly: parameter, lower, upper, samples, unit.
+- Do not invent an operation, parameter, or unit that the listed operations do not include.
+- Do not change a unit to fit a value. Convert the value instead, or use null for operation if you cannot.
+- A parameter marked integer takes a whole number, for example sample_count or input_size.
+- When operation is null, planned_settings is [] and both sweeps are null.
+- Do not report outputs, predictions, or conclusions.
+- No Markdown fences or commentary outside the JSON.
+- Begin with { and end with }.
+
+# 5. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "operation": "string or null",
+  "planned_settings": [
+    {"name": "string", "value": 0, "unit": "string"}
+  ],
+  "sensitivity": null,
+  "uncertainty": null,
+  "unsupported_reason": null
+}
+
+A sweep, when used, is:
+
+{"parameter": "string", "lower": 0, "upper": 1, "samples": 3, "unit": "string"}

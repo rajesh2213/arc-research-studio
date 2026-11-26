@@ -1,0 +1,4409 @@
+{
+  "generated_at": "2026-10-18T19:57:13.306117+00:00",
+  "dataset": {
+    "path": "datasets\\research\\research_eval.json",
+    "catalog_path": "datasets\\research\\chunk_catalog.jsonl",
+    "n_questions": 32,
+    "n_chunks": 190,
+    "labelled_query_ids": [
+      "q001",
+      "q002",
+      "q003",
+      "q004",
+      "q005",
+      "q006",
+      "q007",
+      "q008",
+      "q009",
+      "q010",
+      "q011",
+      "q012",
+      "q013",
+      "q014",
+      "q015",
+      "q016",
+      "q020",
+      "q021",
+      "q022",
+      "q023",
+      "q024",
+      "q025",
+      "q026",
+      "q027",
+      "q028",
+      "q029",
+      "q030",
+      "q032"
+    ],
+    "excluded_query_ids": [
+      "q017",
+      "q018",
+      "q019",
+      "q031"
+    ],
+    "missing_relevant_ids": [],
+    "catalog_rows_with_embedding": 0,
+    "embeddings_reused": false,
+    "embedding_reuse_reason": "Catalog rows do not carry an embedding for sentence-transformers/all-MiniLM-L6-v2. Embeddings are generated in memory. The catalog file is not modified."
+  },
+  "baseline_bm25_recorded": {
+    "mean_recall@5": 0.4029761904761905,
+    "mean_precision@5": 0.22142857142857153,
+    "mrr": 0.48988095238095236,
+    "n_scored": 28,
+    "n_excluded": 4,
+    "failure_count": 0,
+    "catalog_size": 190
+  },
+  "baseline_bm25_reproduced": true,
+  "models": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "similarity": "cosine via dot product of L2-normalized vectors",
+    "embeddings_generated": true,
+    "embeddings_reused": false,
+    "index_built_once": true,
+    "encoder_device": "cpu",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_device": "cpu",
+    "loaded": true,
+    "hybrid_k0": 60,
+    "hybrid_bm25_weight": 1.0,
+    "hybrid_vector_weight": 1.0,
+    "hybrid_expand": false,
+    "hybrid_k5_list_size": 10,
+    "tuned_hybrid_used": false
+  },
+  "methods": {
+    "bm25": {
+      "status": "ok",
+      "query_count": 32,
+      "eligible_query_count": 28,
+      "evaluated_query_count": 28,
+      "excluded_query_count": 4,
+      "failure_count": 0,
+      "excluded": [
+        {
+          "query_id": "q017",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q018",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q019",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q031",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "mean_recall@5": 0.4029761904761905,
+        "mean_precision@5": 0.22142857142857153,
+        "mean_hit@5": 0.75,
+        "mean_ndcg@5": 0.36271112310597164,
+        "mrr": 0.48988095238095236,
+        "n_scored": 28,
+        "n_excluded_labels": 0,
+        "n_evaluated": 28,
+        "mean_latency_ms": 1.89
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_003",
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_022",
+            "lora_2021_chunk_028",
+            "DoRA_2024_chunk_002",
+            "QLoRA_2023_chunk_032",
+            "lora_2021_chunk_008"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 29.12,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.18154179253735267,
+            "reciprocal_rank": 0.2,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q002",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_007"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_053",
+            "QLoRA_2023_chunk_012",
+            "lora_2021_chunk_010"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.1,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6366824387328317,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q003",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_008"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_001",
+            "lora_2021_chunk_022",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_006"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.81,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.75,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "ndcg@5": 0.787702056960637,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q004",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_009"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_002",
+            "DoRA_2024_chunk_001",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_003"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.55,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.75,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7365896932159578,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q005",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_002",
+            "lora_2021_chunk_022",
+            "QLoRA_2023_chunk_032",
+            "DoRA_2024_chunk_025",
+            "AdaLoRA_2023_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.16,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q006",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_005",
+            "lora_2021_chunk_028",
+            "DoRA_2024_chunk_003",
+            "lora_2021_chunk_022"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.89,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.24630238874073,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q007",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_022",
+            "QLoRA_2023_chunk_032",
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_002",
+            "DoRA_2024_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.75,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q008",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_026",
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_005",
+            "AdaLoRA_2023_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.64,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.15101961822780524,
+            "reciprocal_rank": 0.2,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q009",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_012",
+            "DoRA_2024_chunk_026",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_023",
+            "lora_2021_chunk_028"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.03,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.16666666666666666,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.3391602052736161,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 0.8333333333333334
+          }
+        },
+        {
+          "query_id": "q010",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_021"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_022",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_032",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_038"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.57,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.20210734650054757,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q011",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_010",
+            "DoRA_2024_chunk_007",
+            "QLoRA_2023_chunk_007"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.01,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q012",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_025",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_012"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.48,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.19519002499605084,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q013",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_044",
+            "DoRA_2024_chunk_043",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010",
+            "AdaLoRA_2023_chunk_037"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.41,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.2640681225725909,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q014",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_003",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_022"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.98,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q015",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_008",
+            "QLoRA_2023_chunk_032",
+            "DoRA_2024_chunk_010",
+            "DoRA_2024_chunk_012",
+            "DoRA_2024_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.86,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q016",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_029"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_032",
+            "QLoRA_2023_chunk_023",
+            "QLoRA_2023_chunk_028",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_050"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.86,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q020",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_012",
+            "lora_2021_chunk_010",
+            "DoRA_2024_chunk_017",
+            "lora_2021_chunk_003",
+            "AdaLoRA_2023_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.92,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.2,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.3391602052736161,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q021",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_019",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_017",
+            "lora_2021_chunk_028",
+            "DoRA_2024_chunk_020"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.94,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q022",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_024",
+            "DoRA_2024_chunk_043",
+            "DoRA_2024_chunk_037"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.61,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q023",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_013"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_026",
+            "QLoRA_2023_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.57,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.18154179253735267,
+            "reciprocal_rank": 0.2,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q024",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_025"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_042",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_033",
+            "DoRA_2024_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.71,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.18154179253735267,
+            "reciprocal_rank": 0.2,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q025",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025",
+            "lora_2021_chunk_023",
+            "AdaLoRA_2023_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.84,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.2640681225725909,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q026",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_015"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_013",
+            "QLoRA_2023_chunk_016",
+            "QLoRA_2023_chunk_011"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.84,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q027",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_018"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_011",
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_025",
+            "lora_2021_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.79,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q028",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_002",
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_003"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_032",
+            "DoRA_2024_chunk_001",
+            "lora_2021_chunk_003",
+            "QLoRA_2023_chunk_026"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.86,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q029",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_007",
+            "lora_2021_chunk_019"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_032",
+            "QLoRA_2023_chunk_004",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_044"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.75,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q030",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_004"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_023",
+            "DoRA_2024_chunk_024",
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_046",
+            "lora_2021_chunk_024"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 1.08,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5413996682199069,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q032",
+          "retriever": "bm25",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_021"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_022",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_044",
+            "DoRA_2024_chunk_041"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 0.75,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        }
+      ],
+      "empty_result_query_ids": [],
+      "duplicate_chunk_id_query_ids": [],
+      "invalid_chunk_id_query_ids": [],
+      "top_k": 5,
+      "ks": [
+        5
+      ]
+    },
+    "dense": {
+      "status": "ok",
+      "query_count": 32,
+      "eligible_query_count": 28,
+      "evaluated_query_count": 28,
+      "excluded_query_count": 4,
+      "failure_count": 0,
+      "excluded": [
+        {
+          "query_id": "q017",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q018",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q019",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q031",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "mean_recall@5": 0.2988095238095238,
+        "mean_precision@5": 0.14285714285714285,
+        "mean_hit@5": 0.5714285714285714,
+        "mean_ndcg@5": 0.2835599429665754,
+        "mrr": 0.3898809523809524,
+        "n_scored": 28,
+        "n_excluded_labels": 0,
+        "n_evaluated": 28,
+        "mean_latency_ms": 20.56
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_003",
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_028",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_020",
+            "lora_2021_chunk_001",
+            "DoRA_2024_chunk_027"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 112.92,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.20210734650054757,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q002",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_007"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_053",
+            "QLoRA_2023_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 11.99,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.3973220069685352,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q003",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_008"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_035",
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_020",
+            "AdaLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.61,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q004",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_009"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_016",
+            "DoRA_2024_chunk_038"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 13.1,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q005",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_005",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_006",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_008"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.39,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q006",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.0,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.24630238874073,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q007",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_024",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_038"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.44,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q008",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_045",
+            "DoRA_2024_chunk_016",
+            "AdaLoRA_2023_chunk_020"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 38.06,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q009",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_046",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_026",
+            "QLoRA_2023_chunk_004",
+            "DoRA_2024_chunk_020"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.34,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.16666666666666666,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.21398626473452756,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 0.8333333333333334
+          }
+        },
+        {
+          "query_id": "q010",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_021"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_006",
+            "AdaLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_021"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.61,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q011",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_003",
+            "lora_2021_chunk_010",
+            "lora_2021_chunk_043",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_007"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.58,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.38685280723454163,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q012",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_033",
+            "QLoRA_2023_chunk_015"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.65,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.24630238874073,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q013",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_021",
+            "QLoRA_2023_chunk_012"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 13.79,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q014",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_003",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_017",
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_035",
+            "AdaLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.52,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q015",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_038",
+            "DoRA_2024_chunk_020",
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_021"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.52,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q016",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_029"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_032",
+            "QLoRA_2023_chunk_047",
+            "QLoRA_2023_chunk_018",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_031"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.5,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q020",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_017",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_015",
+            "DoRA_2024_chunk_021",
+            "AdaLoRA_2023_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.74,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.2,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.16958010263680806,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q021",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_019",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_020",
+            "DoRA_2024_chunk_046",
+            "lora_2021_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.17,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q022",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_033",
+            "AdaLoRA_2023_chunk_020",
+            "AdaLoRA_2023_chunk_035",
+            "AdaLoRA_2023_chunk_023"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.92,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q023",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_013"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.78,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q024",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_025"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_025",
+            "DoRA_2024_chunk_046",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_021"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.61,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.2960819109658652,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q025",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_023",
+            "DoRA_2024_chunk_007",
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_052",
+            "AdaLoRA_2023_chunk_003"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.87,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q026",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_015"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_014",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_016"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.94,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q027",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_018"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_018",
+            "AdaLoRA_2023_chunk_033",
+            "lora_2021_chunk_017",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_023"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 19.12,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q028",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_002",
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_003"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_046",
+            "AdaLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_006",
+            "QLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 13.5,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q029",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_007",
+            "lora_2021_chunk_019"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_017",
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_012",
+            "DoRA_2024_chunk_020",
+            "DoRA_2024_chunk_021"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.57,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q030",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_004"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_024",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 21.97,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5855700749881525,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q032",
+          "retriever": "dense",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_021"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_016",
+            "DoRA_2024_chunk_038",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_041"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.39,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        }
+      ],
+      "empty_result_query_ids": [],
+      "duplicate_chunk_id_query_ids": [],
+      "invalid_chunk_id_query_ids": [],
+      "top_k": 5,
+      "ks": [
+        5
+      ]
+    },
+    "hybrid": {
+      "status": "ok",
+      "query_count": 32,
+      "eligible_query_count": 28,
+      "evaluated_query_count": 28,
+      "excluded_query_count": 4,
+      "failure_count": 0,
+      "excluded": [
+        {
+          "query_id": "q017",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q018",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q019",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q031",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "mean_recall@5": 0.4089285714285714,
+        "mean_precision@5": 0.21428571428571436,
+        "mean_hit@5": 0.6785714285714286,
+        "mean_ndcg@5": 0.3886870401187651,
+        "mrr": 0.5011904761904762,
+        "n_scored": 28,
+        "n_excluded_labels": 0,
+        "n_evaluated": 28,
+        "mean_latency_ms": 17.35
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_003",
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_028",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_020",
+            "DoRA_2024_chunk_002"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.28,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q002",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_007"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_053",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_012"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 20.74,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6366824387328317,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q003",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_008"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_018",
+            "AdaLoRA_2023_chunk_035",
+            "AdaLoRA_2023_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 20.47,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.15101961822780524,
+            "reciprocal_rank": 0.2,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q004",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_009"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_024",
+            "DoRA_2024_chunk_009",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_008"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.76,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.75,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7365896932159578,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q005",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_005",
+            "DoRA_2024_chunk_002",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_006"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.64,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q006",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_017",
+            "lora_2021_chunk_028"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 19.66,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.44149241373678083,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q007",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_024",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_046",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_021"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 14.72,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q008",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_046",
+            "QLoRA_2023_chunk_012",
+            "DoRA_2024_chunk_021",
+            "QLoRA_2023_chunk_026"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 13.74,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q009",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_026",
+            "lora_2021_chunk_028",
+            "QLoRA_2023_chunk_046",
+            "QLoRA_2023_chunk_012",
+            "lora_2021_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.47,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.27727342735504823,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 0.8333333333333334
+          }
+        },
+        {
+          "query_id": "q010",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_021"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_038",
+            "lora_2021_chunk_028",
+            "DoRA_2024_chunk_017",
+            "lora_2021_chunk_022"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.38,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q011",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_003",
+            "lora_2021_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.43,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.8503449055347546,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q012",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_001",
+            "DoRA_2024_chunk_025",
+            "DoRA_2024_chunk_026",
+            "DoRA_2024_chunk_027"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.8,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.24630238874073,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q013",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_044",
+            "lora_2021_chunk_015",
+            "DoRA_2024_chunk_043",
+            "AdaLoRA_2023_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 12.6,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q014",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_003",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_020",
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 21.0,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.20210734650054757,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q015",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_010",
+            "DoRA_2024_chunk_038",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_020",
+            "QLoRA_2023_chunk_032"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.7,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7039180890341347,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q016",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_029"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_032",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_018",
+            "QLoRA_2023_chunk_019",
+            "QLoRA_2023_chunk_050"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.78,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q020",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_017",
+            "QLoRA_2023_chunk_012",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 19.35,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.2,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.16958010263680806,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q021",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_019",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_020",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_041",
+            "DoRA_2024_chunk_025",
+            "DoRA_2024_chunk_024"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 19.07,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q022",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_024",
+            "AdaLoRA_2023_chunk_023",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 13.85,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.8772153153380493,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q023",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_013"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_013",
+            "QLoRA_2023_chunk_010"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.81,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6797310500037655,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q024",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_025"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_025",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_006",
+            "DoRA_2024_chunk_024"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.82,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q025",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_023",
+            "AdaLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_007",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.78,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.38685280723454163,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q026",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_015"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_011",
+            "QLoRA_2023_chunk_016",
+            "QLoRA_2023_chunk_013"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 16.34,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q027",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_018"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_018",
+            "lora_2021_chunk_017",
+            "AdaLoRA_2023_chunk_025",
+            "lora_2021_chunk_011",
+            "AdaLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.97,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q028",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_002",
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_003"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_003",
+            "QLoRA_2023_chunk_033",
+            "lora_2021_chunk_009",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_046"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 17.09,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q029",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_007",
+            "lora_2021_chunk_019"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_017",
+            "QLoRA_2023_chunk_032",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_012"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 18.65,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q030",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_004"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_024",
+            "DoRA_2024_chunk_024",
+            "QLoRA_2023_chunk_046"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 21.52,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5855700749881525,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q032",
+          "retriever": "hybrid",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_021"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_022",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_041",
+            "DoRA_2024_chunk_027"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 15.48,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        }
+      ],
+      "empty_result_query_ids": [],
+      "duplicate_chunk_id_query_ids": [],
+      "invalid_chunk_id_query_ids": [],
+      "top_k": 5,
+      "ks": [
+        5
+      ],
+      "configuration": {
+        "fusion": "reciprocal_rank_fusion",
+        "list_order": [
+          "vector",
+          "bm25"
+        ],
+        "k0": 60,
+        "vector_weight": 1.0,
+        "bm25_weight": 1.0,
+        "expand": false,
+        "k5_list_size": 10,
+        "tuned_preset_used": false
+      }
+    },
+    "hybrid_rerank": {
+      "status": "ok",
+      "query_count": 32,
+      "eligible_query_count": 28,
+      "evaluated_query_count": 28,
+      "excluded_query_count": 4,
+      "failure_count": 0,
+      "excluded": [
+        {
+          "query_id": "q017",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q018",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q019",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        },
+        {
+          "query_id": "q031",
+          "reason": "empty_relevant_chunk_ids",
+          "answerable": false
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "mean_recall@5": 0.4625,
+        "mean_precision@5": 0.21428571428571436,
+        "mean_hit@5": 0.75,
+        "mean_ndcg@5": 0.4418281689351197,
+        "mrr": 0.5863095238095237,
+        "n_scored": 28,
+        "n_excluded_labels": 0,
+        "n_evaluated": 28,
+        "mean_latency_ms": 2739.03
+      },
+      "per_query": [
+        {
+          "query_id": "q001",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_003",
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_028",
+            "DoRA_2024_chunk_003",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_008"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2588.3,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6508205185601091,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q002",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_007"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_003",
+            "DoRA_2024_chunk_025",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_017",
+            "QLoRA_2023_chunk_011"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2600.4,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5855700749881525,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q003",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_008"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_022",
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_024"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2625.81,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.4144299250118475,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q004",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_009"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_003",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_002",
+            "DoRA_2024_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2630.92,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6366824387328317,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q005",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_002",
+            "lora_2021_chunk_008",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_017",
+            "DoRA_2024_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2319.0,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6309297535714575,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q006",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_006",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_003",
+            "DoRA_2024_chunk_021",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_017",
+            "lora_2021_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2679.04,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.25,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.19519002499605084,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q007",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_008",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_017",
+            "DoRA_2024_chunk_010",
+            "DoRA_2024_chunk_002",
+            "DoRA_2024_chunk_046",
+            "DoRA_2024_chunk_027"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 3017.4,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q008",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_003"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_045",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_020"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2976.01,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q009",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_010",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_026",
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_004",
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2630.23,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 0.8333333333333334
+          }
+        },
+        {
+          "query_id": "q010",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_021"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_038",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_021",
+            "lora_2021_chunk_007",
+            "AdaLoRA_2023_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2692.36,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5307212739772434,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q011",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_010",
+            "lora_2021_chunk_001",
+            "QLoRA_2023_chunk_007",
+            "lora_2021_chunk_018",
+            "DoRA_2024_chunk_025"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2939.63,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q012",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_003",
+            "DoRA_2024_chunk_026",
+            "DoRA_2024_chunk_025",
+            "DoRA_2024_chunk_027",
+            "QLoRA_2023_chunk_033"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2771.67,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q013",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_006",
+            "lora_2021_chunk_010"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_010",
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_044",
+            "AdaLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_032"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2843.79,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q014",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_003",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_001",
+            "AdaLoRA_2023_chunk_022",
+            "AdaLoRA_2023_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2770.55,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.7653606369886217,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q015",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_007",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_006",
+            "DoRA_2024_chunk_038"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2851.09,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q016",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_029"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_031",
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_023"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2647.38,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.2640681225725909,
+            "reciprocal_rank": 0.25,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q020",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_004",
+            "QLoRA_2023_chunk_012"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_012",
+            "DoRA_2024_chunk_006",
+            "lora_2021_chunk_009",
+            "AdaLoRA_2023_chunk_017",
+            "AdaLoRA_2023_chunk_009"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2775.64,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.2,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.3391602052736161,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q021",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_019",
+            "DoRA_2024_chunk_001",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_010"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_022",
+            "DoRA_2024_chunk_017",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_020"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2854.41,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q022",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_025"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_005",
+            "AdaLoRA_2023_chunk_022",
+            "AdaLoRA_2023_chunk_024",
+            "AdaLoRA_2023_chunk_023"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2915.29,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q023",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_009",
+            "QLoRA_2023_chunk_010",
+            "QLoRA_2023_chunk_013"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_013",
+            "QLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_001"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2673.44,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.46927872602275644,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q024",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_001",
+            "QLoRA_2023_chunk_005",
+            "DoRA_2024_chunk_025"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_026",
+            "DoRA_2024_chunk_025",
+            "QLoRA_2023_chunk_033",
+            "QLoRA_2023_chunk_007",
+            "DoRA_2024_chunk_024"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2843.72,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.2960819109658652,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q025",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_015",
+            "lora_2021_chunk_023"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_009",
+            "lora_2021_chunk_022",
+            "DoRA_2024_chunk_006",
+            "AdaLoRA_2023_chunk_005"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2631.68,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q026",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "QLoRA_2023_chunk_015"
+          ],
+          "retrieved_ids": [
+            "QLoRA_2023_chunk_015",
+            "QLoRA_2023_chunk_013",
+            "QLoRA_2023_chunk_007",
+            "QLoRA_2023_chunk_016",
+            "QLoRA_2023_chunk_011"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2552.5,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q027",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "AdaLoRA_2023_chunk_018"
+          ],
+          "retrieved_ids": [
+            "AdaLoRA_2023_chunk_018",
+            "AdaLoRA_2023_chunk_022",
+            "AdaLoRA_2023_chunk_021",
+            "AdaLoRA_2023_chunk_025",
+            "AdaLoRA_2023_chunk_017"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2703.05,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 1.0,
+            "reciprocal_rank": 1.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q028",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_001",
+            "lora_2021_chunk_002",
+            "QLoRA_2023_chunk_002",
+            "QLoRA_2023_chunk_003"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_026",
+            "QLoRA_2023_chunk_033",
+            "QLoRA_2023_chunk_017",
+            "DoRA_2024_chunk_025",
+            "QLoRA_2023_chunk_011"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2803.75,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q029",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_007",
+            "lora_2021_chunk_019"
+          ],
+          "retrieved_ids": [
+            "lora_2021_chunk_009",
+            "DoRA_2024_chunk_008",
+            "DoRA_2024_chunk_044",
+            "AdaLoRA_2023_chunk_003",
+            "QLoRA_2023_chunk_004"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2876.51,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.0,
+            "precision@5": 0.0,
+            "hit@5": 0.0,
+            "ndcg@5": 0.0,
+            "reciprocal_rank": 0.0,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q030",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "lora_2021_chunk_023",
+            "lora_2021_chunk_024",
+            "QLoRA_2023_chunk_012",
+            "QLoRA_2023_chunk_004"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_024",
+            "QLoRA_2023_chunk_012",
+            "DoRA_2024_chunk_026",
+            "DoRA_2024_chunk_025",
+            "lora_2021_chunk_023"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2710.84,
+          "error": null,
+          "metrics": {
+            "recall@5": 0.5,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "ndcg@5": 0.3973220069685352,
+            "reciprocal_rank": 0.5,
+            "recall_at_5_ceiling": 1.0
+          }
+        },
+        {
+          "query_id": "q032",
+          "retriever": "hybrid_rerank",
+          "relevant_chunk_ids": [
+            "DoRA_2024_chunk_021"
+          ],
+          "retrieved_ids": [
+            "DoRA_2024_chunk_022",
+            "DoRA_2024_chunk_023",
+            "DoRA_2024_chunk_021",
+            "DoRA_2024_chunk_027",
+            "DoRA_2024_chunk_044"
+          ],
+          "n_retrieved": 5,
+          "latency_ms": 2768.42,
+          "error": null,
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "ndcg@5": 0.5,
+            "reciprocal_rank": 0.3333333333333333,
+            "recall_at_5_ceiling": 1.0
+          }
+        }
+      ],
+      "empty_result_query_ids": [],
+      "duplicate_chunk_id_query_ids": [],
+      "invalid_chunk_id_query_ids": [],
+      "top_k": 5,
+      "ks": [
+        5
+      ],
+      "configuration": {
+        "candidate_pool": 20,
+        "candidate_list_size": 20,
+        "rerank_top_k": 5,
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "device": "cpu",
+        "fallback_to_hybrid_order": false
+      }
+    }
+  },
+  "candidate_pool": {
+    "metric": "recall_at_k",
+    "k": 20,
+    "mean_recall@20": 0.6702380952380952,
+    "n_scored": 28,
+    "pool_size_min": 20,
+    "pool_size_max": 20,
+    "n_queries_missing_any_relevant_from_pool": 17,
+    "n_queries_hit_in_pool20_but_not_in_first5_of_pool": 6,
+    "per_query": [
+      {
+        "query_id": "q001",
+        "pool_ids": [
+          "lora_2021_chunk_028",
+          "lora_2021_chunk_009",
+          "DoRA_2024_chunk_003",
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_008",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_020",
+          "DoRA_2024_chunk_002",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_027",
+          "QLoRA_2023_chunk_027",
+          "QLoRA_2023_chunk_046",
+          "DoRA_2024_chunk_029",
+          "AdaLoRA_2023_chunk_012",
+          "lora_2021_chunk_021",
+          "QLoRA_2023_chunk_023",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_020",
+          "QLoRA_2023_chunk_039",
+          "QLoRA_2023_chunk_012"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.6666666666666666,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q002",
+        "pool_ids": [
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_053",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_033",
+          "lora_2021_chunk_010",
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_002",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_013",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_021",
+          "QLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_015",
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_036"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q003",
+        "pool_ids": [
+          "AdaLoRA_2023_chunk_017",
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_020",
+          "AdaLoRA_2023_chunk_018",
+          "AdaLoRA_2023_chunk_005",
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_006",
+          "AdaLoRA_2023_chunk_024",
+          "AdaLoRA_2023_chunk_035",
+          "AdaLoRA_2023_chunk_001",
+          "lora_2021_chunk_022",
+          "AdaLoRA_2023_chunk_033",
+          "AdaLoRA_2023_chunk_014",
+          "lora_2021_chunk_015",
+          "AdaLoRA_2023_chunk_023",
+          "AdaLoRA_2023_chunk_013",
+          "AdaLoRA_2023_chunk_037",
+          "AdaLoRA_2023_chunk_022",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_040"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.75,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q004",
+        "pool_ids": [
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_009",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_020",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_046",
+          "DoRA_2024_chunk_002",
+          "DoRA_2024_chunk_016",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_038",
+          "DoRA_2024_chunk_003",
+          "QLoRA_2023_chunk_010",
+          "DoRA_2024_chunk_041",
+          "QLoRA_2023_chunk_008",
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_011"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q005",
+        "pool_ids": [
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_005",
+          "DoRA_2024_chunk_002",
+          "DoRA_2024_chunk_017",
+          "lora_2021_chunk_009",
+          "DoRA_2024_chunk_009",
+          "lora_2021_chunk_008",
+          "DoRA_2024_chunk_006",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_008",
+          "AdaLoRA_2023_chunk_005",
+          "DoRA_2024_chunk_021",
+          "QLoRA_2023_chunk_025",
+          "lora_2021_chunk_015",
+          "AdaLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_044",
+          "lora_2021_chunk_050",
+          "DoRA_2024_chunk_026"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q006",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_015",
+          "lora_2021_chunk_003",
+          "lora_2021_chunk_028",
+          "lora_2021_chunk_008",
+          "lora_2021_chunk_051",
+          "AdaLoRA_2023_chunk_005",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_003",
+          "DoRA_2024_chunk_005",
+          "lora_2021_chunk_022",
+          "AdaLoRA_2023_chunk_035",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_020",
+          "AdaLoRA_2023_chunk_003",
+          "AdaLoRA_2023_chunk_020",
+          "lora_2021_chunk_052"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.5,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q007",
+        "pool_ids": [
+          "DoRA_2024_chunk_024",
+          "lora_2021_chunk_009",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_002",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_046",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_021",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_038",
+          "QLoRA_2023_chunk_026",
+          "DoRA_2024_chunk_001",
+          "lora_2021_chunk_001",
+          "DoRA_2024_chunk_009",
+          "DoRA_2024_chunk_023",
+          "DoRA_2024_chunk_006",
+          "lora_2021_chunk_028",
+          "DoRA_2024_chunk_027",
+          "QLoRA_2023_chunk_012"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.25,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q008",
+        "pool_ids": [
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_041",
+          "DoRA_2024_chunk_018",
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_020",
+          "DoRA_2024_chunk_046",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_026",
+          "DoRA_2024_chunk_045",
+          "DoRA_2024_chunk_016",
+          "DoRA_2024_chunk_005",
+          "AdaLoRA_2023_chunk_020",
+          "AdaLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_011",
+          "DoRA_2024_chunk_024",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_008",
+          "lora_2021_chunk_028",
+          "DoRA_2024_chunk_023"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.25,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q009",
+        "pool_ids": [
+          "DoRA_2024_chunk_026",
+          "lora_2021_chunk_028",
+          "QLoRA_2023_chunk_046",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_033",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_012",
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_023",
+          "DoRA_2024_chunk_020",
+          "QLoRA_2023_chunk_032",
+          "AdaLoRA_2023_chunk_021",
+          "QLoRA_2023_chunk_025",
+          "QLoRA_2023_chunk_001",
+          "lora_2021_chunk_022",
+          "AdaLoRA_2023_chunk_020",
+          "QLoRA_2023_chunk_015",
+          "AdaLoRA_2023_chunk_017"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.5,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q010",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_038",
+          "lora_2021_chunk_015",
+          "lora_2021_chunk_028",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_021",
+          "lora_2021_chunk_021",
+          "lora_2021_chunk_022",
+          "QLoRA_2023_chunk_012",
+          "lora_2021_chunk_006",
+          "QLoRA_2023_chunk_032",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_007",
+          "DoRA_2024_chunk_014",
+          "lora_2021_chunk_017",
+          "lora_2021_chunk_050",
+          "DoRA_2024_chunk_013",
+          "QLoRA_2023_chunk_006",
+          "QLoRA_2023_chunk_048",
+          "DoRA_2024_chunk_006"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q011",
+        "pool_ids": [
+          "lora_2021_chunk_010",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_010",
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_012",
+          "lora_2021_chunk_003",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_003",
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_043",
+          "DoRA_2024_chunk_007",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_053",
+          "lora_2021_chunk_018",
+          "DoRA_2024_chunk_025",
+          "lora_2021_chunk_051",
+          "AdaLoRA_2023_chunk_037",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_044"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q012",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_001",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_015",
+          "DoRA_2024_chunk_027",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_033",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_003",
+          "QLoRA_2023_chunk_046",
+          "QLoRA_2023_chunk_006",
+          "DoRA_2024_chunk_017",
+          "lora_2021_chunk_028",
+          "lora_2021_chunk_015",
+          "QLoRA_2023_chunk_030",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_022"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.5,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q013",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_023",
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_044",
+          "lora_2021_chunk_015",
+          "DoRA_2024_chunk_043",
+          "AdaLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_021",
+          "lora_2021_chunk_010",
+          "QLoRA_2023_chunk_012",
+          "AdaLoRA_2023_chunk_037",
+          "AdaLoRA_2023_chunk_023",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_020",
+          "AdaLoRA_2023_chunk_004",
+          "DoRA_2024_chunk_017",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_023",
+          "QLoRA_2023_chunk_026",
+          "QLoRA_2023_chunk_028"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.5,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q014",
+        "pool_ids": [
+          "AdaLoRA_2023_chunk_017",
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_020",
+          "AdaLoRA_2023_chunk_023",
+          "AdaLoRA_2023_chunk_033",
+          "AdaLoRA_2023_chunk_035",
+          "AdaLoRA_2023_chunk_018",
+          "AdaLoRA_2023_chunk_006",
+          "lora_2021_chunk_023",
+          "AdaLoRA_2023_chunk_024",
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_001",
+          "lora_2021_chunk_015",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_014",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_005",
+          "AdaLoRA_2023_chunk_037",
+          "AdaLoRA_2023_chunk_021"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.6666666666666666,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q015",
+        "pool_ids": [
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_011",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_038",
+          "DoRA_2024_chunk_020",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_046",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_012",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_009",
+          "DoRA_2024_chunk_041",
+          "QLoRA_2023_chunk_020",
+          "DoRA_2024_chunk_044",
+          "DoRA_2024_chunk_016",
+          "lora_2021_chunk_022"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.6666666666666666,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q016",
+        "pool_ids": [
+          "QLoRA_2023_chunk_032",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_018",
+          "QLoRA_2023_chunk_023",
+          "QLoRA_2023_chunk_019",
+          "QLoRA_2023_chunk_050",
+          "QLoRA_2023_chunk_020",
+          "QLoRA_2023_chunk_047",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_031",
+          "QLoRA_2023_chunk_029",
+          "QLoRA_2023_chunk_002",
+          "QLoRA_2023_chunk_028",
+          "QLoRA_2023_chunk_024",
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_036",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_033",
+          "DoRA_2024_chunk_043"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q020",
+        "pool_ids": [
+          "AdaLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_017",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_003",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_046",
+          "AdaLoRA_2023_chunk_003",
+          "DoRA_2024_chunk_025",
+          "AdaLoRA_2023_chunk_008",
+          "DoRA_2024_chunk_024",
+          "lora_2021_chunk_010",
+          "lora_2021_chunk_015",
+          "DoRA_2024_chunk_021",
+          "AdaLoRA_2023_chunk_009",
+          "lora_2021_chunk_008",
+          "lora_2021_chunk_051",
+          "QLoRA_2023_chunk_006",
+          "lora_2021_chunk_004",
+          "lora_2021_chunk_023",
+          "DoRA_2024_chunk_006"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.6,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q021",
+        "pool_ids": [
+          "DoRA_2024_chunk_020",
+          "DoRA_2024_chunk_023",
+          "DoRA_2024_chunk_041",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_018",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_007",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_046",
+          "lora_2021_chunk_028",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_047",
+          "QLoRA_2023_chunk_012",
+          "lora_2021_chunk_050",
+          "AdaLoRA_2023_chunk_020",
+          "DoRA_2024_chunk_016",
+          "AdaLoRA_2023_chunk_018",
+          "AdaLoRA_2023_chunk_017"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.0,
+        "hit@20": 0.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q022",
+        "pool_ids": [
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_024",
+          "AdaLoRA_2023_chunk_023",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_033",
+          "AdaLoRA_2023_chunk_020",
+          "AdaLoRA_2023_chunk_035",
+          "DoRA_2024_chunk_043",
+          "DoRA_2024_chunk_037",
+          "DoRA_2024_chunk_042",
+          "AdaLoRA_2023_chunk_018",
+          "AdaLoRA_2023_chunk_006",
+          "AdaLoRA_2023_chunk_014",
+          "AdaLoRA_2023_chunk_037",
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_036",
+          "DoRA_2024_chunk_017",
+          "AdaLoRA_2023_chunk_034",
+          "AdaLoRA_2023_chunk_002"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q023",
+        "pool_ids": [
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_009",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_013",
+          "QLoRA_2023_chunk_033",
+          "QLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_006",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_026",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_049",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_043",
+          "QLoRA_2023_chunk_008",
+          "AdaLoRA_2023_chunk_036",
+          "QLoRA_2023_chunk_025"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q024",
+        "pool_ids": [
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_006",
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_001",
+          "DoRA_2024_chunk_041",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_042",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_046",
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_033",
+          "DoRA_2024_chunk_021",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_007",
+          "DoRA_2024_chunk_038",
+          "QLoRA_2023_chunk_032",
+          "lora_2021_chunk_015"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.6666666666666666,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q025",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_023",
+          "AdaLoRA_2023_chunk_005",
+          "DoRA_2024_chunk_027",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_017",
+          "DoRA_2024_chunk_007",
+          "AdaLoRA_2023_chunk_025",
+          "QLoRA_2023_chunk_052",
+          "AdaLoRA_2023_chunk_003",
+          "AdaLoRA_2023_chunk_001",
+          "DoRA_2024_chunk_006",
+          "lora_2021_chunk_010",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_017",
+          "QLoRA_2023_chunk_011",
+          "DoRA_2024_chunk_043",
+          "DoRA_2024_chunk_010",
+          "QLoRA_2023_chunk_047",
+          "DoRA_2024_chunk_044"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.5,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q026",
+        "pool_ids": [
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_016",
+          "QLoRA_2023_chunk_013",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_014",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_009",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_032",
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_049",
+          "QLoRA_2023_chunk_033",
+          "QLoRA_2023_chunk_046",
+          "QLoRA_2023_chunk_023",
+          "QLoRA_2023_chunk_006"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q027",
+        "pool_ids": [
+          "AdaLoRA_2023_chunk_018",
+          "lora_2021_chunk_017",
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_033",
+          "AdaLoRA_2023_chunk_036",
+          "AdaLoRA_2023_chunk_024",
+          "AdaLoRA_2023_chunk_021",
+          "AdaLoRA_2023_chunk_015",
+          "lora_2021_chunk_011",
+          "AdaLoRA_2023_chunk_017",
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_023",
+          "AdaLoRA_2023_chunk_020",
+          "AdaLoRA_2023_chunk_035",
+          "QLoRA_2023_chunk_027",
+          "lora_2021_chunk_043",
+          "AdaLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_026",
+          "AdaLoRA_2023_chunk_022",
+          "lora_2021_chunk_016"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q028",
+        "pool_ids": [
+          "lora_2021_chunk_003",
+          "QLoRA_2023_chunk_033",
+          "QLoRA_2023_chunk_046",
+          "DoRA_2024_chunk_026",
+          "DoRA_2024_chunk_025",
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_032",
+          "AdaLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_006",
+          "QLoRA_2023_chunk_026",
+          "QLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_024",
+          "QLoRA_2023_chunk_011",
+          "AdaLoRA_2023_chunk_020",
+          "lora_2021_chunk_028",
+          "DoRA_2024_chunk_005",
+          "AdaLoRA_2023_chunk_003",
+          "lora_2021_chunk_015"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.0,
+        "hit@20": 0.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q029",
+        "pool_ids": [
+          "lora_2021_chunk_009",
+          "QLoRA_2023_chunk_046",
+          "AdaLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_032",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_020",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_044",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_008",
+          "lora_2021_chunk_017",
+          "DoRA_2024_chunk_043",
+          "DoRA_2024_chunk_006",
+          "QLoRA_2023_chunk_025",
+          "lora_2021_chunk_050",
+          "QLoRA_2023_chunk_031",
+          "AdaLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_007"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.0,
+        "hit@20": 0.0,
+        "hit@5_within_pool_order": 0.0
+      },
+      {
+        "query_id": "q030",
+        "pool_ids": [
+          "lora_2021_chunk_023",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_024",
+          "DoRA_2024_chunk_024",
+          "QLoRA_2023_chunk_046",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_053",
+          "QLoRA_2023_chunk_017",
+          "AdaLoRA_2023_chunk_035",
+          "QLoRA_2023_chunk_015",
+          "DoRA_2024_chunk_021",
+          "lora_2021_chunk_050",
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_011",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_017",
+          "lora_2021_chunk_017",
+          "lora_2021_chunk_046",
+          "lora_2021_chunk_047",
+          "QLoRA_2023_chunk_013"
+        ],
+        "pool_size": 20,
+        "recall@20": 0.75,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      },
+      {
+        "query_id": "q032",
+        "pool_ids": [
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_023",
+          "DoRA_2024_chunk_041",
+          "DoRA_2024_chunk_020",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_016",
+          "DoRA_2024_chunk_038",
+          "DoRA_2024_chunk_046",
+          "DoRA_2024_chunk_044",
+          "DoRA_2024_chunk_018",
+          "DoRA_2024_chunk_042",
+          "DoRA_2024_chunk_045",
+          "DoRA_2024_chunk_040",
+          "QLoRA_2023_chunk_025",
+          "DoRA_2024_chunk_024",
+          "DoRA_2024_chunk_005",
+          "DoRA_2024_chunk_015",
+          "DoRA_2024_chunk_013"
+        ],
+        "pool_size": 20,
+        "recall@20": 1.0,
+        "hit@20": 1.0,
+        "hit@5_within_pool_order": 1.0
+      }
+    ],
+    "note": "Recall@20 is the hybrid candidate pool before reranking. It is not a Recall@5 score. A relevant id absent from this pool cannot appear in the reranked top 5."
+  },
+  "versus_bm25": {
+    "dense": {
+      "mean_recall@5": {
+        "baseline": 0.4029761904761905,
+        "observed": 0.2988095238095238,
+        "absolute": -0.10416666666666669,
+        "relative": -0.25849335302806503,
+        "comparison": "regresses"
+      },
+      "mean_precision@5": {
+        "baseline": 0.22142857142857153,
+        "observed": 0.14285714285714285,
+        "absolute": -0.07857142857142868,
+        "relative": -0.3548387096774197,
+        "comparison": "regresses"
+      },
+      "mrr": {
+        "baseline": 0.48988095238095236,
+        "observed": 0.3898809523809524,
+        "absolute": -0.09999999999999998,
+        "relative": -0.20413122721749694,
+        "comparison": "regresses"
+      }
+    },
+    "hybrid": {
+      "mean_recall@5": {
+        "baseline": 0.4029761904761905,
+        "observed": 0.4089285714285714,
+        "absolute": 0.005952380952380931,
+        "relative": 0.014771048744460804,
+        "comparison": "improves"
+      },
+      "mean_precision@5": {
+        "baseline": 0.22142857142857153,
+        "observed": 0.21428571428571436,
+        "absolute": -0.007142857142857173,
+        "relative": -0.032258064516129156,
+        "comparison": "regresses"
+      },
+      "mrr": {
+        "baseline": 0.48988095238095236,
+        "observed": 0.5011904761904762,
+        "absolute": 0.011309523809523825,
+        "relative": 0.023086269744835998,
+        "comparison": "improves"
+      }
+    },
+    "hybrid_rerank": {
+      "mean_recall@5": {
+        "baseline": 0.4029761904761905,
+        "observed": 0.4625,
+        "absolute": 0.059523809523809534,
+        "relative": 0.1477104874446086,
+        "comparison": "improves"
+      },
+      "mean_precision@5": {
+        "baseline": 0.22142857142857153,
+        "observed": 0.21428571428571436,
+        "absolute": -0.007142857142857173,
+        "relative": -0.032258064516129156,
+        "comparison": "regresses"
+      },
+      "mrr": {
+        "baseline": 0.48988095238095236,
+        "observed": 0.5863095238095237,
+        "absolute": 0.09642857142857136,
+        "relative": 0.19684082624544338,
+        "comparison": "improves"
+      }
+    }
+  },
+  "hybrid_versus_dense": {
+    "mean_recall@5": {
+      "reference": "dense",
+      "method": "hybrid",
+      "absolute": 0.11011904761904762,
+      "comparison": "improves"
+    },
+    "mean_precision@5": {
+      "reference": "dense",
+      "method": "hybrid",
+      "absolute": 0.07142857142857151,
+      "comparison": "improves"
+    },
+    "mrr": {
+      "reference": "dense",
+      "method": "hybrid",
+      "absolute": 0.1113095238095238,
+      "comparison": "improves"
+    }
+  },
+  "rerank_versus_hybrid": {
+    "mean_recall@5": {
+      "reference": "hybrid",
+      "method": "hybrid_rerank",
+      "absolute": 0.0535714285714286,
+      "comparison": "improves"
+    },
+    "mean_precision@5": {
+      "reference": "hybrid",
+      "method": "hybrid_rerank",
+      "absolute": 0.0,
+      "comparison": "unchanged"
+    },
+    "mrr": {
+      "reference": "hybrid",
+      "method": "hybrid_rerank",
+      "absolute": 0.08511904761904754,
+      "comparison": "improves"
+    }
+  },
+  "fairness": {
+    "passed": true,
+    "issues": [],
+    "scored_query_ids_by_method": {
+      "bm25": [
+        "q001",
+        "q002",
+        "q003",
+        "q004",
+        "q005",
+        "q006",
+        "q007",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q014",
+        "q015",
+        "q016",
+        "q020",
+        "q021",
+        "q022",
+        "q023",
+        "q024",
+        "q025",
+        "q026",
+        "q027",
+        "q028",
+        "q029",
+        "q030",
+        "q032"
+      ],
+      "dense": [
+        "q001",
+        "q002",
+        "q003",
+        "q004",
+        "q005",
+        "q006",
+        "q007",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q014",
+        "q015",
+        "q016",
+        "q020",
+        "q021",
+        "q022",
+        "q023",
+        "q024",
+        "q025",
+        "q026",
+        "q027",
+        "q028",
+        "q029",
+        "q030",
+        "q032"
+      ],
+      "hybrid": [
+        "q001",
+        "q002",
+        "q003",
+        "q004",
+        "q005",
+        "q006",
+        "q007",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q014",
+        "q015",
+        "q016",
+        "q020",
+        "q021",
+        "q022",
+        "q023",
+        "q024",
+        "q025",
+        "q026",
+        "q027",
+        "q028",
+        "q029",
+        "q030",
+        "q032"
+      ],
+      "hybrid_rerank": [
+        "q001",
+        "q002",
+        "q003",
+        "q004",
+        "q005",
+        "q006",
+        "q007",
+        "q008",
+        "q009",
+        "q010",
+        "q011",
+        "q012",
+        "q013",
+        "q014",
+        "q015",
+        "q016",
+        "q020",
+        "q021",
+        "q022",
+        "q023",
+        "q024",
+        "q025",
+        "q026",
+        "q027",
+        "q028",
+        "q029",
+        "q030",
+        "q032"
+      ]
+    }
+  },
+  "warnings": [
+    "encoder device moved from cuda:0 to cpu"
+  ],
+  "reproducibility": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "command": ".\\.venv\\Scripts\\python.exe experiments\\evaluation\\run_retrieval_comparison.py",
+    "llm_calls": false,
+    "production_code_modified": false,
+    "datasets_modified": false
+  }
+}

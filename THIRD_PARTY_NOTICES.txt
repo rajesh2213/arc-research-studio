@@ -1,0 +1,72 @@
+Third-party notices
+===================
+
+Informational attribution for ARC 0.1.0. This is not legal advice.
+Upstream license texts remain authoritative.
+
+Project license: Apache-2.0 (see LICENSE and NOTICE).
+
+Provenance (release baseline / ):
+- Python: docs/THIRD_PARTY_NOTICES.md (installed package metadata via
+  importlib.metadata; historical inventory docs/dependency_licenses.json).
+- Frontend: docs/FRONTEND_THIRD_PARTY_NOTICES.md (ui/package-lock.json).
+- Broader audit: docs/DEPENDENCY_LICENSE_AUDIT.md.
+
+---------------------------------------------------------------------------
+Python direct runtime dependencies
+---------------------------------------------------------------------------
+
+Package              Version audited   License (metadata)
+-------------------- ----------------- ------------------------------------
+langchain-core       1.7.7             MIT
+langchain-openai     1.7.4             MIT
+langgraph            1.2.24            MIT
+mpmath               1.3.0             BSD
+numpy                2.2.6             BSD-3-Clause (classifier)
+openai               3.58.0            Apache-2.0
+pydantic             2.14.4            MIT
+pydantic-settings    2.15.0            MIT
+pypdf                6.21.4            BSD-3-Clause
+python-dotenv        1.2.4             BSD-3-Clause
+rank-bm25            0.2.2             Apache-2.0
+SQLAlchemy           2.0.58            MIT
+sympy                1.14.0            BSD
+
+Notes:
+- NumPy binary wheels may bundle OpenBLAS/LAPACK and GCC runtime with the
+  GCC exception. That is not a claim that NumPy itself is GPL. See NumPy's
+  own license text when redistributing binary wheels.
+- Optional extras (dev, embeddings, postgres, ragas, training, chemistry)
+  are not required for ordinary pip install / Research Studio runtime.
+  Review their licenses before advertising those extras.
+- A prior wheel audit recorded ~53 packages in the transitive runtime
+  closure (docs/dependency_licenses.json). Revalidate at release-tag time.
+
+---------------------------------------------------------------------------
+Frontend production dependencies (packaged Research Studio)
+---------------------------------------------------------------------------
+
+Package       Lockfile version   License (package-lock)   Bundled?
+------------- ------------------ ------------------------ --------
+react         18.3.1             MIT                      Yes (Vite bundle)
+react-dom     18.3.1             MIT                      Yes
+lucide-react  0.468.0            ISC                      Yes
+
+Build/test Node tools (TypeScript, Vite, Vitest, Playwright, etc.) are
+devDependencies and are not required for end-user self-hosted runtime that
+uses prebuilt src/api/ui_dist/.
+
+Packaged assets reviewed: index.html (first-party), assets/index-*.js
+(ARC + React/lucide), assets/index-*.css (first-party), assets/theme-boot.js
+(first-party). No Google Fonts / CDN webfonts identified in packaged HTML.
+
+---------------------------------------------------------------------------
+Unresolved / owner-legal review
+---------------------------------------------------------------------------
+
+1. Confirm NOTICE completeness for the full transitive Python closure at
+   release tag time (versions drift).
+2. Optional extras need a separate audit before bundling or advertising.
+3. NumPy binary redistribution notices should accompany Windows wheels that
+   vendor OpenBLAS/libgfortran.
+4. Full transitive npm closure license scan at release-tag time.

@@ -1,0 +1,161 @@
+.composer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.composer-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.composer-chip {
+  display: inline-grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg-muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  max-width: 100%;
+}
+
+.composer-chip-type {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.composer-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+}
+
+.composer-chip-meta {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.composer-chip button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 0.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.composer-chip button:hover {
+  color: var(--err);
+}
+
+.composer-chip[data-status="uploading"] {
+  border-color: var(--accent-soft);
+}
+
+.composer-chip[data-status="error"] {
+  border-color: var(--err-soft);
+}
+
+.composer-dropzone {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  background: var(--bg-muted);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.composer-dropzone:focus-visible,
+.composer-dropzone:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.composer-dropzone[data-active="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.composer-source-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.composer-source-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  background: transparent;
+}
+
+.composer-source-chip[data-on="true"] {
+  color: var(--ink-secondary);
+  border-color: var(--line-strong);
+  background: var(--bg-muted);
+}
+
+.composer-source-settings {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.72rem;
+}
+
+.composer-source-settings:hover,
+.composer-source-settings:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.composer-compose-grid {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.chat-compose.ingest-compose {
+  grid-template-columns: 1fr;
+  max-width: none;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+}
+
+.chat-compose.ingest-compose textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+@media (max-width: 720px) {
+  .composer-compose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-source-settings {
+    margin-left: 0;
+  }
+}

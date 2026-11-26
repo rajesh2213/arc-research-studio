@@ -1,0 +1,144 @@
+# Cross-platform regression (Windows + Linux).
+#
+# Uses CPython 3.10 to match requires-python. Dependency install from
+# requirements.txt + constraints.txt is a CI provisioning step (GitHub-hosted
+# runners are not an offline air-gap). After install, tests run with
+# ARC_BL05_OFFLINE=1 so unexpected sockets fail the job.
+#
+# Container integration, PostgreSQL, and live-network tests are marked and
+# skipped unless explicitly opted in. Skips are not isolation evidence.
+
+name: platform-regression
+
+on:
+  push:
+    branches: [work/**, cursor/**, main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: platform-regression-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform:
+    name: ${{ matrix.os }} / CPython ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            python-version: "3.10"
+            job_group: windows
+          - os: ubuntu-24.04
+            python-version: "3.10"
+            job_group: linux
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      ARC_BL05_OFFLINE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up CPython
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Record environment
+        run: |
+          set -euo pipefail
+          echo "os=${{ matrix.os }}"
+          echo "job_group=${{ matrix.job_group }}"
+          python -c "import platform,sys; print(sys.version); print(platform.platform()); print(sys.platform)"
+          # CPython 3.10 has no stdlib tomllib (added in 3.11); avoid a pre-install dependency.
+          python <<'PY'
+          import pathlib
+          import re
+          text = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
+          match = re.search(r'requires-python\s*=\s*"([^"]+)"', text)
+          assert match is not None, "requires-python missing"
+          print(match.group(1))
+          PY
+
+      - name: Install pinned project + dev (CI provisioning; not air-gap offline)
+        run: |
+          set -euo pipefail
+          python -m pip install -U pip
+          python -m pip install -c constraints.txt -r requirements.txt
+
+      - name: Import smoke (platform-neutral modules)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import importlib
+          import importlib.util
+          import sys
+          modules = [
+              "agents.experiment_sandbox",
+              "agents.experiment_container",
+              "agents.container_guardian",
+              "agents.experiment_acceptance",
+              "agents.experiment_evaluator",
+          ]
+          if importlib.util.find_spec("agents.container_reaper") is not None:
+              modules.append("agents.container_reaper")
+          for name in modules:
+              mod = importlib.import_module(name)
+              print("imported", name, "from", getattr(mod, "__file__", "?"))
+          sandbox = importlib.import_module("agents.experiment_sandbox")
+          assert getattr(sandbox, "_KERNEL", "missing") is None or sys.platform == "win32"
+          if sys.platform != "win32":
+              assert sandbox.host_worker_available() is False
+              assert sandbox._KERNEL is None
+          print("import_smoke_ok", sys.platform)
+          PY
+
+      - name: Platform / sandbox / container / permission / budget suite
+        run: |
+          set -euo pipefail
+          args=(
+            tests/agents/test_experiment_sandbox_platform.py
+            tests/agents/test_experiment_sandbox.py
+            tests/agents/test_experiment_container.py
+            tests/agents/test_experiment_container_integration.py
+            tests/ci/test_offline_network_guard.py
+            tests/permissions/test_permission_policy.py
+            tests/permissions/test_permission_enforcement.py
+            tests/permissions/test_execution_authorization.py
+            tests/budget/test_budget_pricing.py
+          )
+          if [[ -f tests/agents/test_container_reaper.py ]]; then
+            args+=(tests/agents/test_container_reaper.py)
+          fi
+          python -m pytest -q -p no:cacheprovider -rs "${args[@]}" \
+            --junitxml=platform-${{ matrix.job_group }}-junit.xml
+
+      - name: Summarize skips and Docker eligibility
+        if: always()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, shutil, subprocess, sys
+          print("ARC_CONTAINER_ISOLATION_TEST=", os.environ.get("ARC_CONTAINER_ISOLATION_TEST"))
+          print("docker_cli=", shutil.which("docker"))
+          print("engine_probe_skipped_by_default=True")
+          print("note=skipped container_integration tests are not isolation evidence")
+          print("platform=", sys.platform)
+          PY
+
+      - name: Upload junit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-${{ matrix.job_group }}-junit
+          path: platform-${{ matrix.job_group }}-junit.xml
+          if-no-files-found: ignore

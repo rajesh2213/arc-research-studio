@@ -1,0 +1,163 @@
+{
+  "fixture_id": "retrieval_known_answer_v1",
+  "kind": "correctness_fixture",
+  "human_labelled_benchmark": false,
+  "statement": "Correctness fixture for ARC embedding retrieval and reranking. Section 'contract' uses hand-set vectors and hand-set reranker grades; every expected order was worked out by hand from those numbers and the documented score-then-chunk-id rule before the tests ran. Section 'published' copies outputs printed in the model publishers' documentation. Section 'authored' is a small set of expectations written by the fixture author (the coding assistant) before the models ran; it is not a human-labelled benchmark. None of the expected values were produced by ARC retrieval or by running the models under test. Passing this fixture does not measure retrieval quality on research papers.",
+  "contract": {
+    "papers": {
+      "fixture_paper_lowrank": "Fixture paper A: low-rank adapters (synthetic)",
+      "fixture_paper_quant": "Fixture paper B: 4-bit base weights (synthetic)",
+      "fixture_paper_decomp": "Fixture paper C: weight decomposition (synthetic)",
+      "fixture_paper_misc": "Fixture paper D: off-topic and misleading text (synthetic)"
+    },
+    "axes": ["adapter_training", "quantization", "decomposition", "off_topic"],
+    "corpus": [
+      {
+        "chunk_id": "ka_lora_update",
+        "paper_id": "fixture_paper_lowrank",
+        "text": "LoRA freezes the pretrained weights and trains two small matrices whose product is added to them.",
+        "embedding": [1.0, 0.0, 0.0, 0.0]
+      },
+      {
+        "chunk_id": "ka_lora_rank",
+        "paper_id": "fixture_paper_lowrank",
+        "text": "The adapter dimension r sets how many trainable parameters the factorized delta contributes.",
+        "embedding": [0.8, 0.0, 0.2, 0.0]
+      },
+      {
+        "chunk_id": "ka_quant_nf4",
+        "paper_id": "fixture_paper_quant",
+        "text": "Base weights are stored in 4-bit NormalFloat and dequantized to bf16 for each forward pass.",
+        "embedding": [0.0, 1.0, 0.0, 0.0]
+      },
+      {
+        "chunk_id": "ka_decomp_mag",
+        "paper_id": "fixture_paper_decomp",
+        "text": "Each pretrained weight is split into a magnitude vector and a direction matrix.",
+        "embedding": [0.1, 0.0, 1.0, 0.0]
+      },
+      {
+        "chunk_id": "ka_decoy_rank",
+        "paper_id": "fixture_paper_misc",
+        "text": "Low rank, update, adaptation: the club fell to a low rank after the league update forced an adaptation of the roster.",
+        "embedding": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "chunk_id": "ka_decoy_quant",
+        "paper_id": "fixture_paper_misc",
+        "text": "The drum machine snaps every note to the grid, which musicians call quantizing the groove.",
+        "embedding": [0.05, 0.0, 0.0, 1.0]
+      },
+      {
+        "chunk_id": "ka_unrelated",
+        "paper_id": "fixture_paper_misc",
+        "text": "The bakery opens at seven and sells rye bread.",
+        "embedding": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "ka_q_adapter",
+        "question": "low rank adaptation update",
+        "embedding": [1.0, 0.0, 0.0, 0.0],
+        "relevant_chunk_ids": ["ka_lora_update"],
+        "lexical_decoy_chunk_ids": ["ka_decoy_rank"],
+        "irrelevant_chunk_ids": ["ka_unrelated", "ka_quant_nf4"],
+        "rerank_grades": {
+          "ka_lora_update": 3,
+          "ka_lora_rank": 1,
+          "ka_decomp_mag": 1,
+          "ka_quant_nf4": 0,
+          "ka_decoy_rank": 0,
+          "ka_decoy_quant": 0,
+          "ka_unrelated": 0
+        },
+        "expected": {
+          "vector_order": ["ka_lora_update", "ka_lora_rank", "ka_decomp_mag", "ka_decoy_quant", "ka_decoy_rank", "ka_quant_nf4", "ka_unrelated"],
+          "vector_scores": {
+            "ka_lora_update": 1.0,
+            "ka_lora_rank": 0.9701425,
+            "ka_decomp_mag": 0.0995037,
+            "ka_decoy_quant": 0.0499376,
+            "ka_decoy_rank": 0.0,
+            "ka_quant_nf4": 0.0,
+            "ka_unrelated": 0.0
+          },
+          "bm25_order": ["ka_decoy_rank"],
+          "hybrid_rrf_order": ["ka_decoy_rank", "ka_lora_update", "ka_lora_rank", "ka_decomp_mag", "ka_decoy_quant", "ka_quant_nf4", "ka_unrelated"],
+          "rerank_order": ["ka_lora_update", "ka_decomp_mag", "ka_lora_rank", "ka_decoy_quant", "ka_decoy_rank", "ka_quant_nf4", "ka_unrelated"],
+          "hybrid_rrf_rerank_top3": ["ka_lora_update", "ka_decomp_mag", "ka_lora_rank"]
+        },
+        "derivation": "Vector: query and chunk vectors are L2-normalized, so each score is the adapter_training component of the normalized chunk vector: 1, 0.8/sqrt(0.68), 0.1/sqrt(1.01), 0.05/sqrt(1.0025), then three zeros ordered by chunk id. BM25: only ka_decoy_rank contains any of the tokens low, rank, adaptation, update. RRF with k0=60 and equal weights: ka_decoy_rank gets 1/65 + 1/61, ahead of ka_lora_update at 1/61, then 1/62, 1/63, 1/64, 1/66, 1/67. Rerank: grade descending, equal grades by chunk id."
+      },
+      {
+        "query_id": "ka_q_quant",
+        "question": "how are base weights compressed to four bits",
+        "embedding": [0.0, 1.0, 0.0, 0.0],
+        "relevant_chunk_ids": ["ka_quant_nf4"],
+        "lexical_decoy_chunk_ids": ["ka_decoy_quant"],
+        "irrelevant_chunk_ids": ["ka_unrelated"],
+        "rerank_grades": {
+          "ka_quant_nf4": 3,
+          "ka_decoy_quant": 0,
+          "ka_unrelated": 0
+        },
+        "expected": {
+          "vector_top3": ["ka_quant_nf4", "ka_decomp_mag", "ka_decoy_quant"],
+          "vector_min_score_0_5": ["ka_quant_nf4"],
+          "rerank_order": ["ka_quant_nf4", "ka_decoy_quant", "ka_unrelated"]
+        },
+        "derivation": "Only ka_quant_nf4 has a quantization component, so it scores 1 and every other chunk scores 0; zeros are ordered by chunk id. With min_score 0.5 only one result exists, so fewer than top_k results come back."
+      }
+    ]
+  },
+  "published": {
+    "embedding": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "source": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/v3.0.0/README.md",
+      "source_note": "Getting Started example in the Sentence Transformers v3.0.0 README: SentenceTransformer(\"all-MiniLM-L6-v2\"), model.similarity on the three sentences below.",
+      "sentences": ["The weather is lovely today.", "It's so sunny outside!", "He drove to the stadium."],
+      "cosine": [[1.0, 0.6660, 0.1046], [0.6660, 1.0, 0.1411], [0.1046, 0.1411, 1.0]],
+      "tolerance": 0.005,
+      "tolerance_note": "The source prints four decimals. The tolerance also allows library and CPU differences; it is fixed before the run."
+    },
+    "rerank": {
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "source": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+      "source_note": "Usage with SentenceTransformers on the model card. The card repository was renamed from ms-marco-MiniLM-L-6-v2 to ms-marco-MiniLM-L6-v2.",
+      "query": "How many people live in Berlin?",
+      "passages": [
+        {
+          "chunk_id": "pub_berlin_population",
+          "text": "Berlin had a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers.",
+          "score": 8.607138,
+          "role": "relevant"
+        },
+        {
+          "chunk_id": "pub_berlin_museums",
+          "text": "Berlin is well known for its museums.",
+          "score": -4.320078,
+          "role": "lexically_misleading"
+        }
+      ],
+      "tolerance": 0.01,
+      "tolerance_note": "Raw logits; the tolerance is fixed before the run."
+    }
+  },
+  "authored": {
+    "note": "Expectations written by the fixture author before the models ran. They are rank-order checks only. They are not human-labelled and not a benchmark.",
+    "queries": [
+      {
+        "query_id": "auth_lora_params",
+        "question": "How many trainable parameters does LoRA add?",
+        "candidates": [
+          {"chunk_id": "auth_relevant", "role": "relevant", "text": "LoRA adds only the two small factor matrices as trainable weights, a tiny fraction of the full model's size."},
+          {"chunk_id": "auth_decoy_radio", "role": "lexically_misleading", "text": "Parameters for the LoRa radio link: trainable antennas add range to many long-distance sensors."},
+          {"chunk_id": "auth_unrelated", "role": "irrelevant", "text": "The bakery opens at seven and sells rye bread."}
+        ],
+        "expected_first": "auth_relevant",
+        "expected_last": "auth_unrelated"
+      }
+    ]
+  }
+}

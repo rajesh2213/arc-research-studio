@@ -1,0 +1,66 @@
+{
+  "protocol": "d3-e5-heldout 1.0.0 (draft)",
+  "evidence_supplied": {
+    "preregistration": null,
+    "held_out": null,
+    "reference_verifications": [],
+    "attestations": []
+  },
+  "readiness": {
+    "status": "not_ready",
+    "blockers": {
+      "not_ready": [
+        "unresolved threshold:T-selection",
+        "unresolved threshold:T-optimum",
+        "unresolved decision:D-size",
+        "unresolved decision:D-cases",
+        "unresolved decision:D-generator",
+        "unresolved decision:D-people",
+        "the protocol is a draft",
+        "no preregistration record"
+      ],
+      "awaiting_independent_set": [
+        "no held-out set has been provided"
+      ],
+      "awaiting_reference_verification": [
+        "25 development published values are not verified against their sources",
+        "held-out references cannot be verified before a held-out set exists"
+      ],
+      "awaiting_independent_review": [
+        "no qualifying authorship attestation",
+        "no qualifying independent_verification attestation",
+        "no qualifying access_control attestation",
+        "no qualifying evaluation_authorization attestation"
+      ]
+    },
+    "protocol_fingerprint": "5c36534f381f5125f217c14bba82492ad06521c899b4de5156c61d4c3eb5b1a6",
+    "synthetic": false
+  },
+  "unresolved": [
+    "threshold:T-selection",
+    "threshold:T-optimum",
+    "decision:D-size",
+    "decision:D-cases",
+    "decision:D-generator",
+    "decision:D-people"
+  ],
+  "integrity": {
+    "enforced": [
+      "A protocol, preregistration, run lock or run result whose content differs from its recorded fingerprint is detected.",
+      "Preregistration refuses an incomplete protocol, unresolved decisions, code that differs from the recorded identities, and a development set other than the frozen one.",
+      "Records are written with exclusive create; these tools refuse to overwrite a preregistration, a run lock or a run result.",
+      "A second locked attempt for the same preregistration and held-out set is refused; a repeat needs a new protocol version whose change record names the earlier attempt and a reason.",
+      "A run whose code, protocol, configuration or held-out set differs from the preregistered identities is invalidated in its record."
+    ],
+    "attested_not_enforced": [
+      "Who authored the held-out set, and that its author is independent of the generator's developers.",
+      "That a second person verified the held-out answers and the cited references against their sources.",
+      "That the held-out set was withheld from developers and the generator until preregistration.",
+      "That a person authorized the evaluation run."
+    ],
+    "not_guaranteed": [
+      "A person with write access can delete or edit local files and recompute fingerprints; nothing here signs records or timestamps them externally.",
+      "Version control history is the only external trail, and these tools do not commit anything."
+    ]
+  }
+}

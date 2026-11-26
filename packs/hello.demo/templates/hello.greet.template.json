@@ -1,0 +1,7 @@
+{
+  "template_id": "hello.greet.template",
+  "operation": "hello:demo_greet",
+  "execution_level": "L1",
+  "execution_class": "in_process_registered",
+  "payload_example": {"name": "ARC"}
+}

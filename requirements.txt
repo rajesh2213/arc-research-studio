@@ -1,0 +1,6 @@
+# Dependencies are declared in pyproject.toml. This file installs the
+# editable checkout with the dev extra. Add extras as needed, for example
+#   pip install -e ".[dev,embeddings,postgres]"
+# Reproducible install against the verified pins:
+#   pip install -c constraints.txt -r requirements.txt
+-e .[dev]

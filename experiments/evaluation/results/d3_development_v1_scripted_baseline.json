@@ -1,0 +1,5407 @@
+{
+  "baseline": {
+    "kind": "d3_scripted_generator_baseline",
+    "dataset": {
+      "dataset_id": "d3-development",
+      "dataset_version": "1.0.0",
+      "fingerprint": "5570557d54ab0a321f472d199e80ca161ac485cab9860b22c7a32c3ea09d0c15"
+    },
+    "generator": {
+      "name": "scripted_comparison_generator",
+      "version": "d3.0",
+      "strategies": [
+        "greedy_minimax",
+        "greedy_balanced",
+        "first_unresolved",
+        "odd_even_transposition",
+        "pruned_odd_even_transposition"
+      ],
+      "model_used": false
+    },
+    "capability_version": "d3.0",
+    "code_fingerprints": {
+      "src/science/comparison_programs.py": "08d064fae94e0db638f50e015cd38e1ddbd491fe3c1b91d012a0715d68b3df6a",
+      "src/science/comparison_generator.py": "cb6f682a14df4ba11fdc880f8f5bcbb5ed64f7352f290455a43d2bf60fca8b67",
+      "src/science/comparison_candidates.py": "af1d32e811f201830689d814d26d7428e4e7de7ed8d2060718ada7f44e9b7cd5",
+      "src/science/comparison_seeding.py": "8781a187d49ae0caa89cf998b4b41eca31ee088fcc1d16205a0ef9e5e0db95cd",
+      "src/science/d3_baseline.py": "2d422e5e3a454f327a37f5260a3826417ff5f5ef9a9c58ca5c3e05c9992596a1",
+      "src/agents/method_development.py": "6d034311faedf64e56b56eddc29265dc822331e950b4b6409a4f0dfdfd8d8eee",
+      "src/agents/method_stage.py": "b3e9f57a5279fc12d5a0d6e7d915670593872dd2ec00444a561e70f5640082e5",
+      "src/agents/decision_record.py": "ef8f291ee0c6bb2f647719f84f009f9f9867f7e38bb7b2d6fdb62cb053f6edf0"
+    },
+    "protocol": {
+      "required_evidence": [
+        "software",
+        "mathematical",
+        "simulated_performance"
+      ],
+      "resolution": 1e-09,
+      "method_budget": {
+        "max_candidates": 10,
+        "max_revisions": 4,
+        "max_depth": 2
+      },
+      "selection_rule": "A candidate is selected only if it is supported within scope, meets every success criterion and beats every declared baseline on the primary measure by more than the resolution; declared tie-breaks then separate candidates, otherwise the result is tied.",
+      "case_status": {
+        "measured": "The run ended selected, tied or with no qualifying candidate, and no evaluator audit blocked a candidate.",
+        "inconclusive": "The run was blocked, or an audit blocked a candidate (the evaluator's own paths disagreed).",
+        "excluded": "The task is not accepted by the capability as recorded."
+      },
+      "optimality_assessment": {
+        "matches_lower_bound": "The best correct generated candidate's worst case equals the largest derived lower bound: optimal in the comparison model, given ARC's exhaustive check.",
+        "above_lower_bound": "The best correct generated candidate is above every derived lower bound; whether it is optimal is not established, because no published value is verified.",
+        "no_correct_generated_candidate": "No generated candidate passed the correctness checks."
+      },
+      "not_scored": "Differences from cited, unverified published values are reported for information only."
+    },
+    "results": [
+      {
+        "problem_id": "d3d-sort-02",
+        "family": "sort",
+        "difficulty": "easy",
+        "task": {
+          "family": "sort",
+          "size": 2
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-003 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 1,
+          "rejected": 4,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 1.0,
+              "mean_comparisons": 1.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 1.0,
+              "mean_comparisons": 1.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 1.0,
+              "mean_comparisons": 1.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 1.0,
+              "mean_comparisons": 1.0,
+              "program_size": 3.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 1.0,
+            "baseline_value": 1.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 1.0,
+            "baseline_value": 1.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 1.0,
+            "baseline_value": 1.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 1.0,
+        "best_baseline_worst_case": 1.0,
+        "derived_lower_bound": 1,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 1,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 1,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "dcd7b8f357b0430273ac437991bc3e22365b925bd55371d06a9fe31ed203d6f7"
+      },
+      {
+        "problem_id": "d3d-sort-03",
+        "family": "sort",
+        "difficulty": "easy",
+        "task": {
+          "family": "sort",
+          "size": 3
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-003 on worst_case_comparisons (tie)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-003 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0,
+              "program_size": 4.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-002",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-003",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 3.0,
+        "best_baseline_worst_case": 3.0,
+        "derived_lower_bound": 3,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 3,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 2,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "ba44bbb6032c71b2ec2c75dffc87348dd0595adae11d9010bcae5b9bdb3eb550"
+      },
+      {
+        "problem_id": "d3d-sort-04",
+        "family": "sort",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "sort",
+          "size": 4
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-004": [
+            "Not better than baseline cand-002 on worst_case_comparisons (tie)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 3,
+          "rejected": 2,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 4.916666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.666666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 6.5
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.666666666666667,
+              "program_size": 47.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 4.833333333333333,
+              "program_size": 47.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 6.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 5.0,
+            "baseline_value": 7.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 6.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-002",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-003",
+            "candidate_value": 6.0,
+            "baseline_value": 7.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 6.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-002",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-003",
+            "candidate_value": 6.0,
+            "baseline_value": 7.0,
+            "outcome": "better"
+          }
+        ],
+        "best_generated_worst_case": 5.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 5,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 5,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "b741177a5de13648789ee8fc15f5d05504f904073f3dfef250145c8a6f5b0869"
+      },
+      {
+        "problem_id": "d3d-sort-05",
+        "family": "sort",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "sort",
+          "size": 5
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-004",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 7.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 3,
+          "rejected": 2,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 7.716666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 8.0,
+              "mean_comparisons": 7.166666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 12.0,
+              "mean_comparisons": 10.95
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 6.933333333333334,
+              "program_size": 239.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 7.4,
+              "program_size": 239.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 10.0,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 7.0,
+            "baseline_value": 10.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 7.0,
+            "baseline_value": 8.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 7.0,
+            "baseline_value": 12.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 10.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-002",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-003",
+            "candidate_value": 10.0,
+            "baseline_value": 12.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 10.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-002",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-003",
+            "candidate_value": 10.0,
+            "baseline_value": 12.0,
+            "outcome": "better"
+          }
+        ],
+        "best_generated_worst_case": 7.0,
+        "best_baseline_worst_case": 8.0,
+        "derived_lower_bound": 7,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 7,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "ec7d260467e769c310d6343ed530ad2cd2c72353761f63371fb4663fe704abdd"
+      },
+      {
+        "problem_id": "d3d-sort-06",
+        "family": "sort",
+        "difficulty": "difficult",
+        "task": {
+          "family": "sort",
+          "size": 6
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-004",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 10.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie).",
+            "Not better than baseline cand-002 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 3,
+          "rejected": 2,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 11.05
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 11.0,
+              "mean_comparisons": 9.833333333333334
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 17.0,
+              "mean_comparisons": 15.133333333333333
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 9.577777777777778,
+              "program_size": 1439.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 10.3,
+              "program_size": 1439.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 15.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 10.0,
+            "baseline_value": 11.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 10.0,
+            "baseline_value": 17.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 15.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-002",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-003",
+            "candidate_value": 15.0,
+            "baseline_value": 17.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 15.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-002",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-003",
+            "candidate_value": 15.0,
+            "baseline_value": 17.0,
+            "outcome": "better"
+          }
+        ],
+        "best_generated_worst_case": 10.0,
+        "best_baseline_worst_case": 11.0,
+        "derived_lower_bound": 10,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 10,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "215d1bd16da08836efd705b3a0100759e71b57441794da042f31668e9226f290"
+      },
+      {
+        "problem_id": "d3d-sort-05-b7",
+        "family": "sort",
+        "difficulty": "difficult",
+        "task": {
+          "family": "sort",
+          "size": 5,
+          "max_comparisons": 7
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "met_in_run",
+        "selected": {
+          "candidate_id": "cand-004",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 7.0
+        },
+        "tied": [],
+        "not_eligible": {},
+        "generation": {
+          "accepted": 1,
+          "rejected": 4,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 10 comparisons exceed the budget of 7.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 10 comparisons exceed the budget of 7.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "out_of_budget",
+              "reason": "Up to 10 comparisons exceed the budget of 7.",
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 7.716666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 8.0,
+              "mean_comparisons": 7.166666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 12.0,
+              "mean_comparisons": 10.95
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 6.933333333333334,
+              "program_size": 239.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 7.0,
+            "baseline_value": 10.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-002",
+            "candidate_value": 7.0,
+            "baseline_value": 8.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-003",
+            "candidate_value": 7.0,
+            "baseline_value": 12.0,
+            "outcome": "better"
+          }
+        ],
+        "best_generated_worst_case": 7.0,
+        "best_baseline_worst_case": 8.0,
+        "derived_lower_bound": 7,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 7,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 1,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "c45bd9ad5774e70341b812eb4fdcbe11f20df447bd2e350232d6d13d0bff466b"
+      },
+      {
+        "problem_id": "d3d-select-03-r0",
+        "family": "select",
+        "difficulty": "easy",
+        "task": {
+          "family": "select",
+          "size": 3,
+          "rank": 0
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 2.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 3,
+          "rejected": 2,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 2.0,
+              "mean_comparisons": 2.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.3333333333333335,
+              "program_size": 9.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0,
+              "program_size": 4.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 2.0,
+            "baseline_value": 3.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 2.0,
+        "best_baseline_worst_case": 3.0,
+        "derived_lower_bound": 2,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 2,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "51ddb524bc09e13ef0d0c041b55353d78d784fa2cc364cfa2d8e780837cf6677"
+      },
+      {
+        "problem_id": "d3d-select-05-r4",
+        "family": "select",
+        "difficulty": "easy",
+        "task": {
+          "family": "select",
+          "size": 5,
+          "rank": 4
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 4.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 4,
+          "rejected": 1,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 8.0,
+              "mean_comparisons": 7.166666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 4.0,
+              "mean_comparisons": 4.0,
+              "program_size": 31.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 5.533333333333333,
+              "program_size": 115.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 10.0,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 4.0,
+            "baseline_value": 8.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 8.0,
+            "outcome": "better"
+          }
+        ],
+        "best_generated_worst_case": 4.0,
+        "best_baseline_worst_case": 8.0,
+        "derived_lower_bound": 4,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 4,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 4,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "0b12ff363375ee3ea588115f2cce45101d297befbff8a6ea0e615d150ebaef2e"
+      },
+      {
+        "problem_id": "d3d-select-04-r1",
+        "family": "select",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "select",
+          "size": 4,
+          "rank": 1
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 4,
+          "rejected": 1,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.666666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.166666666666667,
+              "program_size": 35.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "greedy_balanced",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 4.666666666666667,
+              "program_size": 43.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 4.5,
+              "program_size": 39.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 5.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 4,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 4,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 1.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 4,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "48c267a76b3a203c98d640bedbde3507b1da293dc8d128d0a715ba9b4a9075db"
+      },
+      {
+        "problem_id": "d3d-select-06-r1",
+        "family": "select",
+        "difficulty": "difficult",
+        "task": {
+          "family": "select",
+          "size": 6,
+          "rank": 1
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 10.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 5,
+          "rejected": 0,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 11.0,
+              "mean_comparisons": 9.833333333333334
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 7.083333333333333,
+              "program_size": 399.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "greedy_balanced",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 9.2,
+              "program_size": 907.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 8.7,
+              "program_size": 815.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 13.0,
+              "mean_comparisons": 13.0,
+              "program_size": 14.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 11.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 13.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 10.0,
+        "best_baseline_worst_case": 11.0,
+        "derived_lower_bound": 5,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 7,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 3.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 5,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "1b7b583c0231bfc5a436ae5ec64495d444de17eba82dfc50751502c76cbe63ca"
+      },
+      {
+        "problem_id": "d3d-select-05-r2",
+        "family": "select",
+        "difficulty": "difficult",
+        "task": {
+          "family": "select",
+          "size": 5,
+          "rank": 2
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 7.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 5,
+          "rejected": 0,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 8.0,
+              "mean_comparisons": 7.166666666666667
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 6.266666666666667,
+              "program_size": 143.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "greedy_balanced",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 9.0,
+              "mean_comparisons": 7.066666666666666,
+              "program_size": 207.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 6.733333333333333,
+              "program_size": 171.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 10.0,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 9.0,
+              "mean_comparisons": 9.0,
+              "program_size": 10.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 7.0,
+            "baseline_value": 8.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 9.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 9.0,
+            "baseline_value": 8.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 7.0,
+        "best_baseline_worst_case": 8.0,
+        "derived_lower_bound": 5,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 6,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 1.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 5,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "53091b9ea72eab23327833d6deaa6e4c1b5f8184cdba8233ffc1e4a6b3a5fcee"
+      },
+      {
+        "problem_id": "d3d-select-06-r2",
+        "family": "select",
+        "difficulty": "difficult",
+        "task": {
+          "family": "select",
+          "size": 6,
+          "rank": 2
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 10.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 5,
+          "rejected": 0,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "promising_but_unvalidated",
+            "checks": {
+              "exhaustive": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 11.0,
+              "mean_comparisons": 9.833333333333334
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 8.71111111111111,
+              "program_size": 767.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "greedy_balanced",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 13.0,
+              "mean_comparisons": 10.1,
+              "program_size": 1215.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 9.066666666666666,
+              "program_size": 855.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 13.0,
+              "mean_comparisons": 13.0,
+              "program_size": 14.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 11.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 13.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 13.0,
+            "baseline_value": 11.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 10.0,
+        "best_baseline_worst_case": 11.0,
+        "derived_lower_bound": 6,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 8,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 2.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 5,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "a9b5e969dfcd784b46ba3f8c34278c3278df0f84674349659a67e3aaf03a8d2f"
+      },
+      {
+        "problem_id": "d3d-select-05-r2-b6",
+        "family": "select",
+        "difficulty": "difficult",
+        "task": {
+          "family": "select",
+          "size": 5,
+          "rank": 2,
+          "max_comparisons": 6
+        },
+        "outcome": "no_admissible_generated_candidate",
+        "engine_outcome": "rejected",
+        "stop_reason": "problem_rejected",
+        "problem_issues": [
+          "No candidate seed was given, so there is nothing to develop."
+        ],
+        "case_status": "inconclusive",
+        "case_reason": "no candidate met a threshold whose attainability rests only on an unverified citation",
+        "threshold_attainability": "unestablished",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {},
+        "generation": {
+          "accepted": 0,
+          "rejected": 5,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 7 comparisons exceed the budget of 6.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 9 comparisons exceed the budget of 6.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 10 comparisons exceed the budget of 6.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "out_of_budget",
+              "reason": "Up to 10 comparisons exceed the budget of 6.",
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "out_of_budget",
+              "reason": "Up to 9 comparisons exceed the budget of 6.",
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [],
+        "baseline_comparisons": [],
+        "best_generated_worst_case": null,
+        "best_baseline_worst_case": null,
+        "derived_lower_bound": 5,
+        "optimality": "no_correct_generated_candidate",
+        "cited_reference": {
+          "value": 6,
+          "status": "cited_unverified",
+          "difference_of_best_generated": null,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 0,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "16855ca1f302f39b8e9b3f75077cb2479498d4163582407ee0e30d6bc23051d1"
+      },
+      {
+        "problem_id": "d3d-minmax-02",
+        "family": "min_max",
+        "difficulty": "easy",
+        "task": {
+          "family": "min_max",
+          "size": 2
+        },
+        "outcome": "no_admissible_generated_candidate",
+        "engine_outcome": "rejected",
+        "stop_reason": "problem_rejected",
+        "problem_issues": [
+          "No candidate seed was given, so there is nothing to develop."
+        ],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {},
+        "generation": {
+          "accepted": 0,
+          "rejected": 5,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [],
+        "baseline_comparisons": [],
+        "best_generated_worst_case": null,
+        "best_baseline_worst_case": null,
+        "derived_lower_bound": 1,
+        "optimality": "no_correct_generated_candidate",
+        "cited_reference": {
+          "value": 1,
+          "status": "cited_unverified",
+          "difference_of_best_generated": null,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 0,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "c333ca13b81281770c97ce587b0c4e8038c0d39db96da600ade8c30883dc59c3"
+      },
+      {
+        "problem_id": "d3d-minmax-03",
+        "family": "min_max",
+        "difficulty": "easy",
+        "task": {
+          "family": "min_max",
+          "size": 3
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0,
+              "program_size": 4.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0,
+              "program_size": 4.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 3.0,
+        "best_baseline_worst_case": 3.0,
+        "derived_lower_bound": 3,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 3,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 2,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "5090e18cd7bb17f2c9a792827cf3b2db83aad7cb078bbe665625c2330b6acd82"
+      },
+      {
+        "problem_id": "d3d-minmax-04",
+        "family": "min_max",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "min_max",
+          "size": 4
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 4.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 4,
+          "rejected": 1,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 5.0,
+              "program_size": 6.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 4.0,
+              "mean_comparisons": 4.0,
+              "program_size": 31.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 4.666666666666667,
+              "program_size": 43.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 5.0,
+              "program_size": 6.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 4.0,
+            "baseline_value": 5.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 4.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 4,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 4,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 4,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "2c80177bc50966f543ef0e53599048387a3799cfa162213266d8c574a9f62e56"
+      },
+      {
+        "problem_id": "d3d-minmax-05",
+        "family": "min_max",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "min_max",
+          "size": 5
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-003",
+          "origin": "generated_seed",
+          "strategy": "greedy_balanced",
+          "worst_case_comparisons": 6.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-006": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 5,
+          "rejected": 0,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 7.0,
+              "program_size": 8.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 127.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "greedy_balanced",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 5.8,
+              "program_size": 95.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 6.866666666666666,
+              "program_size": 187.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 10.0,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-006",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 9.0,
+              "mean_comparisons": 9.0,
+              "program_size": 10.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 7.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 7.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 7.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 7.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-006",
+            "baseline_id": "cand-001",
+            "candidate_value": 9.0,
+            "baseline_value": 7.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 6.0,
+        "best_baseline_worst_case": 7.0,
+        "derived_lower_bound": 5,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 6,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 5,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "896eeb462c79a30b17cd4eab717bcd1d63aff3a37c219282d2d926b290c7902e"
+      },
+      {
+        "problem_id": "d3d-minmax-06",
+        "family": "min_max",
+        "difficulty": "difficult",
+        "task": {
+          "family": "min_max",
+          "size": 6
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 7.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-005": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 4,
+          "rejected": 1,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 9.0,
+              "mean_comparisons": 9.0,
+              "program_size": 10.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 7.0,
+              "mean_comparisons": 7.0,
+              "program_size": 255.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "first_unresolved",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 9.266666666666667,
+              "program_size": 955.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-005",
+            "origin": "generated_seed",
+            "strategy": "pruned_odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 12.0,
+              "mean_comparisons": 12.0,
+              "program_size": 13.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 7.0,
+            "baseline_value": 9.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 9.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 9.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-005",
+            "baseline_id": "cand-001",
+            "candidate_value": 12.0,
+            "baseline_value": 9.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 7.0,
+        "best_baseline_worst_case": 9.0,
+        "derived_lower_bound": 5,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 7,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 4,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "57a425e13f96e092395916365b7c0bf3780e018ff95c85d776df90d288ebe18c"
+      },
+      {
+        "problem_id": "d3d-merge-02-s1",
+        "family": "merge",
+        "difficulty": "easy",
+        "task": {
+          "family": "merge",
+          "size": 2,
+          "split": 1
+        },
+        "outcome": "no_admissible_generated_candidate",
+        "engine_outcome": "rejected",
+        "stop_reason": "problem_rejected",
+        "problem_issues": [
+          "No candidate seed was given, so there is nothing to develop."
+        ],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {},
+        "generation": {
+          "accepted": 0,
+          "rejected": 5,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [],
+        "baseline_comparisons": [],
+        "best_generated_worst_case": null,
+        "best_baseline_worst_case": null,
+        "derived_lower_bound": 1,
+        "optimality": "no_correct_generated_candidate",
+        "cited_reference": {
+          "value": 1,
+          "status": "cited_unverified",
+          "difference_of_best_generated": null,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 0,
+          "revisions": 0
+        },
+        "notes": [],
+        "record_fingerprint": "cf5bffadff03618e7094dd08188ecd42831a99c8b722ccafcd1f0bec7cae41cb"
+      },
+      {
+        "problem_id": "d3d-merge-04-s1",
+        "family": "merge",
+        "difficulty": "easy",
+        "task": {
+          "family": "merge",
+          "size": 4,
+          "split": 1
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 2.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.25,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 2.0,
+              "mean_comparisons": 2.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-003",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 3.0,
+              "program_size": 4.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 2.0,
+            "baseline_value": 3.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 3.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 3.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 2.0,
+        "best_baseline_worst_case": 3.0,
+        "derived_lower_bound": 2,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 2,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "98336d7eb262408c442944b0ece2ceadad411b21338eff3c53c7fac1b3e9e8bd"
+      },
+      {
+        "problem_id": "d3d-merge-04-s2",
+        "family": "merge",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "merge",
+          "size": 4,
+          "split": 2
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 1,
+          "rejected": 4,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-002",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 4.0,
+              "mean_comparisons": 4.0,
+              "program_size": 5.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 3.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 4.0,
+            "baseline_value": 3.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 4.0,
+        "best_baseline_worst_case": 3.0,
+        "derived_lower_bound": 3,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 3,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 1.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 2,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "050052a4b41c198f4c30124300e87b4defbc05e8296f3e697f7ffd523c77bb4e"
+      },
+      {
+        "problem_id": "d3d-merge-05-s3",
+        "family": "merge",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "merge",
+          "size": 5,
+          "split": 3
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 4.0,
+              "mean_comparisons": 3.5,
+              "program_size": 19.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 4.0,
+              "mean_comparisons": 3.4,
+              "program_size": 19.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 10.0,
+              "mean_comparisons": 10.0,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-003",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 6.0,
+              "mean_comparisons": 6.0,
+              "program_size": 7.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 4.0,
+            "baseline_value": 4.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 10.0,
+            "baseline_value": 4.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 6.0,
+            "baseline_value": 4.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 4.0,
+        "best_baseline_worst_case": 4.0,
+        "derived_lower_bound": 4,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 4,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "c015d5b768717913b731e74d2c69d59642079afee2ba4ff213b36b6bf8989b94"
+      },
+      {
+        "problem_id": "d3d-merge-06-s5",
+        "family": "merge",
+        "difficulty": "intermediate",
+        "task": {
+          "family": "merge",
+          "size": 6,
+          "split": 5
+        },
+        "outcome": "candidate_selected",
+        "engine_outcome": "candidate_selected",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": {
+          "candidate_id": "cand-002",
+          "origin": "generated_seed",
+          "strategy": "greedy_minimax",
+          "worst_case_comparisons": 3.0
+        },
+        "tied": [],
+        "not_eligible": {
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 3.3333333333333335,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 3.0,
+              "mean_comparisons": 2.6666666666666665,
+              "program_size": 11.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-003",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 5.0,
+              "program_size": 6.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 3.0,
+            "baseline_value": 5.0,
+            "outcome": "better"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          }
+        ],
+        "best_generated_worst_case": 3.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 3,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 3,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "6ddbf3c0a065dd27a7863301e6d51ae028e286337162558127d81d6e62e45f37"
+      },
+      {
+        "problem_id": "d3d-merge-06-s2",
+        "family": "merge",
+        "difficulty": "difficult",
+        "task": {
+          "family": "merge",
+          "size": 6,
+          "split": 2
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.266666666666667,
+              "program_size": 29.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.0,
+              "program_size": 29.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-003",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 8.0,
+              "mean_comparisons": 8.0,
+              "program_size": 9.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 8.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 5.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 4,
+        "optimality": "above_lower_bound",
+        "cited_reference": {
+          "value": 5,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "4c239d45db544080c3d3c383c55d21db2a3d7ecee13c773ba705cbd7c1d18f4d"
+      },
+      {
+        "problem_id": "d3d-merge-06-s3",
+        "family": "merge",
+        "difficulty": "difficult",
+        "task": {
+          "family": "merge",
+          "size": 6,
+          "split": 3
+        },
+        "outcome": "no_candidate_met_criteria",
+        "engine_outcome": "no_candidate_met_criteria",
+        "stop_reason": "no_pending_candidates",
+        "problem_issues": [],
+        "case_status": "measured",
+        "case_reason": null,
+        "threshold_attainability": "all_pairs_budget",
+        "selected": null,
+        "tied": [],
+        "not_eligible": {
+          "cand-002": [
+            "Not better than baseline cand-001 on worst_case_comparisons (tie)."
+          ],
+          "cand-003": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ],
+          "cand-004": [
+            "Not better than baseline cand-001 on worst_case_comparisons (worse)."
+          ]
+        },
+        "generation": {
+          "accepted": 2,
+          "rejected": 3,
+          "proposals": [
+            {
+              "strategy": "greedy_minimax",
+              "kind": "search",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "greedy_balanced",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to greedy_minimax on every input.",
+              "duplicate_of": "greedy_minimax"
+            },
+            {
+              "strategy": "first_unresolved",
+              "kind": "search",
+              "derived_from": null,
+              "status": "duplicate",
+              "reason": "Behaves identically to baseline 1 on every input.",
+              "duplicate_of": "baseline 1"
+            },
+            {
+              "strategy": "odd_even_transposition",
+              "kind": "known_method",
+              "derived_from": null,
+              "status": "accepted",
+              "reason": null,
+              "duplicate_of": null
+            },
+            {
+              "strategy": "pruned_odd_even_transposition",
+              "kind": "transformation",
+              "derived_from": "odd_even_transposition",
+              "status": "duplicate",
+              "reason": "Behaves identically to odd_even_transposition on every input.",
+              "duplicate_of": "odd_even_transposition"
+            }
+          ],
+          "model_used": false
+        },
+        "candidates": [
+          {
+            "candidate_id": "cand-001",
+            "origin": "baseline",
+            "strategy": null,
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.5,
+              "program_size": 39.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-002",
+            "origin": "generated_seed",
+            "strategy": "greedy_minimax",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 5.0,
+              "mean_comparisons": 4.4,
+              "program_size": 39.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-003",
+            "origin": "generated_seed",
+            "strategy": "odd_even_transposition",
+            "parent_id": null,
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 15.0,
+              "mean_comparisons": 15.0,
+              "program_size": 16.0
+            },
+            "counterexamples": 0
+          },
+          {
+            "candidate_id": "cand-004",
+            "origin": "revision",
+            "strategy": null,
+            "parent_id": "cand-003",
+            "status": "evaluated",
+            "issues": [],
+            "duplicate_of": null,
+            "decision": "supported_within_scope",
+            "checks": {
+              "exhaustive": "passed",
+              "entailment": "passed",
+              "count": "passed"
+            },
+            "measures": {
+              "worst_case_comparisons": 9.0,
+              "mean_comparisons": 9.0,
+              "program_size": 10.0
+            },
+            "counterexamples": 0
+          }
+        ],
+        "baseline_comparisons": [
+          {
+            "candidate_id": "cand-002",
+            "baseline_id": "cand-001",
+            "candidate_value": 5.0,
+            "baseline_value": 5.0,
+            "outcome": "tie"
+          },
+          {
+            "candidate_id": "cand-003",
+            "baseline_id": "cand-001",
+            "candidate_value": 15.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          },
+          {
+            "candidate_id": "cand-004",
+            "baseline_id": "cand-001",
+            "candidate_value": 9.0,
+            "baseline_value": 5.0,
+            "outcome": "worse"
+          }
+        ],
+        "best_generated_worst_case": 5.0,
+        "best_baseline_worst_case": 5.0,
+        "derived_lower_bound": 5,
+        "optimality": "matches_lower_bound",
+        "cited_reference": {
+          "value": 5,
+          "status": "cited_unverified",
+          "difference_of_best_generated": 0.0,
+          "scored": false
+        },
+        "budget_used": {
+          "candidates": 3,
+          "revisions": 1
+        },
+        "notes": [],
+        "record_fingerprint": "d3316c91722337be6c33110137296c693cf77db55fe4269ed850bd23b3f05895"
+      }
+    ],
+    "summary": {
+      "problems": 25,
+      "outcomes": {
+        "candidate_selected": 13,
+        "no_admissible_generated_candidate": 3,
+        "no_candidate_met_criteria": 9
+      },
+      "case_status": {
+        "inconclusive": 1,
+        "measured": 24
+      },
+      "optimality": {
+        "above_lower_bound": 8,
+        "matches_lower_bound": 14,
+        "no_correct_generated_candidate": 3
+      },
+      "generated_selected": 13,
+      "by_family": {
+        "merge": {
+          "candidate_selected": 2,
+          "no_admissible_generated_candidate": 1,
+          "no_candidate_met_criteria": 4
+        },
+        "min_max": {
+          "candidate_selected": 3,
+          "no_admissible_generated_candidate": 1,
+          "no_candidate_met_criteria": 1
+        },
+        "select": {
+          "candidate_selected": 5,
+          "no_admissible_generated_candidate": 1,
+          "no_candidate_met_criteria": 1
+        },
+        "sort": {
+          "candidate_selected": 3,
+          "no_candidate_met_criteria": 3
+        }
+      }
+    },
+    "common_mode_dependencies": [
+      "The generator, the three checks and the duplicate key all use the same representation specification and interpreter semantics (science/comparison_programs.py).",
+      "The exhaustive check compares against Python's sorted(), which shares nothing with candidates; it runs candidates through the same interpreter the generator's duplicate screen uses.",
+      "The count audit consults the capability's published-optimum table, written by the same author as this set's references: a value that is too high would let an impossible count through, and one that is too low would block a correct candidate.",
+      "The recorded information bounds were written with the capability's lower_bound function; the compatibility check confirms they agree, which is consistency, not independent verification.",
+      "No reviewer outside ARC has checked the capability, the references or these results."
+    ],
+    "result_fingerprint": "26bf9a34948aa97791c5212b7e7bb817e83d2cd7f9ba0caa5ed12f7231af21a0"
+  },
+  "timing": {
+    "unit": "seconds",
+    "note": "One run on the development machine; not reproducible and not a speed benchmark.",
+    "per_problem": {
+      "d3d-sort-02": 0.019,
+      "d3d-sort-03": 0.027,
+      "d3d-sort-04": 0.039,
+      "d3d-sort-05": 0.216,
+      "d3d-sort-06": 1.327,
+      "d3d-sort-05-b7": 0.069,
+      "d3d-select-03-r0": 0.01,
+      "d3d-select-05-r4": 0.062,
+      "d3d-select-04-r1": 0.03,
+      "d3d-select-06-r1": 0.891,
+      "d3d-select-05-r2": 0.101,
+      "d3d-select-06-r2": 0.799,
+      "d3d-select-05-r2-b6": 0.018,
+      "d3d-minmax-02": 0.001,
+      "d3d-minmax-03": 0.011,
+      "d3d-minmax-04": 0.017,
+      "d3d-minmax-05": 0.136,
+      "d3d-minmax-06": 0.667,
+      "d3d-merge-02-s1": 0.001,
+      "d3d-merge-04-s1": 0.01,
+      "d3d-merge-04-s2": 0.011,
+      "d3d-merge-05-s3": 0.021,
+      "d3d-merge-06-s5": 0.06,
+      "d3d-merge-06-s2": 0.068,
+      "d3d-merge-06-s3": 0.056
+    },
+    "total": 4.667
+  }
+}

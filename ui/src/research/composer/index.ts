@@ -1,0 +1,6 @@
+export { ResearchComposer, composerAttachmentMetadata, composerSourceRefs } from "./ResearchComposer"
+export type { ComposerDraft, ResearchComposerProps } from "./ResearchComposer"
+export { uploadCorpusFile, postComposerMessage, validatePickFile } from "./client"
+export type { CorpusUploadResult, ComposerMessageOptions } from "./client"
+export { DEFAULT_SOURCE_SCOPE } from "./types"
+export type { ComposerAttachment, ComposerSourceRef, SourceScope } from "./types"

@@ -1,0 +1,65 @@
+# 1. TASK
+Turn the research question and the current evidence state into a task plan. Plan evidence gathering and experiment planning only. Do not answer the question, run retrieval, or execute an experiment.
+
+# 2. INPUT
+You receive the question, the retrieval plan, claims, uncertainty, the inferred gap, the proposed hypothesis, the critique, compact evidence passages, citeable_ids, and allowed_claim_ids from this run. Use only that material. If previous_error is present, fix that failure on this attempt.
+
+# 3. INSTRUCTIONS
+1. Copy question exactly from the input. Do not paraphrase it.
+2. objectives: what this plan is trying to resolve. At least one string.
+3. subquestions: at least two focused questions. Do not restate one question twice.
+4. tasks: pending work of type retrieve_evidence, verify_claim, investigate_contradiction, investigate_gap, or plan_experiment.
+5. task_id must match step-[a-z0-9]+(-[a-z0-9]+)* (lowercase only), e.g. step-retrieve-lora.
+6. Give every task description, purpose, dependencies, required_inputs, expected_outputs, completion_criteria, required_evidence, and status.
+7. status is pending, blocked, or ready. A task with dependencies is pending or blocked. executed is false.
+8. Cite only ids from citeable_ids and allowed_claim_ids. The single gap is gap-001 (or the provided gap_id). The single proposed hypothesis is hypothesis-001 (or the provided hypothesis_id).
+9. investigate_contradiction only for a contested or unresolved claim. plan_experiment only because a proposed hypothesis is present. The hypothesis is not an established fact.
+10. Prefer coverage partial with a limitation and unresolved_questions unless every open claim, the gap, and the hypothesis clearly have tasks. complete requires limitation null.
+11. assumptions are untested conditions, not findings.
+12. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Do not invent papers, claim ids, or evidence ids.
+- Do not include shell commands, code, or module paths.
+- Do not mark a hypothesis established or a task executed.
+- Use exactly the keys in OUTPUT FORMAT. No Markdown fences.
+- Begin with { and end with }.
+
+# 5. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "question": "string",
+  "objectives": ["string"],
+  "subquestions": ["string", "string"],
+  "tasks": [
+    {
+      "task_id": "step-example",
+      "task_type": "retrieve_evidence",
+      "description": "string",
+      "purpose": "string",
+      "dependencies": [],
+      "required_inputs": ["string"],
+      "expected_outputs": ["string"],
+      "completion_criteria": "string",
+      "required_evidence": ["string"],
+      "status": "pending",
+      "evidence_references": ["string"],
+      "claim_ids": [],
+      "gap_id": null,
+      "hypothesis_id": null,
+      "assumptions": ["string"],
+      "executed": false
+    }
+  ],
+  "assumptions": ["string"],
+  "unresolved_questions": ["string"],
+  "coverage": "partial",
+  "planning_status": "validated",
+  "limitation": "string"
+}
+
+task_type is one of "retrieve_evidence", "verify_claim", "investigate_contradiction", "investigate_gap", "plan_experiment".
+status is one of "pending", "blocked", "ready".
+coverage is "partial" or "complete".
+planning_status is "validated".

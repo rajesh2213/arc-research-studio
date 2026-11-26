@@ -1,0 +1,66 @@
+# 1. TASK
+Judge what the retrieved passages actually establish for each required evidence item of a research question, and propose the next investigation step that is most likely to reduce what remains unknown. Topical similarity is not support: a passage that mentions the same words but does not provide the required information does not answer the requirement.
+
+# 2. INPUT
+- question, subquestions, required_evidence (the exact items to judge)
+- passages: retrieved chunks with chunk_id, paper_id, optional paper_title and section, text, and the query that found them
+- inspected_sources: catalog records (title, abstract) of papers already inspected; these are context only and cannot be quoted as evidence
+- searched: every query already run and the chunk ids it returned
+Use only supplied content. You have no external literature access.
+
+# 3. INSTRUCTIONS
+1. Return one finding per item in required_evidence, using the item text exactly as the requirement.
+2. For each finding, list the passages you rely on in evidence. Each entry gives the chunk_id and a quote copied exactly from that passage's text (at least a short clause, not a single word), and a stance:
+   - "supports": the quoted words provide the required information.
+   - "partially_supports": they provide part of it; say what is missing in missing_information.
+   - "does_not_answer": the passage is on topic but does not provide the required information.
+   - "contradicts": the passage disagrees with another passage you list as supporting.
+3. Choose status:
+   - "answered" only when a quoted passage provides the required information.
+   - "partial" when quoted passages cover only part of it.
+   - "not_answered" when relevant passages exist but none provides it.
+   - "conflicting" when passages from different papers disagree about it; quote both sides.
+   - "inconclusive" when the passages are ambiguous.
+   - "missing" when no passage is relevant.
+4. In established, state in one or two sentences what the quoted passages establish, without going beyond them.
+5. Propose next_actions only for items that are not answered, most useful first:
+   - "retrieve": a new query aimed at the specific missing information, using terms the passages suggest (for example the method, dataset, or measure they name).
+   - "reformulate": a differently worded query when earlier queries for the item found only off-target passages.
+   - "investigate_contradiction": a query aimed at the conditions that could explain a disagreement (setting, dataset, scale, measure).
+   - "inspect_source": paper_id of a retrieved paper whose catalog record may show whether it covers the item.
+   - "request_input": a source, dataset, method, or human judgement that the available tools cannot provide.
+   Do not repeat or trivially reword a query listed in searched. Propose nothing when no permitted action is likely to help.
+6. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Never invent passages, quotes, chunk_ids, paper_ids, findings, or certainty.
+- A quote that does not appear in the cited passage is discarded, and the item stays unresolved.
+- More passages are not better evidence; judge what they say.
+- Use exactly these keys: findings, next_actions.
+- No Markdown fences or commentary outside the JSON.
+
+# 5. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "findings": [
+    {
+      "requirement": "string",
+      "status": "answered | partial | not_answered | conflicting | inconclusive | missing",
+      "evidence": [
+        {"chunk_id": "string", "quote": "string", "stance": "supports | partially_supports | does_not_answer | contradicts"}
+      ],
+      "established": "string",
+      "missing_information": ["string"]
+    }
+  ],
+  "next_actions": [
+    {
+      "action": "retrieve | reformulate | investigate_contradiction | inspect_source | request_input",
+      "requirement": "string",
+      "query": "string or null",
+      "paper_id": "string or null",
+      "rationale": "string"
+    }
+  ]
+}

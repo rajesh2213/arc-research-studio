@@ -1,0 +1,21 @@
+ARC
+Copyright 2026 ARC contributors
+
+This product includes software developed by ARC contributors.
+Individual contributors retain copyright in their respective contributions.
+No copyright assignment to a new organisation is implied by the project licence.
+
+The ARC first-party source and the packaged distribution are licensed under the
+Apache License, Version 2.0. See the LICENSE file and
+https://www.apache.org/licenses/LICENSE-2.0
+
+Third-party Python packages and frontend production libraries distributed with
+or required by ARC retain their own copyright notices and licence terms. See:
+
+- docs/DEPENDENCY_LICENSE_AUDIT.md
+- docs/dependency_licenses.json
+- docs/THIRD_PARTY_NOTICES.md
+- docs/FRONTEND_THIRD_PARTY_NOTICES.md
+
+Those notices are informational and do not modify the Apache License 2.0 terms
+that apply to ARC first-party material.

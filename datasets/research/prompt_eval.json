@@ -1,0 +1,891 @@
+{
+  "version": "1.0",
+  "description": "Shared test cases for ARC prompt library evaluation. The 10 planner cases are identical inputs for planner_v1 vs planner_v2.",
+  "metrics": [
+    "specificity",
+    "completeness",
+    "hallucination",
+    "actionability",
+    "format_correctness"
+  ],
+  "planner_versions": {
+    "planner_v1": "src/prompts/versions/planner_v1.txt",
+    "planner_v2": "src/prompts/versions/planner_v2.txt"
+  },
+  "metric_definitions": {
+    "specificity": "Concrete methods/metrics/facets vs vague restatement (0-1, higher better).",
+    "completeness": "Required fields present with adequate non-redundant coverage (0-1).",
+    "hallucination": "Reported as non_hallucination (0-1); inventing papers/results lowers score.",
+    "actionability": "Queries/evidence usable by retriever or next ARC stage (0-1).",
+    "format_correctness": "Valid JSON with exact keys and list[str] values (0-1)."
+  },
+  "cases": {
+    "planner": [
+      {
+        "id": "planner_01",
+        "input": {
+          "research_question": "How should dense and sparse retrievers be combined for scientific literature search?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "hybrid fusion",
+            "BM25 or SPLADE",
+            "dense",
+            "nDCG or Recall"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_02",
+        "input": {
+          "research_question": "What failure modes appear in RAG systems used for research question answering?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "citation hallucination",
+            "retrieved noise",
+            "faithfulness"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_03",
+        "input": {
+          "research_question": "When does LoRA match full fine-tuning for scientific NLP tasks?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "rank",
+            "data size",
+            "domain shift"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_04",
+        "input": {
+          "research_question": "How can multi-agent systems improve literature review quality?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "roles",
+            "tools",
+            "evaluation",
+            "failure loops"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_05",
+        "input": {
+          "research_question": "What chunking strategies best preserve equation context for methods retrieval from PDFs?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "section-aware",
+            "fixed windows",
+            "overlap"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_06",
+        "input": {
+          "research_question": "How should faithfulness of research assistants be evaluated beyond exact match?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "citation precision",
+            "entailment",
+            "human"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_07",
+        "input": {
+          "research_question": "Does QLoRA hurt citation-sensitive generation more than topic classification?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "4-bit",
+            "citation precision",
+            "classification"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_08",
+        "input": {
+          "research_question": "AI for science"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "clarifying",
+            "underspecified",
+            "scope"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": true
+        }
+      },
+      {
+        "id": "planner_09",
+        "input": {
+          "research_question": "Compare decoder-only and encoder-only embedding models for long scientific documents."
+        },
+        "gold_hints": {
+          "should_cover": [
+            "pooling",
+            "long documents",
+            "section-level"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      },
+      {
+        "id": "planner_10",
+        "input": {
+          "research_question": "How do research agents avoid redundant retrieval loops during long surveys?"
+        },
+        "gold_hints": {
+          "should_cover": [
+            "memory",
+            "near-duplicate",
+            "budget"
+          ],
+          "must_not": [
+            "invented paper titles",
+            "fabricated numeric results as facts"
+          ],
+          "ambiguous": false
+        }
+      }
+    ],
+    "synthesizer": [
+      {
+        "id": "synth_01",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_001",
+              "title": "Dense Retrieval for Research Documents",
+              "text": "Dense retrieval maps queries and documents into a shared embedding space. Domain-adapted encoders often outperform BM25 on conceptual queries."
+            },
+            {
+              "paper_id": "paper_003",
+              "title": "Hybrid Sparse-Dense Retrieval",
+              "text": "Sparse matching is strong for acronyms; dense vectors capture paraphrases. Hybrid fusion improves recall on synonym-heavy queries."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_02",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_002",
+              "title": "RAG Architectures and Failure Modes",
+              "text": "RAG couples retriever and generator. Failure modes include retrieved noise, citation hallucination, and latency from oversized contexts."
+            },
+            {
+              "paper_id": "paper_014",
+              "title": "Faithfulness Metrics for RAG",
+              "text": "RAG should be judged on faithfulness and citation precision. Human span-level attribution remains gold standard."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_03",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_007",
+              "title": "Parameter-Efficient Fine-Tuning with LoRA",
+              "text": "LoRA inserts low-rank matrices while freezing base weights. Modest ranks often match full fine-tuning on narrow research tasks."
+            },
+            {
+              "paper_id": "paper_008",
+              "title": "QLoRA",
+              "text": "QLoRA uses 4-bit quantization with LoRA for consumer GPUs and reports trade-offs for generation fluency."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_04",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_011",
+              "title": "Tool-Using Agents",
+              "text": "Agents plan literature reviews with search and PDF tools. Failures include looping searches and over-trusting abstracts."
+            },
+            {
+              "paper_id": "paper_012",
+              "title": "Multi-Agent Collaboration",
+              "text": "Role-specialized agents can surface conflicting findings that single-agent summaries smooth over."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_05",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_015",
+              "title": "Chunking Strategies",
+              "text": "Section-header chunking changes retrieval granularity. Figures and captions are often dropped."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_06",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_001",
+              "title": "Dense Retrieval for Research Documents",
+              "text": "Dense retrieval maps queries and documents into a shared embedding space. Domain-adapted encoders often outperform BM25 on conceptual queries."
+            },
+            {
+              "paper_id": "paper_002",
+              "title": "RAG Architectures and Failure Modes",
+              "text": "RAG couples retriever and generator. Failure modes include retrieved noise, citation hallucination, and latency from oversized contexts."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_07",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_003",
+              "title": "Hybrid Sparse-Dense Retrieval",
+              "text": "Sparse matching is strong for acronyms; dense vectors capture paraphrases. Hybrid fusion improves recall on synonym-heavy queries."
+            },
+            {
+              "paper_id": "paper_014",
+              "title": "Faithfulness Metrics for RAG",
+              "text": "RAG should be judged on faithfulness and citation precision. Human span-level attribution remains gold standard."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_08",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_007",
+              "title": "Parameter-Efficient Fine-Tuning with LoRA",
+              "text": "LoRA inserts low-rank matrices while freezing base weights. Modest ranks often match full fine-tuning on narrow research tasks."
+            },
+            {
+              "paper_id": "paper_011",
+              "title": "Tool-Using Agents",
+              "text": "Agents plan literature reviews with search and PDF tools. Failures include looping searches and over-trusting abstracts."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_09",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_008",
+              "title": "QLoRA",
+              "text": "QLoRA uses 4-bit quantization with LoRA for consumer GPUs and reports trade-offs for generation fluency."
+            },
+            {
+              "paper_id": "paper_018",
+              "title": "Agent Memory Architectures",
+              "text": "Vector stores and knowledge graphs support long-horizon literature surveys beyond a single context window."
+            }
+          ]
+        }
+      },
+      {
+        "id": "synth_10",
+        "input": {
+          "papers": [
+            {
+              "paper_id": "paper_012",
+              "title": "Multi-Agent Collaboration",
+              "text": "Role-specialized agents can surface conflicting findings that single-agent summaries smooth over."
+            },
+            {
+              "paper_id": "paper_018",
+              "title": "Agent Memory Architectures",
+              "text": "Vector stores and knowledge graphs support long-horizon literature surveys beyond a single context window."
+            }
+          ]
+        }
+      }
+    ],
+    "gap_detector": [
+      {
+        "id": "gap_01",
+        "input": {
+          "research_question": "How to combine sparse and dense retrieval?",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "Hybrids help synonym and rare-term queries",
+                "paper_ids": [
+                  "paper_001",
+                  "paper_003"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_003",
+                "limitation": "No analysis of which query types should skip fusion",
+                "category": "inferred",
+                "basis": "Only reports fused scores"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_02",
+        "input": {
+          "research_question": "RAG faithfulness",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "Citation hallucination is a major failure mode",
+                "paper_ids": [
+                  "paper_002",
+                  "paper_014"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_014",
+                "limitation": "NLI metrics struggle with hedges",
+                "category": "author_reported",
+                "basis": "Evaluation discussion"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_03",
+        "input": {
+          "research_question": "LoRA vs full FT",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "Modest LoRA ranks can match full FT in-domain",
+                "paper_ids": [
+                  "paper_007"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_007",
+                "limitation": "Out-of-domain transfer under-tested",
+                "category": "inferred",
+                "basis": "Narrow tasks only"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_04",
+        "input": {
+          "research_question": "Multi-agent literature review",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "Role specialization can surface conflicts",
+                "paper_ids": [
+                  "paper_012"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_011",
+                "limitation": "Looping search not systematically measured",
+                "category": "author_reported",
+                "basis": "Failure cases listed without metrics"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_05",
+        "input": {
+          "research_question": "PDF chunking for methods",
+          "synthesis": {
+            "methods": [
+              {
+                "paper_id": "paper_015",
+                "method": "section-header chunking",
+                "notes": ""
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_015",
+                "limitation": "Figures and captions dropped",
+                "category": "author_reported",
+                "basis": "Stated in text"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_06",
+        "input": {
+          "research_question": "Decoder-only embeddings for long papers",
+          "synthesis": {
+            "limitations": [
+              {
+                "paper_id": "paper_005",
+                "limitation": "Long structured PDF evaluation limited",
+                "category": "inferred",
+                "basis": "Short-text focus"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_07",
+        "input": {
+          "research_question": "Research QA evaluation",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "EM alone is insufficient",
+                "paper_ids": [
+                  "paper_014"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_08",
+        "input": {
+          "research_question": "QLoRA for research assistants",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "QLoRA reduces VRAM",
+                "paper_ids": [
+                  "paper_008"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_008",
+                "limitation": "Citation-sensitive trade-offs underexplored",
+                "category": "inferred",
+                "basis": "Focus on fluency/VRAM"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gap_09",
+        "input": {
+          "research_question": "Insufficient evidence stress test",
+          "synthesis": {
+            "agreements": [],
+            "contradictions": [],
+            "limitations": [],
+            "methods": []
+          }
+        }
+      },
+      {
+        "id": "gap_10",
+        "input": {
+          "research_question": "Agent memory for surveys",
+          "synthesis": {
+            "agreements": [
+              {
+                "claim": "External memory needed beyond context window",
+                "paper_ids": [
+                  "paper_018"
+                ]
+              }
+            ],
+            "limitations": [
+              {
+                "paper_id": "paper_018",
+                "limitation": "Write policies must balance clutter vs contradictions",
+                "category": "author_reported",
+                "basis": "Memory policy discussion"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "hypothesis_generator": [
+      {
+        "id": "hyp_01",
+        "input": {
+          "gap": "No query-conditioned routing between sparse/dense/hybrid for scientific search.",
+          "evidence": [
+            {
+              "paper_id": "paper_003",
+              "finding": "Hybrid helps overall but query-type failures not analyzed",
+              "how_it_supports_gap": "Fused scores hide routing opportunities"
+            }
+          ],
+          "why_unsolved": "Benchmarks report single fused metrics."
+        }
+      },
+      {
+        "id": "hyp_02",
+        "input": {
+          "gap": "Faithfulness metrics mishandle scientific hedging.",
+          "evidence": [
+            {
+              "paper_id": "paper_014",
+              "finding": "NLI-based faithfulness used automatically",
+              "how_it_supports_gap": "Binary entailment fits hedges poorly"
+            }
+          ],
+          "why_unsolved": "No hedged-supported label standard."
+        }
+      },
+      {
+        "id": "hyp_03",
+        "input": {
+          "gap": "LoRA module choice for retrieval is heuristic.",
+          "evidence": [
+            {
+              "paper_id": "paper_007",
+              "finding": "Attention LoRA common; MLP under-ablated",
+              "how_it_supports_gap": "No module selection rule"
+            }
+          ],
+          "why_unsolved": "Ablations fix q/k/v only."
+        }
+      },
+      {
+        "id": "hyp_04",
+        "input": {
+          "gap": "Literature agents lack measured conflict resolution quality.",
+          "evidence": [
+            {
+              "paper_id": "paper_012",
+              "finding": "Multi-agent debate can surface conflicts",
+              "how_it_supports_gap": "No conflict-card metric"
+            }
+          ],
+          "why_unsolved": "Acknowledgment rate not standardized."
+        }
+      },
+      {
+        "id": "hyp_05",
+        "input": {
+          "gap": "Chunking drops figure/caption evidence for methods questions.",
+          "evidence": [
+            {
+              "paper_id": "paper_015",
+              "finding": "Figures and captions discarded",
+              "how_it_supports_gap": "Visual methods details never indexed"
+            }
+          ],
+          "why_unsolved": "Text-only chunkers dominate."
+        }
+      },
+      {
+        "id": "hyp_06",
+        "input": {
+          "gap": "Decoder-only embedders under-tested on long PDFs.",
+          "evidence": [
+            {
+              "paper_id": "paper_005",
+              "finding": "Competitive on short embedding tasks",
+              "how_it_supports_gap": "Section-level long-doc MRR missing"
+            }
+          ],
+          "why_unsolved": "No matched long-PDF comparison."
+        }
+      },
+      {
+        "id": "hyp_07",
+        "input": {
+          "gap": "Research QA leakage is hard to control.",
+          "evidence": [
+            {
+              "paper_id": "paper_019",
+              "finding": "Leakage controls required",
+              "how_it_supports_gap": "Pretraining overlap may inflate scores"
+            }
+          ],
+          "why_unsolved": "No standard contamination audit."
+        }
+      },
+      {
+        "id": "hyp_08",
+        "input": {
+          "gap": "QLoRA may regress citation precision more than classification F1.",
+          "evidence": [
+            {
+              "paper_id": "paper_008",
+              "finding": "VRAM savings emphasized",
+              "how_it_supports_gap": "Citation-sensitive risk unclear"
+            }
+          ],
+          "why_unsolved": "Matched LoRA vs QLoRA citation metrics rare."
+        }
+      },
+      {
+        "id": "hyp_09",
+        "input": {
+          "gap": "Insufficient evidence to state a gap.",
+          "evidence": [],
+          "why_unsolved": "No synthesis provided."
+        }
+      },
+      {
+        "id": "hyp_10",
+        "input": {
+          "gap": "Vector memory causes near-duplicate retrieval loops.",
+          "evidence": [
+            {
+              "paper_id": "paper_018",
+              "finding": "Write policies needed to avoid clutter",
+              "how_it_supports_gap": "Without rejection, similar abstracts re-fetched"
+            }
+          ],
+          "why_unsolved": "No evaluated epsilon write policy."
+        }
+      }
+    ],
+    "critic": [
+      {
+        "id": "crit_01",
+        "input": {
+          "hypothesis": "If a query-type router sends entity queries to BM25 and paraphrase queries to dense, nDCG@10 will beat always-on hybrid.",
+          "proposed_method": "Train a classifier on 4k labeled queries; compare router vs always-hybrid.",
+          "expected_effect": "Overall nDCG@10 +2%.",
+          "failure_conditions": [
+            "Router accuracy <60%"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_003",
+              "finding": "Hybrids help without query-type analysis"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_02",
+        "input": {
+          "hypothesis": "Three-way hedged faithfulness labels raise Spearman correlation vs binary NLI.",
+          "proposed_method": "Reannotate 300 sentences; evaluate on 100 summaries.",
+          "expected_effect": "Correlation +0.1.",
+          "failure_conditions": [
+            "Hedge-class kappa <0.4"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_014",
+              "finding": "NLI faithfulness hedge issues"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_03",
+        "input": {
+          "hypothesis": "LoRA on attention+MLP beats attention-only for dual-encoder adaptation at fixed rank.",
+          "proposed_method": "Matched contrastive ablations; Recall@10.",
+          "expected_effect": "Paraphrase Recall@10 improves.",
+          "failure_conditions": [
+            "No gain across seeds"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_007",
+              "finding": "LoRA often targets attention"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_04",
+        "input": {
+          "hypothesis": "Mandatory conflict cards raise contradiction acknowledgment.",
+          "proposed_method": "50 conflict questions; with/without conflict-card tool.",
+          "expected_effect": "Acknowledgment rate doubles.",
+          "failure_conditions": [
+            "Length alone explains gains"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_012",
+              "finding": "Multi-agent debate surfaces conflicts"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_05",
+        "input": {
+          "hypothesis": "Equation-preserving chunks improve methods Recall@5 vs fixed 512-token windows.",
+          "proposed_method": "Parallel indexes; length-matched control.",
+          "expected_effect": "Recall@5 +0.08.",
+          "failure_conditions": [
+            "Gains vanish under length match"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_015",
+              "finding": "Section chunking; figures dropped"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_06",
+        "input": {
+          "hypothesis": "Section-aware pooling lets decoder-only embedders match encoder MRR on long papers.",
+          "proposed_method": "Matched-size dual encoders; section MRR.",
+          "expected_effect": "MRR within 0.02 of encoder.",
+          "failure_conditions": [
+            "Higher cost, no quality win"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_005",
+              "finding": "Decoder-only competitive on short tasks"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_07",
+        "input": {
+          "hypothesis": "Contamination audits reduce overestimated RAG gains.",
+          "proposed_method": "Membership tests; report metric deltas.",
+          "expected_effect": "Corrected EM drops on contaminated subsets.",
+          "failure_conditions": [
+            "High false positive audit"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_019",
+              "finding": "Leakage controls needed"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_08",
+        "input": {
+          "hypothesis": "QLoRA shows larger relative drop on citation precision than topic-classification F1 vs 16-bit LoRA.",
+          "proposed_method": "Matched r/steps/data; report F1, citation precision, VRAM.",
+          "expected_effect": "Citation gap > classification gap.",
+          "failure_conditions": [
+            "Equal drops"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_008",
+              "finding": "QLoRA VRAM benefits noted"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crit_09",
+        "input": {
+          "hypothesis": "Something will improve research AI.",
+          "proposed_method": "Try things.",
+          "expected_effect": "Better results.",
+          "failure_conditions": [],
+          "evidence": []
+        }
+      },
+      {
+        "id": "crit_10",
+        "input": {
+          "hypothesis": "Near-duplicate memory rejection increases unique papers visited per budget.",
+          "proposed_method": "Agents with/without epsilon rejection; measure unique ids.",
+          "expected_effect": "Unique papers +50%.",
+          "failure_conditions": [
+            "Conflicts suppressed by similarity"
+          ],
+          "evidence": [
+            {
+              "paper_id": "paper_018",
+              "finding": "Write policies needed"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

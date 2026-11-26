@@ -1,0 +1,14 @@
+{
+  "name": "arc-ui-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:packaged": "playwright test --project=chromium-packaged",
+    "test:viewports": "playwright test --project=chromium-packaged --project=laptop --project=tablet --project=mobile",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

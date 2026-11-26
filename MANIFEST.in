@@ -1,0 +1,30 @@
+# Wheel/sdist ship runtime package only (src + legal notices). Docs/tests/CI stay in git.
+include LICENSE NOTICE THIRD_PARTY_NOTICES.txt pyproject.toml README.md
+include .env.example
+
+graft src
+
+recursive-exclude docs *
+recursive-exclude tests *
+recursive-exclude experiments *
+recursive-exclude benchmarks *
+recursive-exclude ci-artifacts *
+recursive-exclude ci-dist *
+recursive-exclude scripts *
+recursive-exclude .github *
+recursive-exclude alembic *
+recursive-exclude docker *
+recursive-exclude notebooks *
+recursive-exclude packs *
+recursive-exclude models *
+recursive-exclude ui *
+recursive-exclude artifacts *
+recursive-exclude build *
+recursive-exclude dist *
+
+global-exclude *.py[cod] __pycache__ .pytest_cache .mypy_cache
+global-exclude *.so *.dylib *.dll
+global-exclude .DS_Store Thumbs.db
+
+global-exclude *.md *.MD *.markdown
+recursive-exclude * *.md

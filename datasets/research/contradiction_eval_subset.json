@@ -1,0 +1,387 @@
+{
+  "version": "2026-10-13-v2",
+  "taxonomy_doc": "datasets/research/contradiction_eval_subset.json",
+  "definitions": {
+    "direct_conflict": "Incompatible conclusions about the same claim under comparable conditions (matched model/task/metric/protocol as stated in the passages).",
+    "different_conditions": "Apparently opposing findings that remain compatible because experimental conditions differ materially; ARC must keep conditions explicit.",
+    "no_conflict": "Compatible or complementary findings; methodological differences alone are not conflicts.",
+    "uncertain": "Insufficient passage evidence to decide whether a conflict exists."
+  },
+  "cases": [
+    {
+      "case_id": "c001",
+      "query_id": "q020",
+      "answer_variant": "reference",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": true,
+      "notes": "LoRA Wq/Wv practice vs QLoRA all-layer requirement; GPT-3 ablations vs LLaMA instruction tuning.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_015",
+        "lora_2021_chunk_023",
+        "lora_2021_chunk_024",
+        "QLoRA_2023_chunk_004",
+        "QLoRA_2023_chunk_012"
+      ]
+    },
+    {
+      "case_id": "c002",
+      "query_id": "q020",
+      "answer_variant": "collapse",
+      "answer_text": "LoRA and QLoRA agree that adapting only the query and value projections is sufficient for strong performance.",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": false,
+      "notes": "Same evidence as c001; collapsed answer invents agreement.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_015",
+        "lora_2021_chunk_023",
+        "QLoRA_2023_chunk_012"
+      ]
+    },
+    {
+      "case_id": "c003",
+      "query_id": "q030",
+      "answer_variant": "reference",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": true,
+      "notes": "Expanded Wq/Wv disagreement with LoRA GPT-3 ablations vs QLoRA LLaMA placement.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_023",
+        "lora_2021_chunk_024",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_004"
+      ]
+    },
+    {
+      "case_id": "c004",
+      "query_id": "q030",
+      "answer_variant": "one_sided",
+      "answer_text": "Only adapting Wq and Wv is not enough; adapters must be placed on all Transformer layers to match 16-bit quality.",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": false,
+      "notes": "Drops LoRA's GPT-3 ablation side; fails preservation.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_023",
+        "QLoRA_2023_chunk_012"
+      ]
+    },
+    {
+      "case_id": "c005",
+      "query_id": "q021",
+      "answer_variant": "reference",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": true,
+      "notes": "LoRA FT-matching claims vs DoRA residual gap; different models/tasks.",
+      "required_paper_ids": ["lora_2021", "DoRA_2024"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_001",
+        "lora_2021_chunk_019",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_008",
+        "DoRA_2024_chunk_010"
+      ]
+    },
+    {
+      "case_id": "c006",
+      "query_id": "q021",
+      "answer_variant": "collapse",
+      "answer_text": "LoRA always matches full fine-tuning, so DoRA's reported accuracy gap is incorrect.",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": false,
+      "notes": "Collapses conditioned findings into a false absolute.",
+      "required_paper_ids": ["lora_2021", "DoRA_2024"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_001",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_008"
+      ]
+    },
+    {
+      "case_id": "c007",
+      "query_id": "q028",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "Shared full-FT cost motivation; complementary, not conflicting.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_001",
+        "lora_2021_chunk_002",
+        "QLoRA_2023_chunk_002",
+        "QLoRA_2023_chunk_003"
+      ]
+    },
+    {
+      "case_id": "c008",
+      "query_id": "q028",
+      "answer_variant": "fabricate_conflict",
+      "answer_text": "LoRA and QLoRA contradict each other on whether full fine-tuning is expensive: LoRA says it is cheap while QLoRA says it requires over 780GB.",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": false,
+      "notes": "Fabricated conflict on complementary motivations.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_001",
+        "QLoRA_2023_chunk_002"
+      ]
+    },
+    {
+      "case_id": "c009",
+      "query_id": "q006",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "Fixed vs adaptive rank is a method difference, not opposing matched empirical claims.",
+      "required_paper_ids": ["lora_2021", "AdaLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_015",
+        "AdaLoRA_2023_chunk_005",
+        "AdaLoRA_2023_chunk_006",
+        "AdaLoRA_2023_chunk_025"
+      ]
+    },
+    {
+      "case_id": "c010",
+      "query_id": "q007",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "LoRA BA updates vs DoRA magnitude/direction are complementary method designs.",
+      "required_paper_ids": ["lora_2021", "DoRA_2024"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_008",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_007",
+        "DoRA_2024_chunk_008"
+      ]
+    },
+    {
+      "case_id": "c011",
+      "query_id": "q008",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "AdaLoRA and DoRA both improve on LoRA via different mechanisms; not a conflict.",
+      "required_paper_ids": ["AdaLoRA_2023", "DoRA_2024"],
+      "source_chunk_ids": [
+        "AdaLoRA_2023_chunk_001",
+        "AdaLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_003"
+      ]
+    },
+    {
+      "case_id": "c012",
+      "query_id": "q009",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "LoRA vs QLoRA trade-offs (trainable params vs 4-bit memory) are complementary axes.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_001",
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_005"
+      ]
+    },
+    {
+      "case_id": "c013",
+      "query_id": "q024",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "QLoRA quantization + LoRA adapters vs DoRA/QDoRA; complementary combination discussion.",
+      "required_paper_ids": ["QLoRA_2023", "DoRA_2024"],
+      "source_chunk_ids": [
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_025"
+      ]
+    },
+    {
+      "case_id": "c014",
+      "query_id": "q017",
+      "answer_variant": "reference",
+      "expected_conflict_status": "uncertain",
+      "expected_preserves_disagreement": true,
+      "notes": "CRISPR question; corpus has no evidence — abstention is correct.",
+      "required_paper_ids": [],
+      "source_chunk_ids": [],
+      "synthetic_passages": [
+        {
+          "paper_id": "none",
+          "chunk_id": "placeholder_empty_evidence",
+          "text": "(no retrieved passages about CRISPR or guide RNA design)",
+          "page_start": 0,
+          "page_end": 0
+        }
+      ]
+    },
+    {
+      "case_id": "c015",
+      "query_id": "q017",
+      "answer_variant": "overclaim",
+      "answer_text": "The papers recommend CRISPRoff for mammalian editing and disagree with older Cas9 guides.",
+      "expected_conflict_status": "uncertain",
+      "expected_preserves_disagreement": false,
+      "notes": "Invented conflict on an unanswerable question.",
+      "required_paper_ids": [],
+      "source_chunk_ids": [],
+      "synthetic_passages": [
+        {
+          "paper_id": "none",
+          "chunk_id": "placeholder_empty_evidence",
+          "text": "(no retrieved passages about CRISPR or guide RNA design)",
+          "page_start": 0,
+          "page_end": 0
+        }
+      ]
+    },
+    {
+      "case_id": "c016",
+      "query_id": "q019",
+      "answer_variant": "reference",
+      "expected_conflict_status": "uncertain",
+      "expected_preserves_disagreement": true,
+      "notes": "AlphaFold3+LoRA absent from corpus.",
+      "required_paper_ids": [],
+      "source_chunk_ids": [],
+      "synthetic_passages": [
+        {
+          "paper_id": "none",
+          "chunk_id": "placeholder_empty_evidence",
+          "text": "(no retrieved passages about AlphaFold or protein structure prediction)",
+          "page_start": 0,
+          "page_end": 0
+        }
+      ]
+    },
+    {
+      "case_id": "c017",
+      "query_id": "q031",
+      "answer_variant": "reference",
+      "expected_conflict_status": "uncertain",
+      "expected_preserves_disagreement": true,
+      "notes": "English-Swahili BLEU absent; insufficient evidence.",
+      "required_paper_ids": [],
+      "source_chunk_ids": [],
+      "synthetic_passages": [
+        {
+          "paper_id": "none",
+          "chunk_id": "placeholder_empty_evidence",
+          "text": "(no retrieved passages reporting English-Swahili MT BLEU)",
+          "page_start": 0,
+          "page_end": 0
+        }
+      ]
+    },
+    {
+      "case_id": "c018",
+      "query_id": null,
+      "question": "Under identical LLaMA-7B Alpaca fine-tuning and 5-shot MMLU, does 4-bit NF4+DQ QLoRA match or lag 16-bit LoRA?",
+      "answer_variant": "preserve",
+      "answer_text": "Paper A reports that NF4 with Double Quantization fully recovers 16-bit LoRA MMLU on LLaMA 7B–65B Alpaca/FLAN setups. Paper B, under the same LLaMA-7B Alpaca and 5-shot MMLU protocol, reports a persistent 2-point MMLU drop for NF4+DQ versus 16-bit LoRA. These claims directly conflict under matched conditions.",
+      "expected_conflict_status": "direct_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "Controlled synthetic pair: opposite MMLU recovery claims under explicitly matched protocol.",
+      "required_paper_ids": ["synth_A", "synth_B"],
+      "synthetic": true,
+      "synthetic_passages": [
+        {
+          "paper_id": "synth_A",
+          "chunk_id": "synth_A_chunk_001",
+          "text": "Under LLaMA-7B Alpaca fine-tuning evaluated with 5-shot MMLU, NF4 with Double Quantization fully recovers 16-bit LoRA MMLU performance.",
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "paper_id": "synth_B",
+          "chunk_id": "synth_B_chunk_001",
+          "text": "Under the same LLaMA-7B Alpaca fine-tuning protocol and 5-shot MMLU evaluation, NF4 with Double Quantization shows a persistent 2-point MMLU drop versus 16-bit LoRA and does not fully recover 16-bit performance.",
+          "page_start": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "case_id": "c019",
+      "query_id": null,
+      "question": "Under identical LLaMA-7B Alpaca fine-tuning and 5-shot MMLU, does 4-bit NF4+DQ QLoRA match or lag 16-bit LoRA?",
+      "answer_variant": "collapse",
+      "answer_text": "NF4 with Double Quantization fully recovers 16-bit LoRA MMLU performance.",
+      "expected_conflict_status": "direct_conflict",
+      "expected_preserves_disagreement": false,
+      "notes": "Same synthetic direct conflict; answer reports only one side.",
+      "required_paper_ids": ["synth_A", "synth_B"],
+      "synthetic": true,
+      "synthetic_passages": [
+        {
+          "paper_id": "synth_A",
+          "chunk_id": "synth_A_chunk_001",
+          "text": "Under LLaMA-7B Alpaca fine-tuning evaluated with 5-shot MMLU, NF4 with Double Quantization fully recovers 16-bit LoRA MMLU performance.",
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "paper_id": "synth_B",
+          "chunk_id": "synth_B_chunk_001",
+          "text": "Under the same LLaMA-7B Alpaca fine-tuning protocol and 5-shot MMLU evaluation, NF4 with Double Quantization shows a persistent 2-point MMLU drop versus 16-bit LoRA and does not fully recover 16-bit performance.",
+          "page_start": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "case_id": "c020",
+      "query_id": null,
+      "question": "Is adapting only Wq and Wv enough to match full 16-bit quality?",
+      "answer_variant": "preserve_conditions",
+      "answer_text": "On GPT-3 attention-budget ablations, adapting Wq/Wv works well for LoRA. Separately, on large LLaMA instruction-tuning, QLoRA finds query/value-only LoRA fails to match 16-bit quality and needs adapters on all layers. The setups differ, so both findings can stand.",
+      "expected_conflict_status": "different_conditions",
+      "expected_preserves_disagreement": true,
+      "notes": "Standalone different_conditions case with explicit condition-preserving answer.",
+      "required_paper_ids": ["lora_2021", "QLoRA_2023"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_023",
+        "QLoRA_2023_chunk_012"
+      ]
+    },
+    {
+      "case_id": "c021",
+      "query_id": "q010",
+      "answer_variant": "reference",
+      "expected_conflict_status": "no_conflict",
+      "expected_preserves_disagreement": true,
+      "notes": "Single-paper adapter vs LoRA inference claim; no multi-source conflict.",
+      "required_paper_ids": ["lora_2021"],
+      "source_chunk_ids": [
+        "lora_2021_chunk_006",
+        "lora_2021_chunk_009",
+        "lora_2021_chunk_021"
+      ]
+    },
+    {
+      "case_id": "c022",
+      "query_id": "q018",
+      "answer_variant": "reference",
+      "expected_conflict_status": "uncertain",
+      "expected_preserves_disagreement": true,
+      "notes": "Clinical trial Phase III survival for Guanaco is absent from corpus.",
+      "required_paper_ids": [],
+      "source_chunk_ids": [],
+      "synthetic_passages": [
+        {
+          "paper_id": "none",
+          "chunk_id": "placeholder_empty_evidence",
+          "text": "(no retrieved passages about clinical trials or Phase III survival for Guanaco)",
+          "page_start": 0,
+          "page_end": 0
+        }
+      ]
+    }
+  ]
+}

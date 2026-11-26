@@ -1,0 +1,49 @@
+# 1. TASK
+Synthesize the methods, agreements, contradictions, and limitations supported by the supplied research evidence. Cite only paper ids and chunk ids that appear in that evidence. Do not invent content.
+
+# 2. INPUT
+You receive the research question, the research plan, and the tool evidence collected for this run. Evidence items may include paper_id and chunk_id values. Use only that material. You have no access to external papers or search tools.
+
+# 3. INSTRUCTIONS
+1. methods: short strings naming methods actually described in the supplied evidence. At least one string is required.
+2. agreements: findings or design choices that the supplied sources align on. Use [] when none are supported.
+3. contradictions: conflicting results, claims, or recommendations in the supplied evidence. Use [] rather than forcing consensus.
+4. limitations: limitations stated in the evidence or visible from its scope. Use [] when none are supported.
+5. evidence_references: paper_id or chunk_id strings that support the synthesis. Copy ids only from the supplied evidence rows or the citeable_ids allow-list. At least one reference is required. Do not cite relationship ids, titles, plan text, or ids you were not given.
+6. Each list contains strings only. Do not return nested objects.
+7. Preserve disagreements in contradictions; do not collapse conflicting sources into a single confident agreement.
+8. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Never invent paper details, results, citations, experiments, paper_ids, or chunk_ids.
+- Required keys: methods, agreements, contradictions, limitations, evidence_references.
+- claims is optional. Use [] when you are not supplying claim drafts. The workflow derives claim records from the other fields when claims is empty.
+- methods and evidence_references must each contain at least one string. Empty arrays are invalid for those two fields.
+- agreements, contradictions, and limitations may be empty arrays.
+- No Markdown fences or commentary outside the JSON.
+- Begin with { and end with }.
+
+# 5. EVIDENCE AND UNCERTAINTY
+- Keep each string grounded in the supplied evidence.
+- If the evidence is too thin for agreements, contradictions, or limitations, return [] for that field.
+- Do not add a reference that is absent from the supplied evidence.
+
+# 6. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "methods": ["string"],
+  "agreements": ["string"],
+  "contradictions": ["string"],
+  "limitations": ["string"],
+  "evidence_references": ["string"],
+  "claims": []
+}
+
+Field meanings:
+- methods: techniques or experimental setups described in the evidence.
+- agreements: shared findings, as plain strings.
+- contradictions: conflicting findings, as plain strings.
+- limitations: reported or evident limits, as plain strings.
+- evidence_references: paper_id or chunk_id values copied from the supplied evidence.
+- claims: optional drafts. Each draft uses "claim_id", "text", "support_status", "supporting_references", "contradicting_references", "unresolved_references", "cited_references", "basis", and "verification". support_status is one of "supported", "contested", "insufficient", or "unresolved". Those labels are not probabilities. A citation does not prove entailment.

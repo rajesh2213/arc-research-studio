@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "kind": "arc_release_capability_evidence_map",
+  "updated": "2026-11-22",
+  "baseline": {
+    "branch": "work/prior gated work-rl07",
+    "head": "2fcff3edde7e3246a9307db044ba20a992d45c99",
+    "note": "Dirty local tree with prior gated work work; prior gated work PR #4 not present locally."
+  },
+  "evidence_classes": {
+    "scripted": "Deterministic fixtures or scripted providers; engineering evidence only.",
+    "synthetic": "Invented fixtures marked synthetic; not real research verification.",
+    "development": "Measured on development data or local development runs; not held-out.",
+    "human-labelled held-out": "Requires independent human-labelled held-out set and protocol gates (absent).",
+    "empirical": "Live authorised end-to-end scientific or provider measurement (absent for Release 1 ship)."
+  },
+  "capabilities": [
+    {
+      "capability_id": "local_runtime_api_cli_ui",
+      "advertised_claim": "Local HTTP API, CLI and UI drive workspace runs on loopback.",
+      "implementation_reference": "src/api/, src/cli/__main__.py, ui/",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/api/test_local_api.py",
+      "tested_scope": "Loopback API, token/host/origin checks, static UI serve; no live-model E2E.",
+      "limitations": "Not a multi-user or remote product; launch token required.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Local application surfaces exist; not production SaaS."
+    },
+    {
+      "capability_id": "literature_review",
+      "advertised_claim": "Local literature search and retrieval over a configured corpus.",
+      "implementation_reference": "src/capabilities/builtins.py:literature_manifest; retrieval stack",
+      "evidence_class": "development",
+      "evidence_reference": "tests/retrieval/",
+      "tested_scope": "190-chunk development catalog; known-answer model fixtures; modes bm25/vector/hybrid.",
+      "limitations": "No human-labelled held-out retrieval set; absence in corpus is not absence from literature.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Local retrieval engineering evidence on development data only."
+    },
+    {
+      "capability_id": "method_development_comparison_programs",
+      "advertised_claim": "Bounded comparison-program method development (D3 scripted generator).",
+      "implementation_reference": "src/agents/method_development.py; src/agents/method_stage.py; src/science/d3_baseline.py",
+      "evidence_class": "development",
+      "evidence_reference": "tests/science/test_comparison_candidates.py; experiments/evaluation/results/d3_development_v1_scripted_baseline.json",
+      "tested_scope": "Frozen development set; scripted generator; no model proposals.",
+      "limitations": "Not held-out; not novelty; direct develop_methods bypasses Policy A (EX-04 gap).",
+      "status": "supported_with_limits",
+      "claim_permitted": "Development scripted baseline only."
+    },
+    {
+      "capability_id": "registered_operations_physics",
+      "advertised_claim": "Registered kinematics simulations with audits; experiment budget zero.",
+      "implementation_reference": "src/science/constant_acceleration.py; projectile_motion.py; simple_harmonic_motion.py; constant_jerk.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "datasets/science/d1_physics_known_answer.json; tests/science/test_physics_known_answer.py",
+      "tested_scope": "Hand-derived / OpenStax-transcribed fixtures; physical validity not assessed.",
+      "limitations": "Human physics review blocked; not empirical validation of nature.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Analytical model checks under stated assumptions."
+    },
+    {
+      "capability_id": "registered_operations_algorithms",
+      "advertised_claim": "Registered sorting-comparison counting operations.",
+      "implementation_reference": "src/science/sorting_comparisons.py; heap_sort_comparisons.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/science/test_sorting_comparisons.py",
+      "tested_scope": "Fixed algorithms on structured integer inputs; not runtime benchmarking.",
+      "limitations": "Not empirical performance measurement; assistant derivations unaudited by a person.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Software-contract and algorithm-analysis checks only."
+    },
+    {
+      "capability_id": "bounded_capabilities_cp06",
+      "advertised_claim": "Bounded maths, statistics and tabular capabilities via CapabilityInvoker.",
+      "implementation_reference": "src/science/bounded_capabilities.py; src/capabilities/builtins.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/science/test_bounded_capabilities.py",
+      "tested_scope": "Manifest + invoker envelope; no live models.",
+      "limitations": "Manifest does not authorize execution classes beyond policy.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Engineering envelope for bounded in-process ops."
+    },
+    {
+      "capability_id": "fu04_molecular_fixture",
+      "advertised_claim": "Synthetic water molecular fixture with composition check.",
+      "implementation_reference": "src/science/molecular_fixture.py",
+      "evidence_class": "synthetic",
+      "evidence_reference": "tests/science/test_molecular_fixture.py",
+      "tested_scope": "Synthetic water; no RDKit; budget 0.",
+      "limitations": "Rendering/structure artifact is not empirical chemistry validity.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Synthetic fixture only."
+    },
+    {
+      "capability_id": "fu02_transfer_demonstration",
+      "advertised_claim": "Bounded cross-domain transfer of shared engine CS\u2192molecular fixture.",
+      "implementation_reference": "src/science/transfer_demonstration.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/science/test_fu02_transfer.py",
+      "tested_scope": "One scripted transfer; not a third domain; not discovery.",
+      "limitations": "Two domains are not general scientific discovery.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Transfer engineering record only."
+    },
+    {
+      "capability_id": "execution_authorization_policy_a",
+      "advertised_claim": "Policy A execution authorization for listed gates and nine registry ops.",
+      "implementation_reference": "src/permissions/authorization.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/permissions/test_execution_authorization.py",
+      "tested_scope": "Live policy + journal at stage/registry/product paths.",
+      "limitations": "develop_methods/reproduce direct calls ungated; not verified identity.",
+      "status": "partial",
+      "claim_permitted": "Product/stage gates under Policy A; not full process isolation."
+    },
+    {
+      "capability_id": "container_isolation",
+      "advertised_claim": "Optional Docker worker isolation for experiment class.",
+      "implementation_reference": "src/agents/experiment_container.py",
+      "evidence_class": "development",
+      "evidence_reference": "configs/container_isolation_status.json; tests/agents/test_experiment_container_integration.py",
+      "tested_scope": "prior gated work: Docker server 28.5.1; pinned digest verified; opt-in live suite 5 passed (network/fs/identity/resources/lifecycle); escape not run; product prerequisite uncleared.",
+      "limitations": "Class disabled by default; experiment budget 0; Job Object \u2260 container; secure_execution unavailable; escape evidence missing.",
+      "status": "blocked_or_unavailable",
+      "claim_permitted": "May cite live opt-in dimensions actually verified in EX02 evidence; must not claim secure_execution, product enablement, or escape resistance."
+    },
+    {
+      "capability_id": "review_roles_rv01_03",
+      "advertised_claim": "Role contracts, checkable critiques, disagreement records.",
+      "implementation_reference": "src/review/contracts.py; critiques.py; disagreement.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/review/test_review_roles.py",
+      "tested_scope": "Scripted roles/views/disagreements; same-model non-independence.",
+      "limitations": "Not independent provider review.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Engineering review structure only."
+    },
+    {
+      "capability_id": "human_verification_declared",
+      "advertised_claim": "Declared-name human verification actions for ED workflows.",
+      "implementation_reference": "src/review/human_verification.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/review/test_human_verification.py",
+      "tested_scope": "Schema refuses authenticated/verified flags; synthetic \u2260 independent.",
+      "limitations": "Declared name \u2260 authenticated or independently verified identity.",
+      "status": "partial",
+      "claim_permitted": "Record declared actions only; no independence claim."
+    },
+    {
+      "capability_id": "ed_integrity_workflows",
+      "advertised_claim": "ED-02..ED-05 verification, decision, custody and lifecycle tooling.",
+      "implementation_reference": "src/evaluation/ed_integrity.py; src/evaluation/discovery_protocol.py",
+      "evidence_class": "synthetic",
+      "evidence_reference": "tests/evaluation/test_ed_integrity.py",
+      "tested_scope": "Machinery and refusals; real protocol remains draft.",
+      "limitations": "No independent verifier, held-out set, or preregistration of d3-e5-heldout v1.0.0.",
+      "status": "partial",
+      "claim_permitted": "Workflows exist; research gates unmet."
+    },
+    {
+      "capability_id": "unified_research_report",
+      "advertised_claim": "Unified research report assembled on read (RP-01).",
+      "implementation_reference": "src/agents/research_report.py",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/agents/test_research_report.py",
+      "tested_scope": "Scripted lifecycle states including limited/budget_exhausted; evaluation_evidence panel defaults false.",
+      "limitations": "WF-06 outcome classes not complete; no live-model report bundle (WF-09).",
+      "status": "supported_with_limits",
+      "claim_permitted": "Engineering report assembly; not scientific validation."
+    },
+    {
+      "capability_id": "live_model_end_to_end",
+      "advertised_claim": "Authorised live local and cloud model runs with usage and cost.",
+      "implementation_reference": "src/agents/openai_adapter.py; runtime composition",
+      "evidence_class": "scripted",
+      "evidence_reference": "configs/release_capability_evidence.json (live_model_end_to_end blocked_or_unavailable)",
+      "tested_scope": "Scripted/provider unit tests only; no authorised live E2E recorded this programme.",
+      "limitations": "WF-09 blocked on live-model authorisation and budget.",
+      "status": "blocked_or_unavailable",
+      "claim_permitted": "Must not claim live-model Release 1 evidence."
+    },
+    {
+      "capability_id": "credential_handling_mp02",
+      "advertised_claim": "Write-only credentials; no automatic OPENAI_API_KEY product binding.",
+      "implementation_reference": "src/credentials/openai_key.py; CredentialManager",
+      "evidence_class": "scripted",
+      "evidence_reference": "tests/credentials/test_openai_key_resolution.py",
+      "tested_scope": "Resolver + opt-in ARC_ALLOW_OPENAI_API_KEY_ENV; API redaction tests.",
+      "limitations": "Not an identity provider.",
+      "status": "supported_with_limits",
+      "claim_permitted": "Secret handling for local product paths."
+    }
+  ],
+  "forbidden_claims_while_gates_open": [
+    "autonomous_scientific_discovery",
+    "independently_verified_discovery",
+    "held_out_evaluation_success",
+    "independent_reviewer_consensus",
+    "novelty_independently_assessed",
+    "secure_execution_verified_on_this_checkout",
+    "wf09_live_model_complete",
+    "production_ready_sandbox"
+  ]
+}

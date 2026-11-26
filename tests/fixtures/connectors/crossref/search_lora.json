@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "match_contains": "api.crossref.org/works?query=",
+  "status": 200,
+  "headers": {"Content-Type": "application/json"},
+  "body": "{\"status\":\"ok\",\"message-type\":\"work-list\",\"message\":{\"items\":[{\"DOI\":\"10.48550/arXiv.2106.09685\",\"title\":[\"LoRA: Low-Rank Adaptation of Large Language Models\"],\"author\":[{\"given\":\"Edward J.\",\"family\":\"Hu\"}],\"issued\":{\"date-parts\":[[2021]]},\"is-referenced-by-count\":5000},{\"DOI\":\"10.48550/arXiv.2305.14314\",\"title\":[\"QLoRA: Efficient Finetuning of Quantized LLMs\"],\"author\":[{\"given\":\"Tim\",\"family\":\"Dettmers\"}],\"issued\":{\"date-parts\":[[2023]]},\"is-referenced-by-count\":2000}]}}"
+}

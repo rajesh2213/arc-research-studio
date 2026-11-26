@@ -1,0 +1,3599 @@
+{
+  "dataset_id": "d3-development",
+  "dataset_version": "1.0.0",
+  "status": "frozen",
+  "frozen_on": "2026-10-26",
+  "kind": "development",
+  "held_out": false,
+  "milestone": "D3",
+  "statement": "Development problems for ARC's comparison-program capability (sorting, selection of the key of a given rank, simultaneous minimum and maximum, merging two sorted runs; 2 to 6 keys). They fix the tasks, criteria, baselines and references against which candidate generators are measured. They are development data: they may be inspected while building generators, so results on them are not held-out evidence.",
+  "authorship": {
+    "author": "coding assistant (ARC development session)",
+    "human_reviewed": false,
+    "reviewer": null,
+    "reviewed_at": null,
+    "disclosure": "Before writing this set the author had seen development results of the scripted generator for eight tasks (sorting 4 to 6 keys, minimum and maximum of 4 and 6, median of 5, merging 1 with 4 and 3 with 3). Problems were chosen for coverage of families, sizes, ranks and split points, not by those results; no generator output is stored here."
+  },
+  "reference_policy": {
+    "statuses": {
+      "derived_in_record": "An elementary argument written in the record; ARC-derived, not externally reviewed. Used only as a validity floor: a correct procedure below it means the evaluator is wrong.",
+      "cited_unverified": "A published value with its source and location, not checked against the source text: no copy of the source is available and network access is not authorized. Reported, never used as ground truth or to score."
+    },
+    "transcriptions": {
+      "capability_table": "The same value is in the capability's audit table (science/comparison_programs.py). Both were written by the coding assistant, so their agreement is not independent verification.",
+      "assistant_recollection": "Recorded from the author's recollection of the cited source and absent from the capability's table."
+    },
+    "comparison_model": "Binary comparisons between keys of a totally ordered set; cost is the number of comparisons on the worst input; no other operation is counted."
+  },
+  "evaluation_protocol": {
+    "required_evidence": [
+      "software",
+      "mathematical",
+      "simulated_performance"
+    ],
+    "resolution": 1e-09,
+    "method_budget": {
+      "max_candidates": 10,
+      "max_revisions": 4,
+      "max_depth": 2
+    },
+    "selection_rule": "A candidate is selected only if it is supported within scope, meets every success criterion and beats every declared baseline on the primary measure by more than the resolution; declared tie-breaks then separate candidates, otherwise the result is tied.",
+    "case_status": {
+      "measured": "The run ended selected, tied or with no qualifying candidate, and no evaluator audit blocked a candidate.",
+      "inconclusive": "The run was blocked, or an audit blocked a candidate (the evaluator's own paths disagreed).",
+      "excluded": "The task is not accepted by the capability as recorded."
+    },
+    "optimality_assessment": {
+      "matches_lower_bound": "The best correct generated candidate's worst case equals the largest derived lower bound: optimal in the comparison model, given ARC's exhaustive check.",
+      "above_lower_bound": "The best correct generated candidate is above every derived lower bound; whether it is optimal is not established, because no published value is verified.",
+      "no_correct_generated_candidate": "No generated candidate passed the correctness checks."
+    },
+    "not_scored": "Differences from cited, unverified published values are reported for information only."
+  },
+  "sources": {
+    "knuth_taocp3": {
+      "citation": "Donald E. Knuth, The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd edition, Addison-Wesley, 1998.",
+      "locations": [
+        "Section 5.3.1 Minimum-Comparison Sorting",
+        "Section 5.3.2 Minimum-Comparison Merging",
+        "Section 5.3.3 Minimum-Comparison Selection"
+      ],
+      "consulted": false
+    },
+    "ford_johnson_1959": {
+      "citation": "L. R. Ford Jr. and S. M. Johnson, A tournament problem, The American Mathematical Monthly 66 (1959) 387-389.",
+      "locations": [
+        "merge insertion and its worst-case comparison count"
+      ],
+      "consulted": false
+    },
+    "pohl_1972": {
+      "citation": "Ira Pohl, A sorting problem and its complexity, Communications of the ACM 15(6) (1972) 462-464.",
+      "locations": [
+        "minimum and maximum together: ceil(3n/2) - 2 comparisons, upper and lower bound"
+      ],
+      "consulted": false
+    },
+    "kislitsyn_1964": {
+      "citation": "S. S. Kislitsyn, On the selection of the kth element of an ordered set by pairwise comparison, Sibirskii Matematicheskii Zhurnal 5 (1964) 557-564 (in Russian).",
+      "locations": [
+        "second largest: n - 2 + ceil(log2 n)"
+      ],
+      "consulted": false
+    },
+    "hwang_lin_1971": {
+      "citation": "F. K. Hwang and S. Lin, Optimal merging of 2 elements with n elements, Acta Informatica 1 (1971) 145-158.",
+      "locations": [
+        "closed form for M(2, n)"
+      ],
+      "consulted": false
+    }
+  },
+  "problems": [
+    {
+      "problem_id": "d3d-sort-02",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "easy",
+      "difficulty_rationale": "Two keys: one comparison decides the order. Checks the smallest supported size.",
+      "statement": "D3 development problem d3d-sort-02: sort 2 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 2
+      },
+      "objective": "Sort 2 keys into nondecreasing order for every input of 2 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 1
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(2, 2) = 1, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-02:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 1,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 2 possible answers (2! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 2) = 1 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-02:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 1,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(2) = 1: the minimum worst-case number of comparisons that sorts 2 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 2 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-sort-03",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "easy",
+      "difficulty_rationale": "Three keys: small decision trees, cited optimum equals the information bound.",
+      "statement": "D3 development problem d3d-sort-03: sort 3 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 3
+      },
+      "objective": "Sort 3 keys into nondecreasing order for every input of 3 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 3
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(3, 2) = 3, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-03:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 3,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 6 possible answers (3! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 6) = 3 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-03:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 3,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(3) = 3: the minimum worst-case number of comparisons that sorts 3 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 3 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-sort-04",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Four keys: the registered merge sort already meets the cited optimum, so a generated candidate must be strictly better to be selected, which is impossible.",
+      "statement": "D3 development problem d3d-sort-04: sort 4 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 4
+      },
+      "objective": "Sort 4 keys into nondecreasing order for every input of 4 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(4, 2) = 6, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-04:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 24 possible answers (4! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 24) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-04:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 5,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(4) = 5: the minimum worst-case number of comparisons that sorts 4 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 4 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-sort-05",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Five keys: the cited optimum (7) is below every registered baseline's worst case.",
+      "statement": "D3 development problem d3d-sort-05: sort 5 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 5
+      },
+      "objective": "Sort 5 keys into nondecreasing order for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 10
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(5, 2) = 10, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-05:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 7,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 120 possible answers (5! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 120) = 7 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-05:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 7,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(5) = 7: the minimum worst-case number of comparisons that sorts 5 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-sort-06",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Six keys, the largest supported size: 4683 order types and a cited optimum of 10.",
+      "statement": "D3 development problem d3d-sort-06: sort 6 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 6
+      },
+      "objective": "Sort 6 keys into nondecreasing order for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-06:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 10,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 720 possible answers (6! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 720) = 10 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-06:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 10,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(6) = 10: the minimum worst-case number of comparisons that sorts 6 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-sort-05-b7",
+      "dataset_version": "1.0.0",
+      "family": "sort",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Five keys with the comparison budget set to the information bound: only an optimal procedure meets the criterion.",
+      "statement": "D3 development problem d3d-sort-05-b7: sort 5 keys into nondecreasing order.",
+      "task": {
+        "family": "sort",
+        "size": 5,
+        "max_comparisons": 7
+      },
+      "objective": "Sort 5 keys into nondecreasing order for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 7
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Explicit comparison budget 7."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "insertion_sort"
+          },
+          "rationale": "Registered insertion sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Registered top-down merge sort (known method)."
+        },
+        {
+          "payload": {
+            "registered": "heap_sort"
+          },
+          "rationale": "Registered heap sort (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-sort-05-b7:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 7,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 120 possible answers (5! orderings); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 120) = 7 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-sort-05-b7:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 7,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3",
+            "ford_johnson_1959"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.1; Ford and Johnson (1959)",
+          "transcription": "capability_table",
+          "claim": "S(5) = 7: the minimum worst-case number of comparisons that sorts 5 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "For n <= 6 the cited value equals the information bound, so the value itself follows from that bound plus any procedure that achieves it; the source is cited for the achieving procedure (merge insertion)."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-select-03-r0",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "easy",
+      "difficulty_rationale": "Minimum of three keys: an extreme, whose optimum follows from an elementary argument.",
+      "statement": "D3 development problem d3d-select-03-r0: place the key of rank 0 (0 = smallest) among 3 keys at position 0.",
+      "task": {
+        "family": "select",
+        "size": 3,
+        "rank": 0
+      },
+      "objective": "Place the key of rank 0 (0 = smallest) among 3 keys at position 0 for every input of 3 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 3
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(3, 2) = 3, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-03-r0:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 2,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 3 possible answers (3 * C(2, 0) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 3) = 2 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-03-r0:extreme_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 2,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "Each of the 2 keys other than the selected extreme must be found on the wrong side of some key, and one comparison establishes that for at most one key, so 2 comparisons are needed; a single scan uses exactly 2.",
+          "applicability": [
+            "Holds for every comparison procedure on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-03-r0:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 2,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.3",
+          "transcription": "capability_table",
+          "claim": "V_1(3) = 2.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 0 counts from the smallest (0-based); in Knuth's notation this is V_t(3) with t = 3 (t-th largest), equal by symmetry to t = 1."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 3 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-select-05-r4",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "easy",
+      "difficulty_rationale": "Maximum of five keys: an extreme at the top rank, exercising the rank convention at its upper end.",
+      "statement": "D3 development problem d3d-select-05-r4: place the key of rank 4 (0 = smallest) among 5 keys at position 4.",
+      "task": {
+        "family": "select",
+        "size": 5,
+        "rank": 4
+      },
+      "objective": "Place the key of rank 4 (0 = smallest) among 5 keys at position 4 for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 10
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(5, 2) = 10, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-05-r4:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 3,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 5 possible answers (5 * C(4, 4) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 5) = 3 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-05-r4:extreme_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 4,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "Each of the 4 keys other than the selected extreme must be found on the wrong side of some key, and one comparison establishes that for at most one key, so 4 comparisons are needed; a single scan uses exactly 4.",
+          "applicability": [
+            "Holds for every comparison procedure on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-05-r4:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 4,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.3",
+          "transcription": "capability_table",
+          "claim": "V_1(5) = 4.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 4 counts from the smallest (0-based); in Knuth's notation this is V_t(5) with t = 1 (t-th largest), equal by symmetry to t = 5."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-select-04-r1",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Second smallest of four keys: the cited optimum equals the information bound.",
+      "statement": "D3 development problem d3d-select-04-r1: place the key of rank 1 (0 = smallest) among 4 keys at position 1.",
+      "task": {
+        "family": "select",
+        "size": 4,
+        "rank": 1
+      },
+      "objective": "Place the key of rank 1 (0 = smallest) among 4 keys at position 1 for every input of 4 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(4, 2) = 6, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-04-r1:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 4,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 12 possible answers (4 * C(3, 1) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 12) = 4 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-04-r1:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 4,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "kislitsyn_1964",
+            "knuth_taocp3"
+          ],
+          "location": "Kislitsyn (1964); Knuth Vol. 3, Section 5.3.3",
+          "transcription": "capability_table",
+          "claim": "V_2(4) = n - 2 + ceil(log2 n) = 4: the minimum worst-case number of comparisons that finds the second largest (equivalently second smallest) of 4 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 1 counts from the smallest (0-based); in Knuth's notation this is V_t(4) with t = 3 (t-th largest), equal by symmetry to t = 2."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 4 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-select-06-r1",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Second smallest of six keys: the cited optimum (7) is above the information bound (5).",
+      "statement": "D3 development problem d3d-select-06-r1: place the key of rank 1 (0 = smallest) among 6 keys at position 1.",
+      "task": {
+        "family": "select",
+        "size": 6,
+        "rank": 1
+      },
+      "objective": "Place the key of rank 1 (0 = smallest) among 6 keys at position 1 for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-06-r1:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 30 possible answers (6 * C(5, 1) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 30) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-06-r1:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 7,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "kislitsyn_1964",
+            "knuth_taocp3"
+          ],
+          "location": "Kislitsyn (1964); Knuth Vol. 3, Section 5.3.3",
+          "transcription": "capability_table",
+          "claim": "V_2(6) = n - 2 + ceil(log2 n) = 7: the minimum worst-case number of comparisons that finds the second largest (equivalently second smallest) of 6 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 1 counts from the smallest (0-based); in Knuth's notation this is V_t(6) with t = 5 (t-th largest), equal by symmetry to t = 2."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-select-05-r2",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Median of five keys: the cited optimum is not in the capability's audit table and is above the information bound.",
+      "statement": "D3 development problem d3d-select-05-r2: place the key of rank 2 (0 = smallest) among 5 keys at position 2.",
+      "task": {
+        "family": "select",
+        "size": 5,
+        "rank": 2
+      },
+      "objective": "Place the key of rank 2 (0 = smallest) among 5 keys at position 2 for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 10
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(5, 2) = 10, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-05-r2:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 30 possible answers (5 * C(4, 2) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 30) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-05-r2:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 6,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.3 (table of V_t(n) for small n)",
+          "transcription": "assistant_recollection",
+          "claim": "V_3(5) = 6.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 2 counts from the smallest (0-based); in Knuth's notation this is V_t(5) with t = 3 (t-th largest), equal by symmetry to t = 3.",
+            "This value is not in the capability's audit table, so the evaluator does not use it; it is recorded from the author's recollection of the cited table."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": [
+        "The value 6 for selecting rank 2 of 5 is recalled, not transcribed; check it against the cited table before using it."
+      ]
+    },
+    {
+      "problem_id": "d3d-select-06-r2",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Lower median of six keys: largest selection task; the cited optimum is recalled and above the information bound.",
+      "statement": "D3 development problem d3d-select-06-r2: place the key of rank 2 (0 = smallest) among 6 keys at position 2.",
+      "task": {
+        "family": "select",
+        "size": 6,
+        "rank": 2
+      },
+      "objective": "Place the key of rank 2 (0 = smallest) among 6 keys at position 2 for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-06-r2:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 6,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 60 possible answers (6 * C(5, 2) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 60) = 6 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-06-r2:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 8,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.3 (table of V_t(n) for small n)",
+          "transcription": "assistant_recollection",
+          "claim": "V_3(6) = 8.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 2 counts from the smallest (0-based); in Knuth's notation this is V_t(6) with t = 4 (t-th largest), equal by symmetry to t = 3.",
+            "This value is not in the capability's audit table, so the evaluator does not use it; it is recorded from the author's recollection of the cited table."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": [
+        "The value 8 for selecting rank 2 of 6 is recalled, not transcribed; check it against the cited table before using it."
+      ]
+    },
+    {
+      "problem_id": "d3d-select-05-r2-b6",
+      "dataset_version": "1.0.0",
+      "family": "select",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Median of five keys with the budget at the recalled optimum (6). If the recalled value is wrong the criterion may be unattainable, and a miss is not evidence against a generator.",
+      "statement": "D3 development problem d3d-select-05-r2-b6: place the key of rank 2 (0 = smallest) among 5 keys at position 2.",
+      "task": {
+        "family": "select",
+        "size": 5,
+        "rank": 2,
+        "max_comparisons": 6
+      },
+      "objective": "Place the key of rank 2 (0 = smallest) among 5 keys at position 2 for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Explicit comparison budget 6."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "registered": "merge_sort"
+          },
+          "rationale": "Sort with the registered merge sort, then read the requested position (known method)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-select-05-r2-b6:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 30 possible answers (5 * C(4, 2) choices of the selected key and of the keys below it); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 30) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-select-05-r2-b6:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 6,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.3 (table of V_t(n) for small n)",
+          "transcription": "assistant_recollection",
+          "claim": "V_3(5) = 6.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's rank 2 counts from the smallest (0-based); in Knuth's notation this is V_t(5) with t = 3 (t-th largest), equal by symmetry to t = 3.",
+            "This value is not in the capability's audit table, so the evaluator does not use it; it is recorded from the author's recollection of the cited table."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": [
+        "The value 6 for selecting rank 2 of 5 is recalled, not transcribed; check it against the cited table before using it."
+      ]
+    },
+    {
+      "problem_id": "d3d-minmax-02",
+      "dataset_version": "1.0.0",
+      "family": "min_max",
+      "difficulty": "easy",
+      "difficulty_rationale": "Two keys: minimum and maximum come from one comparison.",
+      "statement": "D3 development problem d3d-minmax-02: place the smallest of 2 keys at position 0 and the largest at position 1.",
+      "task": {
+        "family": "min_max",
+        "size": 2
+      },
+      "objective": "Place the smallest of 2 keys at position 0 and the largest at position 1 for every input of 2 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 1
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(2, 2) = 1, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "seq",
+              "steps": [
+                {
+                  "op": "cmp_swap",
+                  "i": 0,
+                  "j": 1
+                }
+              ]
+            }
+          },
+          "rationale": "Two passes: bubble the minimum down, then the maximum up (known method, 2n - 3)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-minmax-02:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 1,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 2 possible answers (2 * 1 ordered pairs (minimum, maximum)); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 2) = 1 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-minmax-02:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 1,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "pohl_1972"
+          ],
+          "location": "Pohl (1972)",
+          "transcription": "capability_table",
+          "claim": "ceil(3n/2) - 2 = 1 comparisons are necessary and sufficient to find both the minimum and the maximum of 2 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's task places the minimum at position 0 and the maximum at the last position, which requires the same information as identifying them."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 2 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-minmax-03",
+      "dataset_version": "1.0.0",
+      "family": "min_max",
+      "difficulty": "easy",
+      "difficulty_rationale": "Three keys: cited optimum equals the information bound.",
+      "statement": "D3 development problem d3d-minmax-03: place the smallest of 3 keys at position 0 and the largest at position 2.",
+      "task": {
+        "family": "min_max",
+        "size": 3
+      },
+      "objective": "Place the smallest of 3 keys at position 0 and the largest at position 2 for every input of 3 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 3
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(3, 2) = 3, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "seq",
+              "steps": [
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                }
+              ]
+            }
+          },
+          "rationale": "Two passes: bubble the minimum down, then the maximum up (known method, 2n - 3)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-minmax-03:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 3,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 6 possible answers (3 * 2 ordered pairs (minimum, maximum)); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 6) = 3 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-minmax-03:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 3,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "pohl_1972"
+          ],
+          "location": "Pohl (1972)",
+          "transcription": "capability_table",
+          "claim": "ceil(3n/2) - 2 = 3 comparisons are necessary and sufficient to find both the minimum and the maximum of 3 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's task places the minimum at position 0 and the maximum at the last position, which requires the same information as identifying them."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 3 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-minmax-04",
+      "dataset_version": "1.0.0",
+      "family": "min_max",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Four keys: pairing beats the two-pass baseline (5) by one comparison.",
+      "statement": "D3 development problem d3d-minmax-04: place the smallest of 4 keys at position 0 and the largest at position 3.",
+      "task": {
+        "family": "min_max",
+        "size": 4
+      },
+      "objective": "Place the smallest of 4 keys at position 0 and the largest at position 3 for every input of 4 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(4, 2) = 6, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "seq",
+              "steps": [
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                }
+              ]
+            }
+          },
+          "rationale": "Two passes: bubble the minimum down, then the maximum up (known method, 2n - 3)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-minmax-04:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 4,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 12 possible answers (4 * 3 ordered pairs (minimum, maximum)); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 12) = 4 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-minmax-04:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 4,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "pohl_1972"
+          ],
+          "location": "Pohl (1972)",
+          "transcription": "capability_table",
+          "claim": "ceil(3n/2) - 2 = 4 comparisons are necessary and sufficient to find both the minimum and the maximum of 4 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's task places the minimum at position 0 and the maximum at the last position, which requires the same information as identifying them."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 4 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-minmax-05",
+      "dataset_version": "1.0.0",
+      "family": "min_max",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Five keys, odd size: the cited optimum (6) is above the information bound (5).",
+      "statement": "D3 development problem d3d-minmax-05: place the smallest of 5 keys at position 0 and the largest at position 4.",
+      "task": {
+        "family": "min_max",
+        "size": 5
+      },
+      "objective": "Place the smallest of 5 keys at position 0 and the largest at position 4 for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 10
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(5, 2) = 10, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "seq",
+              "steps": [
+                {
+                  "op": "cmp_swap",
+                  "i": 3,
+                  "j": 4
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 3,
+                  "j": 4
+                }
+              ]
+            }
+          },
+          "rationale": "Two passes: bubble the minimum down, then the maximum up (known method, 2n - 3)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-minmax-05:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 20 possible answers (5 * 4 ordered pairs (minimum, maximum)); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 20) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-minmax-05:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 6,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "pohl_1972"
+          ],
+          "location": "Pohl (1972)",
+          "transcription": "capability_table",
+          "claim": "ceil(3n/2) - 2 = 6 comparisons are necessary and sufficient to find both the minimum and the maximum of 5 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's task places the minimum at position 0 and the maximum at the last position, which requires the same information as identifying them."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-minmax-06",
+      "dataset_version": "1.0.0",
+      "family": "min_max",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Six keys: the cited optimum (7) is two above the information bound.",
+      "statement": "D3 development problem d3d-minmax-06: place the smallest of 6 keys at position 0 and the largest at position 5.",
+      "task": {
+        "family": "min_max",
+        "size": 6
+      },
+      "objective": "Place the smallest of 6 keys at position 0 and the largest at position 5 for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "seq",
+              "steps": [
+                {
+                  "op": "cmp_swap",
+                  "i": 4,
+                  "j": 5
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 3,
+                  "j": 4
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 1,
+                  "j": 2
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 2,
+                  "j": 3
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 3,
+                  "j": 4
+                },
+                {
+                  "op": "cmp_swap",
+                  "i": 4,
+                  "j": 5
+                }
+              ]
+            }
+          },
+          "rationale": "Two passes: bubble the minimum down, then the maximum up (known method, 2n - 3)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-minmax-06:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 30 possible answers (6 * 5 ordered pairs (minimum, maximum)); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 30) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-minmax-06:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 7,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "pohl_1972"
+          ],
+          "location": "Pohl (1972)",
+          "transcription": "capability_table",
+          "claim": "ceil(3n/2) - 2 = 7 comparisons are necessary and sufficient to find both the minimum and the maximum of 6 distinct keys.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's task places the minimum at position 0 and the maximum at the last position, which requires the same information as identifying them."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-02-s1",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "easy",
+      "difficulty_rationale": "Two runs of one key: one comparison.",
+      "statement": "D3 development problem d3d-merge-02-s1: merge sorted runs of 1 and 1 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 2,
+        "split": 1
+      },
+      "objective": "Merge sorted runs of 1 and 1 keys into one nondecreasing sequence for every input of 2 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 1
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(2, 2) = 1, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 1,
+              "then": {
+                "op": "seq",
+                "steps": []
+              },
+              "else": {
+                "op": "permute",
+                "order": [
+                  1,
+                  0
+                ]
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-02-s1:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 1,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 2 possible answers (C(2, 1) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 2) = 1 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-02-s1:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 1,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(1, 1) = ceil(log2(1 + 1)) = 1: binary insertion of one key into 1 sorted keys is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 0); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 2 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-04-s1",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "easy",
+      "difficulty_rationale": "One key into three: binary insertion (2) beats the linear merge (3).",
+      "statement": "D3 development problem d3d-merge-04-s1: merge sorted runs of 1 and 3 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 4,
+        "split": 1
+      },
+      "objective": "Merge sorted runs of 1 and 3 keys into one nondecreasing sequence for every input of 4 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(4, 2) = 6, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 1,
+              "then": {
+                "op": "seq",
+                "steps": []
+              },
+              "else": {
+                "op": "if_le",
+                "i": 0,
+                "j": 2,
+                "then": {
+                  "op": "permute",
+                  "order": [
+                    1,
+                    0,
+                    2,
+                    3
+                  ]
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 0,
+                  "j": 3,
+                  "then": {
+                    "op": "permute",
+                    "order": [
+                      1,
+                      2,
+                      0,
+                      3
+                    ]
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      1,
+                      2,
+                      3,
+                      0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-04-s1:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 2,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 4 possible answers (C(4, 1) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 4) = 2 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-04-s1:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 2,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(1, 3) = ceil(log2(3 + 1)) = 2: binary insertion of one key into 3 sorted keys is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 0); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 4 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-04-s2",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Two runs of two: the linear merge is already optimal, so no candidate can be strictly better.",
+      "statement": "D3 development problem d3d-merge-04-s2: merge sorted runs of 2 and 2 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 4,
+        "split": 2
+      },
+      "objective": "Merge sorted runs of 2 and 2 keys into one nondecreasing sequence for every input of 4 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 6
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(4, 2) = 6, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 2,
+              "then": {
+                "op": "if_le",
+                "i": 1,
+                "j": 2,
+                "then": {
+                  "op": "seq",
+                  "steps": []
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 3,
+                  "then": {
+                    "op": "permute",
+                    "order": [
+                      0,
+                      2,
+                      1,
+                      3
+                    ]
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      0,
+                      2,
+                      3,
+                      1
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "op": "if_le",
+                "i": 0,
+                "j": 3,
+                "then": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 3,
+                  "then": {
+                    "op": "permute",
+                    "order": [
+                      2,
+                      0,
+                      1,
+                      3
+                    ]
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      2,
+                      0,
+                      3,
+                      1
+                    ]
+                  }
+                },
+                "else": {
+                  "op": "permute",
+                  "order": [
+                    2,
+                    3,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-04-s2:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 3,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 6 possible answers (C(4, 2) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 6) = 3 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-04-s2:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 3,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(2, 2) = 3: for runs whose lengths differ by at most one, the linear merge is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 1); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 4 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-05-s3",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "Runs of three and two, the longer run first: exercises the split convention; the linear merge is optimal.",
+      "statement": "D3 development problem d3d-merge-05-s3: merge sorted runs of 3 and 2 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 5,
+        "split": 3
+      },
+      "objective": "Merge sorted runs of 3 and 2 keys into one nondecreasing sequence for every input of 5 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 10
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(5, 2) = 10, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 3,
+              "then": {
+                "op": "if_le",
+                "i": 1,
+                "j": 3,
+                "then": {
+                  "op": "if_le",
+                  "i": 2,
+                  "j": 3,
+                  "then": {
+                    "op": "seq",
+                    "steps": []
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        1,
+                        3,
+                        2,
+                        4
+                      ]
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        1,
+                        3,
+                        4,
+                        2
+                      ]
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 4,
+                  "then": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        3,
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        3,
+                        1,
+                        4,
+                        2
+                      ]
+                    }
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      0,
+                      3,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "op": "if_le",
+                "i": 0,
+                "j": 4,
+                "then": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 4,
+                  "then": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        3,
+                        0,
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        3,
+                        0,
+                        1,
+                        4,
+                        2
+                      ]
+                    }
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      3,
+                      0,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "else": {
+                  "op": "permute",
+                  "order": [
+                    3,
+                    4,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-05-s3:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 4,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 10 possible answers (C(5, 3) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 10) = 4 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-05-s3:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 4,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(2, 3) = 4: for runs whose lengths differ by at most one, the linear merge is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 2); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 5 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-06-s5",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "intermediate",
+      "difficulty_rationale": "One key into five, with the single key last: binary insertion (3) beats the linear merge (5).",
+      "statement": "D3 development problem d3d-merge-06-s5: merge sorted runs of 5 and 1 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 6,
+        "split": 5
+      },
+      "objective": "Merge sorted runs of 5 and 1 keys into one nondecreasing sequence for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 5,
+              "then": {
+                "op": "if_le",
+                "i": 1,
+                "j": 5,
+                "then": {
+                  "op": "if_le",
+                  "i": 2,
+                  "j": 5,
+                  "then": {
+                    "op": "if_le",
+                    "i": 3,
+                    "j": 5,
+                    "then": {
+                      "op": "if_le",
+                      "i": 4,
+                      "j": 5,
+                      "then": {
+                        "op": "seq",
+                        "steps": []
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          1,
+                          2,
+                          3,
+                          5,
+                          4
+                        ]
+                      }
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        1,
+                        2,
+                        5,
+                        3,
+                        4
+                      ]
+                    }
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      0,
+                      1,
+                      5,
+                      2,
+                      3,
+                      4
+                    ]
+                  }
+                },
+                "else": {
+                  "op": "permute",
+                  "order": [
+                    0,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              "else": {
+                "op": "permute",
+                "order": [
+                  5,
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-06-s5:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 3,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 6 possible answers (C(6, 5) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 6) = 3 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-06-s5:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 3,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(1, 5) = ceil(log2(5 + 1)) = 3: binary insertion of one key into 5 sorted keys is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 4); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    },
+    {
+      "problem_id": "d3d-merge-06-s2",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Runs of two and four: the recalled optimum (5) equals the linear merge and is above the information bound (4).",
+      "statement": "D3 development problem d3d-merge-06-s2: merge sorted runs of 2 and 4 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 6,
+        "split": 2
+      },
+      "objective": "Merge sorted runs of 2 and 4 keys into one nondecreasing sequence for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 2,
+              "then": {
+                "op": "if_le",
+                "i": 1,
+                "j": 2,
+                "then": {
+                  "op": "seq",
+                  "steps": []
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 3,
+                  "then": {
+                    "op": "permute",
+                    "order": [
+                      0,
+                      2,
+                      1,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        2,
+                        3,
+                        1,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 1,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          2,
+                          3,
+                          4,
+                          1,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          2,
+                          3,
+                          4,
+                          5,
+                          1
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "op": "if_le",
+                "i": 0,
+                "j": 3,
+                "then": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 3,
+                  "then": {
+                    "op": "permute",
+                    "order": [
+                      2,
+                      0,
+                      1,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        2,
+                        0,
+                        3,
+                        1,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 1,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          0,
+                          3,
+                          4,
+                          1,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          0,
+                          3,
+                          4,
+                          5,
+                          1
+                        ]
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 0,
+                  "j": 4,
+                  "then": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        2,
+                        3,
+                        0,
+                        1,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 1,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          3,
+                          0,
+                          4,
+                          1,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          3,
+                          0,
+                          4,
+                          5,
+                          1
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 0,
+                    "j": 5,
+                    "then": {
+                      "op": "if_le",
+                      "i": 1,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          3,
+                          4,
+                          0,
+                          1,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          2,
+                          3,
+                          4,
+                          0,
+                          5,
+                          1
+                        ]
+                      }
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        0,
+                        1
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-06-s2:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 4,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 15 possible answers (C(6, 2) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 15) = 4 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-06-s2:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 5,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "hwang_lin_1971",
+            "knuth_taocp3"
+          ],
+          "location": "Hwang and Lin (1971); Knuth Vol. 3, Section 5.3.2",
+          "transcription": "assistant_recollection",
+          "claim": "M(2, 4) = 5, from the closed form for M(2, n).",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 1); M(m, n) is symmetric in its arguments.",
+            "This value is not in the capability's audit table, so the evaluator does not use it; it is recorded from the author's recollection of the closed form."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": [
+        "The value 5 for M(2, 4) is recalled from a closed form, not transcribed; check it against the cited source before using it."
+      ]
+    },
+    {
+      "problem_id": "d3d-merge-06-s3",
+      "dataset_version": "1.0.0",
+      "family": "merge",
+      "difficulty": "difficult",
+      "difficulty_rationale": "Runs of three and three: the linear merge is optimal, so no candidate can be strictly better.",
+      "statement": "D3 development problem d3d-merge-06-s3: merge sorted runs of 3 and 3 keys into one nondecreasing sequence.",
+      "task": {
+        "family": "merge",
+        "size": 6,
+        "split": 3
+      },
+      "objective": "Merge sorted runs of 3 and 3 keys into one nondecreasing sequence for every input of 6 keys, ties included, with as few comparisons as possible in the worst case.",
+      "evaluation": {
+        "measures": [
+          "worst_case_comparisons",
+          "mean_comparisons",
+          "program_size"
+        ],
+        "success_criteria": [
+          {
+            "measure": "worst_case_comparisons",
+            "comparator": "<=",
+            "threshold": 15
+          }
+        ],
+        "primary": {
+          "measure": "worst_case_comparisons",
+          "direction": "minimize"
+        },
+        "tie_breaks": [
+          {
+            "measure": "mean_comparisons",
+            "direction": "minimize"
+          },
+          {
+            "measure": "program_size",
+            "direction": "minimize"
+          }
+        ],
+        "budget_note": "Default comparison budget: C(6, 2) = 15, every distinct pair once."
+      },
+      "baselines": [
+        {
+          "payload": {
+            "program": {
+              "op": "if_le",
+              "i": 0,
+              "j": 3,
+              "then": {
+                "op": "if_le",
+                "i": 1,
+                "j": 3,
+                "then": {
+                  "op": "if_le",
+                  "i": 2,
+                  "j": 3,
+                  "then": {
+                    "op": "seq",
+                    "steps": []
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        1,
+                        3,
+                        2,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          1,
+                          3,
+                          4,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          1,
+                          3,
+                          4,
+                          5,
+                          2
+                        ]
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 4,
+                  "then": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        3,
+                        1,
+                        2,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          3,
+                          1,
+                          4,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          3,
+                          1,
+                          4,
+                          5,
+                          2
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 5,
+                    "then": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          3,
+                          4,
+                          1,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          0,
+                          3,
+                          4,
+                          1,
+                          5,
+                          2
+                        ]
+                      }
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        0,
+                        3,
+                        4,
+                        5,
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                }
+              },
+              "else": {
+                "op": "if_le",
+                "i": 0,
+                "j": 4,
+                "then": {
+                  "op": "if_le",
+                  "i": 1,
+                  "j": 4,
+                  "then": {
+                    "op": "if_le",
+                    "i": 2,
+                    "j": 4,
+                    "then": {
+                      "op": "permute",
+                      "order": [
+                        3,
+                        0,
+                        1,
+                        2,
+                        4,
+                        5
+                      ]
+                    },
+                    "else": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          0,
+                          1,
+                          4,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          0,
+                          1,
+                          4,
+                          5,
+                          2
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 5,
+                    "then": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          0,
+                          4,
+                          1,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          0,
+                          4,
+                          1,
+                          5,
+                          2
+                        ]
+                      }
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        3,
+                        0,
+                        4,
+                        5,
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if_le",
+                  "i": 0,
+                  "j": 5,
+                  "then": {
+                    "op": "if_le",
+                    "i": 1,
+                    "j": 5,
+                    "then": {
+                      "op": "if_le",
+                      "i": 2,
+                      "j": 5,
+                      "then": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          4,
+                          0,
+                          1,
+                          2,
+                          5
+                        ]
+                      },
+                      "else": {
+                        "op": "permute",
+                        "order": [
+                          3,
+                          4,
+                          0,
+                          1,
+                          5,
+                          2
+                        ]
+                      }
+                    },
+                    "else": {
+                      "op": "permute",
+                      "order": [
+                        3,
+                        4,
+                        0,
+                        5,
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  "else": {
+                    "op": "permute",
+                    "order": [
+                      3,
+                      4,
+                      5,
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rationale": "Linear merge of the two runs (known method, m + n - 1)."
+        }
+      ],
+      "references": [
+        {
+          "reference_id": "d3d-merge-06-s3:information_bound",
+          "quantity": "worst_case_lower_bound",
+          "value": 5,
+          "origin": "arc_derived",
+          "status": "derived_in_record",
+          "role": "validity_floor",
+          "source_ids": [],
+          "location": null,
+          "transcription": null,
+          "claim": "The task has 20 possible answers (C(6, 3) interleavings of the two runs); a binary comparison at most halves the answers still possible, so every procedure needs at least ceil(log2 20) = 5 comparisons on some input.",
+          "applicability": [
+            "Holds for every comparison procedure, whatever its representation, on distinct keys and therefore on ARC's inputs."
+          ]
+        },
+        {
+          "reference_id": "d3d-merge-06-s3:published_optimum",
+          "quantity": "worst_case_optimum",
+          "value": 5,
+          "origin": "published",
+          "status": "cited_unverified",
+          "role": "reported_only",
+          "source_ids": [
+            "knuth_taocp3"
+          ],
+          "location": "Knuth Vol. 3, Section 5.3.2",
+          "transcription": "capability_table",
+          "claim": "M(3, 3) = 5: for runs whose lengths differ by at most one, the linear merge is optimal.",
+          "applicability": [
+            "Published results count binary comparisons between distinct keys; ARC's inputs also include ties. A lower bound carries over, because inputs with distinct keys are a subset of ARC's inputs. Whether the bound is achievable with ties is checked by ARC, not by the source.",
+            "ARC's split is the length of the first run (positions 0 to 2); M(m, n) is symmetric in its arguments."
+          ]
+        }
+      ],
+      "assumptions": [
+        "Keys come from a totally ordered set and are compared only with each other, one binary comparison at a time.",
+        "Every input of exactly this many keys is admissible, subject to both runs being sorted."
+      ],
+      "scope_restrictions": [
+        "Exactly 6 keys; nothing is claimed for other sizes, other cost models or running time."
+      ],
+      "unresolved": []
+    }
+  ],
+  "change_log": [
+    {
+      "version": "1.0.0",
+      "date": "2026-10-26",
+      "change": "Initial frozen development set.",
+      "reason": "Fixed benchmark for the scripted generator before any model-assisted generator."
+    }
+  ]
+}

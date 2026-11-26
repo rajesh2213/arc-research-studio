@@ -1,0 +1,114 @@
+[build-system]
+requires = ["setuptools>=84.1.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arc-research"
+version = "0.1.0"
+description = "ARC research intelligence"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10,<3.11"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering",
+]
+# Core install: research graph, providers, BM25 keyword retrieval, science
+# checks and SQLite persistence. Dense retrieval, reranking,
+# RetrievalFacade.add_chunks and the tokenizer chunker need the embeddings
+# extra, as does the default ARC_RETRIEVAL_MODE.
+dependencies = [
+    "langchain-core>=1.7,<2",
+    "langchain-openai>=1.7,<2",
+    "langgraph>=1.0,<2",
+    "mpmath>=1.3,<2",
+    "numpy>=1.26,<3",
+    "openai>=2.45,<4",
+    "pydantic>=2.7.4,<3",
+    "pydantic-settings>=2.0,<3",
+    "pypdf>=3.0,<7",
+    "python-dotenv>=1.0,<2",
+    "rank-bm25>=0.2.2,<0.3",
+    "SQLAlchemy>=2.0,<2.1",
+    "sympy>=1.12,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+]
+embeddings = [
+    "sentence-transformers>=5,<7",
+    "transformers>=5,<6",
+]
+postgres = [
+    "alembic>=1.14,<2",
+    "psycopg[binary]>=3.2,<4",
+]
+# ragas 0.4.3 imports langchain_community.chat_models.vertexai, which
+# langchain-community 0.4.2 removed.
+ragas = [
+    "datasets>=4,<6",
+    "langchain-community>=0.4,<0.4.2",
+    "ragas>=0.4,<0.5",
+]
+# PyPI torch wheels for Windows are CPU-only; install a CUDA build of torch
+# from the PyTorch index first for QLoRA.
+training = [
+    "accelerate>=1.0,<2",
+    "bitsandbytes>=0.45,<1",
+    "datasets>=4,<6",
+    "peft>=0.17,<1",
+    "scikit-learn>=1.3,<2",
+    "torch>=2.2",
+    "transformers>=5,<6",
+    "trl>=1.0,<2",
+]
+# Optional chemistry stack. Offline molecular pack CI can use the catalog path
+# without installing this extra.
+chemistry = [
+    "rdkit>=2023.9.1,<2026",
+]
+
+[project.scripts]
+arc = "cli.__main__:main"
+
+[project.urls]
+Documentation = "https://github.com/rajesh2213/arc"
+Issues = "https://github.com/rajesh2213/arc/issues"
+
+[tool.setuptools]
+# Top-level modules under src/ are not discovered by packages.find.
+package-dir = {"" = "src"}
+py-modules = ["safe_logging"]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["*"]
+exclude = ["tests*", "*.tests*"]
+
+[tool.setuptools.package-data]
+api = [
+    "ui_dist/index.html",
+    "ui_dist/assets/*",
+]
+prompts = [
+    "*.txt",
+    "versions/*.txt",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "embeddings: needs the embeddings extra (sentence-transformers)",
+    "local_retrieval_models: needs the embeddings extra and both retrieval models in the local Hugging Face cache",
+    "windows_job: starts the host experiment worker, which requires a Windows job object",
+    "container_integration: opt-in live Docker isolation; skipped unless ARC_CONTAINER_ISOLATION_TEST=1 and the pinned image is local",
+    "postgresql: needs a reachable PostgreSQL instance and authorised migration tooling",
+    "live_network: may open sockets or call external services; blocked when ARC_BL05_OFFLINE=1",
+    "quarantine_bl06: intermittent full-suite sandbox timeout under load (BL-06); skipped unless --run-quarantined-bl06",
+]

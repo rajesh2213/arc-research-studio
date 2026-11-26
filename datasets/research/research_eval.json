@@ -1,0 +1,444 @@
+[
+  {
+    "query_id": "q001",
+    "question_type": "single_paper_factual",
+    "question": "What does LoRA propose for adapting large language models, and how does it change which parameters are trained?",
+    "reference_answer": "LoRA freezes the pretrained model weights and injects trainable low-rank (rank-decomposition) matrices into Transformer layers, so only the low-rank update factors are trained instead of all model parameters.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_001",
+      "lora_2021_chunk_003",
+      "lora_2021_chunk_008"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Chunks that state the freeze + BA / low-rank update proposal; overlapping intros that only name LoRA without the mechanism are excluded."
+  },
+  {
+    "query_id": "q002",
+    "question_type": "single_paper_factual",
+    "question": "How does QLoRA reduce fine-tuning memory usage enough to train a 65B model on a single 48GB GPU?",
+    "reference_answer": "QLoRA freezes a 4-bit quantized pretrained model and trains LoRA adapters, using NF4 quantization, Double Quantization of quantization constants, and paged optimizers to cut memory while aiming to preserve 16-bit task performance.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_001",
+      "QLoRA_2023_chunk_003",
+      "QLoRA_2023_chunk_005",
+      "QLoRA_2023_chunk_007"
+    ],
+    "expected_citations": ["QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Chunks that state the 65B/48GB claim and the three memory innovations (NF4, DQ, paged optimizers)."
+  },
+  {
+    "query_id": "q003",
+    "question_type": "single_paper_factual",
+    "question": "What does AdaLoRA propose that differs from evenly distributing a LoRA parameter budget across weight matrices?",
+    "reference_answer": "AdaLoRA adaptively allocates the incremental-update budget according to parameter/module importance, using SVD-style parameterization of updates and importance-aware rank allocation instead of giving every matrix the same rank.",
+    "relevant_chunk_ids": [
+      "AdaLoRA_2023_chunk_001",
+      "AdaLoRA_2023_chunk_005",
+      "AdaLoRA_2023_chunk_006",
+      "AdaLoRA_2023_chunk_008"
+    ],
+    "expected_citations": ["AdaLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Proposal + motivation against even budget allocation + SVD/importance components."
+  },
+  {
+    "query_id": "q004",
+    "question_type": "single_paper_factual",
+    "question": "What does DoRA propose relative to standard LoRA for weight updates?",
+    "reference_answer": "DoRA decomposes pretrained weights into magnitude and direction components and fine-tunes both, applying LoRA to the directional updates to keep the trainable parameter count small while aiming for learning behavior closer to full fine-tuning.",
+    "relevant_chunk_ids": [
+      "DoRA_2024_chunk_001",
+      "DoRA_2024_chunk_003",
+      "DoRA_2024_chunk_008",
+      "DoRA_2024_chunk_009"
+    ],
+    "expected_citations": ["DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "Abstract/method chunks that define magnitude–direction decomposition and LoRA-on-direction."
+  },
+  {
+    "query_id": "q005",
+    "question_type": "single_paper_factual",
+    "question": "According to the LoRA paper, what is the low-rank reparameterization of a pretrained weight update?",
+    "reference_answer": "For pretrained W0, the update is constrained as ΔW = BA with B in R^{d×r} and A in R^{r×k}, W0 frozen, and the forward pass h = W0x + BAx.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_008"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Primary equation/reparameterization chunk only."
+  },
+  {
+    "query_id": "q006",
+    "question_type": "multi_paper_synthesis",
+    "question": "How do LoRA and AdaLoRA differ in how they assign trainable low-rank capacity across Transformer weight matrices?",
+    "reference_answer": "LoRA typically uses a fixed rank shared across adapted matrices (often Wq/Wv for simplicity). AdaLoRA instead argues even budget allocation is suboptimal and dynamically adjusts ranks via importance scoring over SVD-parameterized updates so more capacity goes to more important modules (e.g., FFNs and top layers).",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_015",
+      "AdaLoRA_2023_chunk_005",
+      "AdaLoRA_2023_chunk_006",
+      "AdaLoRA_2023_chunk_025"
+    ],
+    "expected_citations": ["lora_2021", "AdaLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Need evidence from both papers: LoRA fixed/simple placement vs AdaLoRA adaptive allocation results."
+  },
+  {
+    "query_id": "q007",
+    "question_type": "multi_paper_synthesis",
+    "question": "How do LoRA and DoRA differ in what they adapt when updating pretrained weights?",
+    "reference_answer": "LoRA models the weight update ΔW as a single low-rank product BA added to frozen W0. DoRA first splits W0 into magnitude and direction, trains a magnitude vector, and uses LoRA only for directional updates, motivated by analysis that LoRA and full FT change magnitude vs direction differently.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_008",
+      "DoRA_2024_chunk_001",
+      "DoRA_2024_chunk_007",
+      "DoRA_2024_chunk_008"
+    ],
+    "expected_citations": ["lora_2021", "DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "Contrast LoRA ΔW=BA with DoRA magnitude/direction formulation and analysis motivation."
+  },
+  {
+    "query_id": "q008",
+    "question_type": "multi_paper_synthesis",
+    "question": "How do AdaLoRA and DoRA each try to improve upon vanilla LoRA?",
+    "reference_answer": "AdaLoRA improves LoRA by adaptive rank/budget allocation based on importance under an SVD-like parameterization. DoRA improves LoRA by decomposing weights into magnitude and direction and applying LoRA to direction to better match full fine-tuning learning patterns without added inference cost.",
+    "relevant_chunk_ids": [
+      "AdaLoRA_2023_chunk_001",
+      "AdaLoRA_2023_chunk_005",
+      "DoRA_2024_chunk_001",
+      "DoRA_2024_chunk_003"
+    ],
+    "expected_citations": ["AdaLoRA_2023", "DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "High-level proposal chunks from both papers; not every experimental table."
+  },
+  {
+    "query_id": "q009",
+    "question_type": "method_comparison",
+    "question": "What are the trade-offs between LoRA and QLoRA for fine-tuning large language models?",
+    "reference_answer": "LoRA freezes full-precision pretrained weights and trains small BA adapters, cutting trainable parameters and optimizer-state memory versus full FT, with mergeable weights and no extra inference latency. QLoRA further quantizes the frozen base to 4-bit (NF4 + Double Quant + paged optimizers) so much larger models fit on one GPU, at the cost of quantization machinery and careful adapter placement to recover 16-bit quality.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_001",
+      "lora_2021_chunk_009",
+      "lora_2021_chunk_010",
+      "QLoRA_2023_chunk_001",
+      "QLoRA_2023_chunk_005",
+      "QLoRA_2023_chunk_012"
+    ],
+    "expected_citations": ["lora_2021", "QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "LoRA benefits/latency/memory vs QLoRA quantization stack and memory figure/claim."
+  },
+  {
+    "query_id": "q010",
+    "question_type": "method_comparison",
+    "question": "Compared with adapter layers, what inference-time advantage does LoRA claim?",
+    "reference_answer": "Adapter layers introduce extra compute/latency at inference, whereas LoRA can merge BA into W0 so deployed inference matches a fully fine-tuned model with no additional latency.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_006",
+      "lora_2021_chunk_009",
+      "lora_2021_chunk_021"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Chunks discussing adapter latency vs LoRA mergeable weights."
+  },
+  {
+    "query_id": "q011",
+    "question_type": "method_comparison",
+    "question": "What memory and storage benefits does the LoRA paper report for GPT-3 175B training and checkpoints?",
+    "reference_answer": "By not storing Adam optimizer states for frozen parameters, LoRA can cut VRAM substantially (paper reports reducing GPT-3 175B training VRAM from about 1.2TB to 350GB). With r=4 adapting only query and value projections, checkpoint size shrinks by roughly 10,000× (about 350GB to 35MB).",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_001",
+      "lora_2021_chunk_010"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Abstract high-level claim plus practical benefits/limitations paragraph with numeric VRAM/checkpoint figures."
+  },
+  {
+    "query_id": "q012",
+    "question_type": "method_comparison",
+    "question": "What innovations does QLoRA introduce beyond applying LoRA on a quantized backbone?",
+    "reference_answer": "Besides backpropagating through a frozen 4-bit model into LoRA, QLoRA introduces NF4 (NormalFloat) as a quantization datatype for normally distributed weights, Double Quantization of the quantization constants, and paged optimizers to handle memory spikes.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_001",
+      "QLoRA_2023_chunk_007",
+      "QLoRA_2023_chunk_009",
+      "QLoRA_2023_chunk_010"
+    ],
+    "expected_citations": ["QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Named innovations and their definitions (NF4, DQ, paged optimizers)."
+  },
+  {
+    "query_id": "q013",
+    "question_type": "limitations",
+    "question": "What practical limitations or deferred investigations does the LoRA paper acknowledge?",
+    "reference_answer": "The authors note they leave empirical investigation of adapting MLP layers, LayerNorm, and biases to future work, and discuss that benefits focus on memory/storage while other design choices (which matrices to adapt) are studied separately; adapter/prefix alternatives have their own production limitations that motivate LoRA.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_006",
+      "lora_2021_chunk_010"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Explicit future-work deferral and practical benefits/limitations section."
+  },
+  {
+    "query_id": "q014",
+    "question_type": "limitations",
+    "question": "According to AdaLoRA, why is evenly distributing the LoRA parameter budget across all weight matrices suboptimal?",
+    "reference_answer": "Different weight matrices and layers are not equally important: e.g., FFN weights and top layers can matter more than uniformly adapting every matrix. Adding parameters to less important matrices yields marginal gains or can hurt, so equal rank allocation wastes budget.",
+    "relevant_chunk_ids": [
+      "AdaLoRA_2023_chunk_003",
+      "AdaLoRA_2023_chunk_005",
+      "AdaLoRA_2023_chunk_025"
+    ],
+    "expected_citations": ["AdaLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Motivation experiments (Fig.1 discussion) plus resulting rank-allocation preferences."
+  },
+  {
+    "query_id": "q015",
+    "question_type": "limitations",
+    "question": "What limitation of LoRA's learning pattern does DoRA identify relative to full fine-tuning?",
+    "reference_answer": "DoRA's analysis finds LoRA tends to change magnitude and direction proportionally and struggles with FT-like asymmetric adjustments (large magnitude with small direction change or vice versa), which the authors link to weaker learning capacity versus full fine-tuning.",
+    "relevant_chunk_ids": [
+      "DoRA_2024_chunk_007",
+      "DoRA_2024_chunk_008",
+      "DoRA_2024_chunk_010"
+    ],
+    "expected_citations": ["DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "Weight-decomposition analysis conclusions about LoRA vs FT patterns."
+  },
+  {
+    "query_id": "q016",
+    "question_type": "limitations",
+    "question": "What evaluation or training caveats does the QLoRA paper discuss regarding chatbot benchmarks and automated judges?",
+    "reference_answer": "QLoRA reports that current chatbot benchmarks can be untrustworthy for accurately ranking chatbots, notes weak sample-level agreement between GPT-4 and human annotators, and observes GPT-4 assigning higher scores to its own outputs than humans do, calling for future bias analysis.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_002",
+      "QLoRA_2023_chunk_029"
+    ],
+    "expected_citations": ["QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Explicit benchmark-trust and judge-bias caveats, not Guanaco success anecdotes alone."
+  },
+  {
+    "query_id": "q017",
+    "question_type": "missing_evidence",
+    "question": "What CRISPR guide RNA design tool does this corpus recommend for mammalian genome editing of BRCA1?",
+    "reference_answer": "The evaluation corpus (LoRA, AdaLoRA, DoRA, QLoRA papers) contains no CRISPR, guide RNA, or BRCA1 genome-editing evidence, so this cannot be answered from retrieved sources.",
+    "relevant_chunk_ids": [],
+    "expected_citations": [],
+    "answerable": false,
+    "relevance_note": "Verified absent from the four-PDF PEFT corpus; not marked unanswerable due to retriever failure."
+  },
+  {
+    "query_id": "q018",
+    "question_type": "missing_evidence",
+    "question": "What clinical trial Phase III survival results does QLoRA report for its Guanaco models?",
+    "reference_answer": "None. QLoRA evaluates language-model / chatbot benchmarks (e.g., Vicuna, MMLU, OA); the corpus has no clinical-trial or medical survival endpoints.",
+    "relevant_chunk_ids": [],
+    "expected_citations": [],
+    "answerable": false,
+    "relevance_note": "Topic is outside the scientific scope of the corpus despite QLoRA being in-corpus."
+  },
+  {
+    "query_id": "q019",
+    "question_type": "missing_evidence",
+    "question": "How does AlphaFold3 use LoRA adapters when predicting protein structures from MSA features?",
+    "reference_answer": "The corpus does not discuss AlphaFold, protein structure prediction, or MSA features; no relevant chunks exist.",
+    "relevant_chunk_ids": [],
+    "expected_citations": [],
+    "answerable": false,
+    "relevance_note": "Confirmed absent; LoRA mentions elsewhere do not cover AlphaFold."
+  },
+  {
+    "query_id": "q020",
+    "question_type": "contradictory_evidence",
+    "question": "Do LoRA and QLoRA agree on whether applying LoRA only to query and value projection matrices is sufficient?",
+    "reference_answer": "They differ under different settings. The LoRA paper often applies LoRA only to Wq and Wv for simplicity and reports strong results (including attention-matrix ablations on GPT-3). QLoRA reports that the common practice of LoRA on query/value alone does not match full 16-bit performance for large LLaMA models, and that putting adapters on all Transformer layers is critical to recover 16-bit quality. Any synthesis must keep these experimental conditions distinct rather than averaging them into one conclusion.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_015",
+      "lora_2021_chunk_023",
+      "lora_2021_chunk_024",
+      "QLoRA_2023_chunk_004",
+      "QLoRA_2023_chunk_012"
+    ],
+    "expected_citations": ["lora_2021", "QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Genuine tension with different models/tasks/scales; both sides labelled as relevant evidence."
+  },
+  {
+    "query_id": "q021",
+    "question_type": "contradictory_evidence",
+    "question": "How do reported relationships between LoRA and full fine-tuning quality differ across LoRA and DoRA under their respective experimental analyses?",
+    "reference_answer": "LoRA reports on-par or better downstream performance versus strong baselines including full fine-tuning in several GPT-2/GPT-3 settings. DoRA emphasizes a remaining accuracy gap between LoRA and full FT and shows LoRA's magnitude/direction update pattern differs from FT, motivating DoRA. These claims target different models/tasks and should be reported as conditioned findings, not collapsed into a single absolute ranking.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_001",
+      "lora_2021_chunk_019",
+      "DoRA_2024_chunk_001",
+      "DoRA_2024_chunk_008",
+      "DoRA_2024_chunk_010"
+    ],
+    "expected_citations": ["lora_2021", "DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "Contrast LoRA's strong FT-matching claims with DoRA's gap/pattern analysis; keep conditions explicit."
+  },
+  {
+    "query_id": "q022",
+    "question_type": "method_comparison",
+    "question": "What does AdaLoRA's resulting rank allocation prefer across modules and layers?",
+    "reference_answer": "AdaLoRA tends to allocate more budget to FFN weight matrices and top Transformer layers, consistent with its earlier observation that those modules are more important than uniformly adapting every matrix.",
+    "relevant_chunk_ids": [
+      "AdaLoRA_2023_chunk_005",
+      "AdaLoRA_2023_chunk_025"
+    ],
+    "expected_citations": ["AdaLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Motivation (Fig.1 discussion) plus resulting rank heatmap/interpretation."
+  },
+  {
+    "query_id": "q023",
+    "question_type": "single_paper_factual",
+    "question": "What is Double Quantization in QLoRA and why is it used?",
+    "reference_answer": "Double Quantization quantizes the quantization constants themselves to shrink the average memory cost of small-block 4-bit quantization (e.g., reducing overhead from 32-bit constants per block), enabling finer memory control to fit 33B/65B models on 24/48GB GPUs.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_009",
+      "QLoRA_2023_chunk_010",
+      "QLoRA_2023_chunk_013"
+    ],
+    "expected_citations": ["QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Definition + bit-overhead example + stated role for fitting model/GPU sizes."
+  },
+  {
+    "query_id": "q024",
+    "question_type": "multi_paper_synthesis",
+    "question": "How do QLoRA and DoRA each relate to combining quantization with improved LoRA-style adapters?",
+    "reference_answer": "QLoRA freezes a 4-bit quantized backbone and trains LoRA adapters (and studies recovering 16-bit quality). DoRA discusses QLoRA's memory motivation and explores replacing LoRA with DoRA under quantization (QDoRA) to improve accuracy within that framework. Together they address memory via quantization while differing on the adapter formulation.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_001",
+      "QLoRA_2023_chunk_005",
+      "DoRA_2024_chunk_025"
+    ],
+    "expected_citations": ["QLoRA_2023", "DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "QLoRA core method plus DoRA's QDoRA discussion chunk."
+  },
+  {
+    "query_id": "q025",
+    "question_type": "single_paper_factual",
+    "question": "According to the LoRA paper, which attention weight types were adapted in most experiments and why?",
+    "reference_answer": "For simplicity, LoRA is applied mainly to the query and value projection matrices (Wq and Wv) in most experiments; the number of trainable parameters then depends on rank r and how many weight matrices are adapted.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_015",
+      "lora_2021_chunk_023"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Explicit Wq/Wv practice plus attention-type ablation setup.",
+    "dataset_version_note": "Added in v2 expansion; verified against ingested LoRA chunks."
+  },
+  {
+    "query_id": "q026",
+    "question_type": "single_paper_factual",
+    "question": "What does QLoRA report about NF4 with Double Quantization recovering 16-bit LoRA MMLU performance?",
+    "reference_answer": "When finetuning LLaMA 7B–65B on Alpaca/FLAN v2 and evaluating 5-shot MMLU, QLoRA reports that NF4 with Double Quantization fully recovers 16-bit LoRA MMLU performance, while FP4 lags behind.",
+    "relevant_chunk_ids": [
+      "QLoRA_2023_chunk_015"
+    ],
+    "expected_citations": ["QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Table 4 discussion chunk with NF4+DQ recovery claim.",
+    "dataset_version_note": "Added in v2 expansion."
+  },
+  {
+    "query_id": "q027",
+    "question_type": "method_comparison",
+    "question": "How does AdaLoRA's reported low-budget GLUE behavior compare to baselines according to the paper?",
+    "reference_answer": "AdaLoRA reports better or on-par GLUE development performance versus baselines under multiple budgets, and that extreme low-budget AdaLoRA can outperform higher-budget baselines on some tasks (e.g., stronger RTE/CoLA results at ~0.3M parameters in the reported tables).",
+    "relevant_chunk_ids": [
+      "AdaLoRA_2023_chunk_018"
+    ],
+    "expected_citations": ["AdaLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Main GLUE budget-comparison results paragraph.",
+    "dataset_version_note": "Added in v2 expansion."
+  },
+  {
+    "query_id": "q028",
+    "question_type": "multi_paper_synthesis",
+    "question": "What shared motivation do LoRA and QLoRA give for avoiding full fine-tuning of very large models?",
+    "reference_answer": "Both emphasize that full fine-tuning of huge models is prohibitively expensive in storage/memory (LoRA stresses deploying many full copies; QLoRA stresses >780GB GPU memory for 16-bit LLaMA-65B). Each instead freezes most pretrained weights and trains small adapters, with QLoRA further quantizing the frozen base.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_001",
+      "lora_2021_chunk_002",
+      "QLoRA_2023_chunk_002",
+      "QLoRA_2023_chunk_003"
+    ],
+    "expected_citations": ["lora_2021", "QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Motivation paragraphs from both papers; not treated as contradictory because they address related but distinct cost axes.",
+    "dataset_version_note": "Added in v2 expansion."
+  },
+  {
+    "query_id": "q029",
+    "question_type": "limitations",
+    "question": "What limitation of prefix-tuning style methods does the LoRA paper highlight for production use?",
+    "reference_answer": "LoRA notes that reserving sequence length for special prefix/infix tokens reduces the length available for the downstream task, and that prefix tuning can be hard to optimize with non-monotonic performance as trainable parameters increase.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_007",
+      "lora_2021_chunk_019"
+    ],
+    "expected_citations": ["lora_2021"],
+    "answerable": true,
+    "relevance_note": "Prefix-tuning difficulty / sequence-length cost discussion.",
+    "dataset_version_note": "Added in v2 expansion."
+  },
+  {
+    "query_id": "q030",
+    "question_type": "contradictory_evidence",
+    "question": "Do LoRA's GPT-3 attention ablations and QLoRA's LLaMA adapter-placement findings agree on whether adapting only Wq/Wv is enough?",
+    "reference_answer": "They should not be collapsed into one conclusion. LoRA's GPT-3 attention-budget study finds strong results when adapting Wq/Wv (and compares other attention combinations). QLoRA reports that the common practice of applying LoRA only to query/value projections fails to match full 16-bit performance on large LLaMA instruction-tuning setups and that adapters on all Transformer layers are critical. Report both findings with their conditions.",
+    "relevant_chunk_ids": [
+      "lora_2021_chunk_023",
+      "lora_2021_chunk_024",
+      "QLoRA_2023_chunk_012",
+      "QLoRA_2023_chunk_004"
+    ],
+    "expected_citations": ["lora_2021", "QLoRA_2023"],
+    "answerable": true,
+    "relevance_note": "Conditioned disagreement / different experimental regimes; expands the contradiction subset.",
+    "dataset_version_note": "Added in v2 expansion; related to q020 with additional LoRA ablation chunks."
+  },
+  {
+    "query_id": "q031",
+    "question_type": "missing_evidence",
+    "question": "What BLEU score does AdaLoRA report for multilingual machine translation from English to Swahili?",
+    "reference_answer": "The evaluation corpus does not report English–Swahili MT BLEU for AdaLoRA (or the other papers); this cannot be answered from the available PDFs.",
+    "relevant_chunk_ids": [],
+    "expected_citations": [],
+    "answerable": false,
+    "relevance_note": "Verified absent from AdaLoRA/LoRA/DoRA/QLoRA ingested text.",
+    "dataset_version_note": "Added in v2 expansion."
+  },
+  {
+    "query_id": "q032",
+    "question_type": "method_comparison",
+    "question": "What does DoRA report when combining its idea with VeRA (DVoRA) versus VeRA alone?",
+    "reference_answer": "DoRA reports applying VeRA for directional updates (DVoRA) and finds DVoRA improves over VeRA on MT-Bench scores for LLaMA/LLaMA2-7B instruction tuning in the reported table, while using only a small increase in trainable parameters versus VeRA.",
+    "relevant_chunk_ids": [
+      "DoRA_2024_chunk_021"
+    ],
+    "expected_citations": ["DoRA_2024"],
+    "answerable": true,
+    "relevance_note": "VeRA/DVoRA comparison paragraph and table discussion.",
+    "dataset_version_note": "Added in v2 expansion."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "score": 0.35236,
+  "metrics": {
+    "accuracy": 0.3571,
+    "f1": 0.3492,
+    "train_loss": 1.7414,
+    "val_loss": 1.7092,
+    "training_time_seconds": 170.1,
+    "trainable_pct": 100.0
+  },
+  "errors": [],
+  "meta": {
+    "name": "full_ft_topic_cls",
+    "task": "topic_classification",
+    "method": "full_finetune",
+    "model": "bert-base-uncased",
+    "source": "experiments/full_finetune/basic_finetune.py"
+  }
+}

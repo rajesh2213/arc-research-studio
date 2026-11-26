@@ -1,0 +1,33 @@
+{
+  "version": "2026-10-13-v1",
+  "description": "Fixed sample for reproducible OpenAI LLM-judge semantic evaluation. Do not reshuffle without bumping version.",
+  "evaluator_impl": "openai_llm_judge",
+  "retrieval_strategy": "hybrid_rrf_rerank",
+  "hybrid_preset": "TUNED_HYBRID",
+  "top_k": 5,
+  "temperature": 0,
+  "sample_query_ids": [
+    "q001",
+    "q002",
+    "q003",
+    "q005",
+    "q006",
+    "q007",
+    "q009",
+    "q012",
+    "q013",
+    "q016",
+    "q017",
+    "q020",
+    "q021",
+    "q023",
+    "q026",
+    "q028"
+  ],
+  "manual_review_policy": [
+    "Reviewer reads question, retrieved contexts, model answer, and judge claim_judgments.",
+    "Mark agree_faithfulness / agree_relevancy / agree_claim_labels as true/false/uncertain.",
+    "Do not treat judge explanations as evidence; verify against retrieved passages only.",
+    "Record disagreements in notes; do not silently overwrite judge scores."
+  ]
+}

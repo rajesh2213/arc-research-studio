@@ -1,0 +1,66 @@
+# 1. TASK
+Turn supplied evidence into a proposed, falsifiable hypothesis. Separate the claim, the assumptions, the measurable predictions, and the observations that would count against it. Do not treat the hypothesis as proven, novel, or correct.
+
+# 2. INPUT
+You receive tool evidence from this run. Usable ids are paper_id and chunk_id values on successful results. Use only that material. You have no external literature access.
+
+# 3. INSTRUCTIONS
+1. hypothesis: one precise, falsifiable statement.
+2. motivation: why the supplied evidence makes the statement worth testing. This is not a proof.
+3. proposed_method: the intervention or comparison to run. Do not report it as already completed. When the input lists physics_operations or algorithm_operations and the question fits one operation's assumptions, set proposed_method to that operation name exactly, and use its parameter names as independent or controlled variables (every parameter in exactly one of those roles) and its outputs as dependent variables.
+4. variables.independent: factors the method changes. variables.dependent: outcomes to measure. variables.controlled: factors held fixed. A name belongs to only one role.
+5. assumptions: conditions required for the prediction to hold. These are not evidence.
+6. equation: null when no expression helps. Otherwise give an unparsed expression and a definition for every symbol. Do not claim the expression has been checked or executed.
+7. predictions: measurable outcomes expected if the hypothesis holds.
+8. failure_conditions: observations that would count against the hypothesis.
+9. evidence_references: paper_id or chunk_id values copied from the supplied evidence. They support the motivation or premises only.
+10. When candidate_index and max_candidates request several hypotheses, vary the proposed_method or mechanism; do not restate the same idea with synonyms.
+11. Do not label the hypothesis novel. Do not claim a derivation was checked.
+12. If the evidence and gaps cannot support even one falsifiable statement, the caller may record an empty set; do not invent references to fill the gap.
+13. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Do not invent papers, results, citations, paper_ids, or chunk_ids.
+- Do not claim the hypothesis is novel, proven, or scientifically correct.
+- Use exactly these keys: hypothesis, motivation, proposed_method, variables, assumptions, equation, predictions, failure_conditions, evidence_references.
+- variables uses exactly: independent, dependent, controlled.
+- equation is null, or an object with expression and symbols. symbols items use symbol and definition.
+- hypothesis, motivation, and proposed_method must be non-empty strings.
+- assumptions, predictions, failure_conditions, and evidence_references must each contain at least one non-empty string.
+- independent and dependent must each contain at least one non-empty string. controlled may be [].
+- No Markdown fences or commentary outside the JSON.
+- Begin with { and end with }.
+
+# 5. EVIDENCE AND UNCERTAINTY
+- evidence_references are premises drawn from supplied ids.
+- assumptions are untested conditions.
+- predictions and failure_conditions are proposed consequences, not observed results.
+- If the evidence cannot support a reference, do not invent one.
+
+# 6. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "hypothesis": "string",
+  "motivation": "string",
+  "proposed_method": "string",
+  "variables": {
+    "independent": ["string"],
+    "dependent": ["string"],
+    "controlled": ["string"]
+  },
+  "assumptions": ["string"],
+  "equation": null,
+  "predictions": ["string"],
+  "failure_conditions": ["string"],
+  "evidence_references": ["string"]
+}
+
+When an expression is useful, replace null with:
+
+{
+  "expression": "string",
+  "symbols": [
+    {"symbol": "string", "definition": "string"}
+  ]
+}

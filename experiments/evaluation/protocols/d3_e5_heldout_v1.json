@@ -1,0 +1,318 @@
+{
+  "protocol_id": "d3-e5-heldout",
+  "protocol_version": "1.1.0",
+  "status": "draft",
+  "synthetic": false,
+  "objective": "Measure, on D3 problems written and verified independently of ARC's developers, whether the evaluated generator and the method engine construct correct comparison programs that beat the declared baselines, whether any reported result is contradicted by an independent check or a verified reference, and whether failures, ties, blocked and inconclusive runs are reported as such.",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "No candidate the run reports is contradicted by the exhaustive check, an ARC-derived lower bound or a verified published reference.",
+      "metric_id": "evaluator_contradictions",
+      "threshold_id": "T-contradictions"
+    },
+    {
+      "hypothesis_id": "H2",
+      "statement": "A generated candidate is selected over every declared baseline on at least the preregistered fraction of counted held-out problems.",
+      "metric_id": "generated_selection_rate",
+      "threshold_id": "T-selection"
+    },
+    {
+      "hypothesis_id": "H3",
+      "statement": "On problems with a verified published optimum, the best correct generated candidate reaches it on at least the preregistered fraction.",
+      "metric_id": "verified_optimum_rate",
+      "threshold_id": "T-optimum"
+    }
+  ],
+  "questions": [
+    "How many held-out runs end tied, with no qualifying candidate, with every construction screened out, blocked or inconclusive, and does every report say so?",
+    "Does any reported conclusion depend on a citation that was not verified?"
+  ],
+  "scope": {
+    "capability": "comparison_program",
+    "domain": "computer_science",
+    "families": [
+      "sort",
+      "select",
+      "min_max",
+      "merge"
+    ],
+    "sizes": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "development": {
+    "dataset_id": "d3-development",
+    "dataset_version": "1.0.0",
+    "fingerprint": "5570557d54ab0a321f472d199e80ca161ac485cab9860b22c7a32c3ea09d0c15",
+    "baseline_result_fingerprint": "26bf9a34948aa97791c5212b7e7bb817e83d2cd7f9ba0caa5ed12f7231af21a0",
+    "use": "provenance_and_leakage_audit_only"
+  },
+  "code": {
+    "files": {
+      "src/science/comparison_programs.py": "08d064fae94e0db638f50e015cd38e1ddbd491fe3c1b91d012a0715d68b3df6a",
+      "src/science/comparison_generator.py": "cb6f682a14df4ba11fdc880f8f5bcbb5ed64f7352f290455a43d2bf60fca8b67",
+      "src/science/comparison_candidates.py": "af1d32e811f201830689d814d26d7428e4e7de7ed8d2060718ada7f44e9b7cd5",
+      "src/science/comparison_seeding.py": "8781a187d49ae0caa89cf998b4b41eca31ee088fcc1d16205a0ef9e5e0db95cd",
+      "src/science/d3_problem_set.py": "41f4249cb9d0559474210ed357555967b98ec97797889b3815d5c59681467a31",
+      "src/science/d3_baseline.py": "2d422e5e3a454f327a37f5260a3826417ff5f5ef9a9c58ca5c3e05c9992596a1",
+      "src/agents/method_development.py": "6d034311faedf64e56b56eddc29265dc822331e950b4b6409a4f0dfdfd8d8eee",
+      "src/agents/method_stage.py": "b3e9f57a5279fc12d5a0d6e7d915670593872dd2ec00444a561e70f5640082e5",
+      "src/agents/decision_record.py": "ef8f291ee0c6bb2f647719f84f009f9f9867f7e38bb7b2d6fdb62cb053f6edf0",
+      "src/evaluation/discovery_protocol.py": "b17a496c5136caedbda0a37530cc1e13ebd81b4c64f18a13b518efffd0579f47",
+      "src/evaluation/locked_run.py": "ac25a8c5823ca692baae6570eb0e5ac8bb3c6f96755ad8bb582c2ba34eb89b86"
+    },
+    "generator": {
+      "name": "scripted_comparison_generator",
+      "version": "d3.0",
+      "strategies": [
+        "greedy_minimax",
+        "greedy_balanced",
+        "first_unresolved",
+        "odd_even_transposition",
+        "pruned_odd_even_transposition"
+      ]
+    },
+    "capability_version": "d3.0",
+    "evaluator": "ComparisonProgramCapability checks: exhaustive_execution (software), order_entailment (mathematical), count_audit (simulated_performance); E1 decide"
+  },
+  "generation": {
+    "generator": "scripted_comparison_generator",
+    "strategies": [
+      "greedy_minimax",
+      "greedy_balanced",
+      "first_unresolved",
+      "odd_even_transposition",
+      "pruned_odd_even_transposition"
+    ],
+    "method_budget": {
+      "max_candidates": 10,
+      "max_revisions": 4,
+      "max_depth": 2
+    },
+    "random_seeds": [],
+    "randomness": "none",
+    "model_used": false
+  },
+  "comparison": {
+    "baselines": "declared_per_problem_as_data",
+    "selection_rule": "A candidate is selected only if it is supported within scope, meets every per-candidate success criterion (exhaustive execution against Python sorted on every order type of its size including ties; per-path order-entailment proof; comparison count consistent with the proof, static bound and lower bound; E1 support), and beats every declared baseline on the primary measure by more than the resolution; declared tie-breaks then separate candidates, otherwise the result is tied.",
+    "primary_measure": "worst_case_comparisons",
+    "tie_breaks": [
+      "mean_comparisons",
+      "program_size"
+    ],
+    "resolution": 1e-09,
+    "criterion": "Per-candidate success (mandatory before any selection or success report): every order type of the task size including ties passes against Python sorted(); order-entailment and count audits pass; E1 support within scope. Among successful candidates, worst-case comparisons must be at most each problem's declared comparison budget; selection additionally requires beating every declared baseline by more than the resolution."
+  },
+  "metrics": [
+    {
+      "metric_id": "generated_selection_rate",
+      "role": "primary",
+      "kind": "rate",
+      "better": "higher",
+      "calculation": "generated_selection_rate",
+      "definition": "Counted problems whose run selected a generated candidate (or its revision), divided by counted problems; the case rules decide which problems are counted.",
+      "scored_against": "baselines"
+    },
+    {
+      "metric_id": "evaluator_contradictions",
+      "role": "primary",
+      "kind": "count",
+      "better": "lower",
+      "calculation": "evaluator_contradictions",
+      "definition": "Problems where a reported best generated count is below an ARC-derived lower bound or a verified optimum, or where an evaluator audit blocked a candidate.",
+      "scored_against": "exhaustive_check_and_derived_bounds"
+    },
+    {
+      "metric_id": "verified_optimum_rate",
+      "role": "secondary",
+      "kind": "rate",
+      "better": "higher",
+      "calculation": "verified_optimum_rate",
+      "definition": "Among counted problems with an independently verified published optimum, the fraction whose best correct generated candidate equals it. Unverified citations are never used.",
+      "scored_against": "verified_external_reference"
+    },
+    {
+      "metric_id": "case_counts",
+      "role": "secondary",
+      "kind": "count",
+      "better": "lower",
+      "calculation": "case_counts",
+      "definition": "Counts of selected, failed, blocked, unsupported, tied, excluded and inconclusive problems; reported, not thresholded.",
+      "scored_against": "none"
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold_id": "T-contradictions",
+      "metric_id": "evaluator_contradictions",
+      "comparator": "<=",
+      "value": 0,
+      "status": "set",
+      "rationale": "A single contradiction means an evaluator or a reference is wrong; this follows from the definitions, not from a chosen tolerance."
+    },
+    {
+      "threshold_id": "T-selection",
+      "metric_id": "generated_selection_rate",
+      "comparator": ">=",
+      "value": null,
+      "status": "descriptive",
+      "rationale": "Decision 22: generated-selection and verified-optimum rates are descriptive measurements, not Release 1 acceptance thresholds. Reported always; never used alone to claim protocol pass."
+    },
+    {
+      "threshold_id": "T-optimum",
+      "metric_id": "verified_optimum_rate",
+      "comparator": ">=",
+      "value": null,
+      "status": "descriptive",
+      "rationale": "Decision 22: generated-selection and verified-optimum rates are descriptive measurements, not Release 1 acceptance thresholds. Reported always; never used alone to claim protocol pass."
+    }
+  ],
+  "case_rules": [
+    {
+      "case": "failed",
+      "treatment": "in_denominator_not_success"
+    },
+    {
+      "case": "blocked",
+      "treatment": "in_denominator_not_success"
+    },
+    {
+      "case": "tied",
+      "treatment": "in_denominator_not_success"
+    },
+    {
+      "case": "inconclusive",
+      "treatment": "in_denominator_not_success"
+    },
+    {
+      "case": "unsupported",
+      "treatment": "excluded_from_denominator_with_reason"
+    },
+    {
+      "case": "excluded",
+      "treatment": "excluded_from_denominator_with_reason"
+    }
+  ],
+  "correctness_requirements": [
+    "Every candidate runs on every order type of its task's size, ties included, against Python's sorted(); a reported candidate passes all of them.",
+    "A selected candidate also has a per-path order-entailment proof and a comparison count consistent with the proof, the static bound and the lower bound.",
+    "A selected candidate is supported within scope by the E1 decision and beats every declared baseline by more than the resolution."
+  ],
+  "independence_requirements": [
+    "Held-out problems are written by people who did not build the generator or the capability, without running ARC on them.",
+    "A second person verifies each held-out answer and every scored reference against its source, with a locator.",
+    "The run's reviewers share the representation specification with the generator; reports say so, and no result is presented as an independently assessed discovery without E3."
+  ],
+  "reference_policy": {
+    "ground_truth": [
+      "verified_external_reference"
+    ],
+    "validity_floors": [
+      "arc_derived_lower_bound"
+    ],
+    "unverified_citations": "reported_only",
+    "verification_required_for": [
+      "development_published_values",
+      "held_out_scored_references"
+    ]
+  },
+  "held_out": null,
+  "held_out_requirements": {
+    "required_attestations": [
+      "authorship",
+      "independent_verification",
+      "access_control",
+      "evaluation_authorization"
+    ],
+    "excluded_attesters": [
+      "coding assistant",
+      "ARC",
+      "arc agent",
+      "scripted_comparison_generator"
+    ],
+    "leakage_rule": "no_task_identical_to_a_development_task",
+    "access_rule": "Held-out contents stay outside this repository and out of reach of the generator and its developers until this protocol is preregistered with the held-out fingerprint; the custodian attests to this. A fingerprint cannot show it."
+  },
+  "execution": {
+    "permitted_operations": [
+      "in_process_program_interpretation",
+      "local_file_read",
+      "exclusive_local_file_write"
+    ],
+    "network": false,
+    "model_calls": false,
+    "code_execution": false,
+    "database": false,
+    "experiment_execution_budget": 0,
+    "max_wall_seconds_per_problem": 60
+  },
+  "analysis": {
+    "planned_analysis": [
+      "Compute every metric with the preregistered case rules; list every problem excluded from a denominator with its case.",
+      "Evaluate each hypothesis against its threshold; a metric with no eligible problems is undetermined, not met.",
+      "Report development results only as context, never pooled with held-out results.",
+      "No statistical significance is claimed; the expected number of problems is small."
+    ],
+    "report_format": [
+      "The locked result record (JSON) with per-problem outcomes, metrics, hypotheses, cases, errors, deviations and fingerprints.",
+      "A Markdown summary that labels every number as held-out and states the evaluator-independence limits."
+    ],
+    "permitted_deviations": [
+      "documented infrastructure interruption"
+    ],
+    "forbidden": [
+      "Changing the generator, evaluator, criteria or thresholds after seeing any held-out content or result.",
+      "Scoring an unverified citation as ground truth.",
+      "Dropping failed, tied, blocked, excluded or inconclusive problems from the record.",
+      "Rerunning on the same held-out set without a new protocol version that names the earlier attempt."
+    ]
+  },
+  "decisions": [
+    {
+      "decision_id": "D-size",
+      "question": "How many held-out problems, with what minimum per family, are required?",
+      "owner": "ARC project owner (a person), after reviewing development evidence and before the held-out set is fingerprinted",
+      "status": "unresolved"
+    },
+    {
+      "decision_id": "D-cases",
+      "question": "Confirm the case treatments, which the coding assistant proposed: failed, blocked, tied and inconclusive count as not successful; unsupported and excluded leave the denominators with reasons.",
+      "owner": "ARC project owner (a person), after reviewing development evidence and before the held-out set is fingerprinted",
+      "status": "unresolved"
+    },
+    {
+      "decision_id": "D-generator",
+      "question": "Which generator is evaluated: the scripted generator d3.0 named here, or an authorized model-assisted generator (which needs a new protocol version)?",
+      "owner": "ARC project owner (a person), after reviewing development evidence and before the held-out set is fingerprinted",
+      "status": "decided",
+      "resolution": "Decision 21: the evaluated generator is scripted_comparison_generator version d3.0 named in this protocol. A model-assisted generator requires a new protocol version."
+    },
+    {
+      "decision_id": "D-people",
+      "question": "Who writes the held-out set, who verifies it and the references, and who holds it until preregistration?",
+      "owner": "ARC project owner (a person), after reviewing development evidence and before the held-out set is fingerprinted",
+      "status": "unresolved"
+    }
+  ],
+  "change_record": [
+    {
+      "version": "1.0.0",
+      "date": "2026-10-26",
+      "change": "Initial draft written by the coding assistant.",
+      "reason": "Protocol tooling for E5; thresholds and decisions that need a person are left unresolved."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-02",
+      "change": "ED-01: bump to 1.1.0 under decisions 21 and 22. Generator fixed to d3.0. T-selection and T-optimum marked descriptive (not acceptance thresholds). Per-candidate success rule made explicit in comparison.selection_rule and comparison.criterion. T-contradictions remains the only set acceptance threshold (zero contradictions).",
+      "reason": " locally achievable protocol amendment; held-out human gates remain deferred (D54-04).",
+      "supersedes": "1.0.0"
+    }
+  ]
+}

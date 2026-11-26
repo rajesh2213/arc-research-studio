@@ -1,0 +1,109 @@
+{
+  "pack_id": "d1_4_shm_known_answer",
+  "version": 1,
+  "kind": "analytical_correctness_fixture",
+  "operation": "simulate_simple_harmonic_motion",
+  "review": {
+    "status": "not_reviewed",
+    "is_human_review": false,
+    "derived_by": "Coding assistant, by hand from the equations below, before the operation was run.",
+    "note": "This is not a human-reviewed or sourced benchmark. Agreement shows the implementation matches the analytical model for these inputs; it does not establish empirical accuracy."
+  },
+  "model": {
+    "equations": {
+      "x": "x0*cos(omega*t) + (v0/omega)*sin(omega*t)",
+      "v": "-omega*x0*sin(omega*t) + v0*cos(omega*t)",
+      "a": "-omega^2*x"
+    },
+    "assumptions": [
+      "One-dimensional motion about equilibrium x = 0.",
+      "Ideal linear restoring force with constant angular frequency omega > 0.",
+      "No damping, no external forcing, no nonlinear effects.",
+      "No claim about real-world physical validity."
+    ],
+    "units": {"time": "s", "position": "m", "velocity": "m/s", "acceleration": "m/s^2", "angular_frequency": "rad/s"}
+  },
+  "tolerance": {
+    "absolute": 1e-9,
+    "relative": 1e-12,
+    "rule": "abs(observed - expected) <= absolute + relative * abs(expected)",
+    "justification": "Sample times are multiples of pi/(2*omega), which are not exact in binary floating point, so sin and cos at nominal zeros return about 1e-16 instead of 0. Scaled by amplitudes of at most 6 m (or m/s, m/s^2) this is about 1e-15, far below the 1e-9 allowance and far below any modelling difference."
+  },
+  "cases": [
+    {
+      "id": "shm001",
+      "label": "zero initial position with nonzero velocity over one full period",
+      "inputs": {"x0": 0.0, "v0": 2.0, "omega": 2.0, "duration": 3.141592653589793, "sample_count": 5},
+      "derivation": "Period 2*pi/2 = pi. Samples at omega*t = 0, pi/2, pi, 3pi/2, 2pi. x = (2/2)*sin = 0, 1, 0, -1, 0. v = 2*cos = 2, 0, -2, 0, 2. a = -4x = 0, -4, 0, 4, 0.",
+      "expected": [
+        {"phase": "0", "x": 0.0, "v": 2.0, "a": 0.0},
+        {"phase": "quarter period", "x": 1.0, "v": 0.0, "a": -4.0},
+        {"phase": "half period", "x": 0.0, "v": -2.0, "a": 0.0},
+        {"phase": "three quarter period", "x": -1.0, "v": 0.0, "a": 4.0},
+        {"phase": "full period", "x": 0.0, "v": 2.0, "a": 0.0}
+      ]
+    },
+    {
+      "id": "shm002",
+      "label": "nonzero initial position released from rest over one full period",
+      "inputs": {"x0": 3.0, "v0": 0.0, "omega": 0.5, "duration": 12.566370614359172, "sample_count": 5},
+      "derivation": "Period 2*pi/0.5 = 4*pi. x = 3*cos = 3, 0, -3, 0, 3. v = -0.5*3*sin = 0, -1.5, 0, 1.5, 0. a = -0.25x = -0.75, 0, 0.75, 0, -0.75.",
+      "expected": [
+        {"phase": "0", "x": 3.0, "v": 0.0, "a": -0.75},
+        {"phase": "quarter period", "x": 0.0, "v": -1.5, "a": 0.0},
+        {"phase": "half period", "x": -3.0, "v": 0.0, "a": 0.75},
+        {"phase": "three quarter period", "x": 0.0, "v": 1.5, "a": 0.0},
+        {"phase": "full period", "x": 3.0, "v": 0.0, "a": -0.75}
+      ]
+    },
+    {
+      "id": "shm003",
+      "label": "both initial position and velocity nonzero over one full period",
+      "inputs": {"x0": 3.0, "v0": 4.0, "omega": 1.0, "duration": 6.283185307179586, "sample_count": 5},
+      "derivation": "Amplitude sqrt(9 + 16) = 5. x = 3*cos + 4*sin, v = -3*sin + 4*cos. t=0: (3, 4). t=pi/2: (4, -3). t=pi: (-3, -4). t=3pi/2: (-4, 3). t=2pi: (3, 4). a = -x. v^2 + x^2 = 25 throughout.",
+      "expected": [
+        {"phase": "0", "x": 3.0, "v": 4.0, "a": -3.0},
+        {"phase": "quarter period", "x": 4.0, "v": -3.0, "a": -4.0},
+        {"phase": "half period", "x": -3.0, "v": -4.0, "a": 3.0},
+        {"phase": "three quarter period", "x": -4.0, "v": 3.0, "a": 4.0},
+        {"phase": "full period", "x": 3.0, "v": 4.0, "a": -3.0}
+      ]
+    },
+    {
+      "id": "shm004",
+      "label": "negative initial position and velocity to half period",
+      "inputs": {"x0": -2.0, "v0": -6.0, "omega": 3.0, "duration": 1.0471975511965976, "sample_count": 3},
+      "derivation": "Duration pi/3 is half a period. t=0: x=-2, v=-6, a=-9*(-2)=18. t=pi/6 (omega*t = pi/2): x = v0/omega = -2, v = -omega*x0 = 6, a = 18. t=pi/3 (omega*t = pi): x = -x0 = 2, v = -v0 = 6, a = -18.",
+      "expected": [
+        {"phase": "0", "x": -2.0, "v": -6.0, "a": 18.0},
+        {"phase": "quarter period", "x": -2.0, "v": 6.0, "a": 18.0},
+        {"phase": "half period", "x": 2.0, "v": 6.0, "a": -18.0}
+      ]
+    },
+    {
+      "id": "shm005",
+      "label": "zero duration returns the initial state",
+      "inputs": {"x0": 1.5, "v0": -0.5, "omega": 2.0, "duration": 0.0, "sample_count": 1},
+      "derivation": "Only t=0: x = 1.5, v = -0.5, a = -4*1.5 = -6.",
+      "expected": [
+        {"phase": "0", "x": 1.5, "v": -0.5, "a": -6.0}
+      ]
+    }
+  ],
+  "refusals": [
+    {"id": "shmr001", "label": "zero angular frequency", "change": {"omega": 0.0}, "code": "invalid_frequency"},
+    {"id": "shmr002", "label": "negative angular frequency", "change": {"omega": -1.0}, "code": "invalid_frequency"},
+    {"id": "shmr003", "label": "damping requested", "change": {"damping_ratio": 0.1}, "code": "unsupported_model"},
+    {"id": "shmr004", "label": "driving force requested", "change": {"driving_frequency": 2.0}, "code": "unsupported_model"},
+    {"id": "shmr005", "label": "force function supplied", "change": {"force_function": "-k*x - c*v"}, "code": "unsupported_model"},
+    {"id": "shmr006", "label": "nonlinear stiffness requested", "change": {"cubic_stiffness": 1.0}, "code": "unsupported_model"},
+    {"id": "shmr007", "label": "frequency in hertz", "change": {"angular_frequency_unit": "Hz"}, "code": "unknown_unit"},
+    {"id": "shmr008", "label": "unknown parameter", "change": {"spring_label": "a"}, "code": "unsupported_parameter"},
+    {"id": "shmr009", "label": "peak speed omega*A = 3e6 m/s reaches 0.01c", "change": {"x0": 1000000.0, "v0": 0.0, "omega": 3.0}, "code": "outside_model_envelope"},
+    {"id": "shmr010", "label": "amplitude sqrt(2)*1e6 m exceeds the state limit", "change": {"x0": 1000000.0, "v0": 1000000.0, "omega": 1.0}, "code": "limit_exceeded"},
+    {"id": "shmr011", "label": "phase omega*duration = 1.001e6 rad exceeds the phase limit", "change": {"omega": 1000.0, "duration": 1001.0}, "code": "limit_exceeded"},
+    {"id": "shmr012", "label": "too many samples", "change": {"sample_count": 257}, "code": "limit_exceeded"},
+    {"id": "shmr013", "label": "negative duration", "change": {"duration": -1.0}, "code": "invalid_duration"},
+    {"id": "shmr014", "label": "zero samples", "change": {"sample_count": 0}, "code": "invalid_sample_count"}
+  ]
+}

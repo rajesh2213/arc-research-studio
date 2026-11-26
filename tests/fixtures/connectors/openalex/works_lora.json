@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "match_contains": "api.openalex.org/works",
+  "status": 200,
+  "headers": {"Content-Type": "application/json"},
+  "body": "{\"results\":[{\"id\":\"https://openalex.org/W3155945928\",\"display_name\":\"LoRA: Low-Rank Adaptation of Large Language Models\",\"publication_year\":2021,\"doi\":\"https://doi.org/10.48550/arXiv.2106.09685\",\"cited_by_count\":5000,\"ids\":{\"openalex\":\"https://openalex.org/W3155945928\",\"doi\":\"https://doi.org/10.48550/arXiv.2106.09685\"},\"authorships\":[{\"author\":{\"display_name\":\"Edward J. Hu\"}}],\"concepts\":[{\"id\":\"C41008148\",\"display_name\":\"Machine learning\",\"score\":0.7}],\"abstract_inverted_index\":{\"We\":[0],\"propose\":[1],\"Low-Rank\":[2],\"Adaptation\":[3],\"LoRA\":[4]},\"locations\":[{\"landing_page_url\":\"https://arxiv.org/abs/2106.09685\"}]},{\"id\":\"https://openalex.org/W4376089999\",\"display_name\":\"QLoRA: Efficient Finetuning of Quantized LLMs\",\"publication_year\":2023,\"doi\":\"https://doi.org/10.48550/arXiv.2305.14314\",\"cited_by_count\":2000,\"ids\":{\"openalex\":\"https://openalex.org/W4376089999\",\"doi\":\"https://doi.org/10.48550/arXiv.2305.14314\"},\"authorships\":[{\"author\":{\"display_name\":\"Tim Dettmers\"}}],\"concepts\":[{\"display_name\":\"Quantization\",\"score\":0.6}],\"abstract_inverted_index\":{\"We\":[0],\"present\":[1],\"QLoRA\":[2],\"memory\":[3],\"usage\":[4]},\"locations\":[{\"landing_page_url\":\"https://arxiv.org/abs/2305.14314\"}]}]}"
+}

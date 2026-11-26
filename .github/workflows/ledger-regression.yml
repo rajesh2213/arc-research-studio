@@ -1,0 +1,86 @@
+# Claim ledger and program-layer regression (offline). Complements platform-regression.
+
+name: ledger-regression
+
+on:
+  push:
+    branches: [work/**, cursor/**, main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ledger-regression-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ledger:
+    name: ${{ matrix.os }} / CPython ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            python-version: "3.10"
+            job_group: windows
+          - os: ubuntu-24.04
+            python-version: "3.10"
+            job_group: linux
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      ARC_BL05_OFFLINE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up CPython
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned project + dev (CI provisioning)
+        run: |
+          set -euo pipefail
+          python -m pip install -U pip
+          python -m pip install -c constraints.txt -r requirements.txt
+
+      - name: Claim ledger and verification suite
+        run: |
+          set -euo pipefail
+          python -m pytest -q -p no:cacheprovider \
+            tests/programs/test_claims.py \
+            tests/programs/test_evidence.py \
+            tests/programs/test_f4_claim_evidence_integration.py \
+            tests/programs/test_verification_domain.py \
+            tests/programs/test_verifier_context.py \
+            tests/programs/test_independence.py \
+            tests/programs/test_verification_decision.py \
+            tests/programs/test_f4_verification_integration.py \
+            tests/programs/test_f4_architect_citations.py \
+            tests/programs/test_f4_5_hardening.py \
+            tests/api/test_claims_api.py \
+            --junitxml=ledger-${{ matrix.job_group }}-junit.xml
+
+      - name: Program store, seats, attempts, concurrency
+        run: |
+          set -euo pipefail
+          python -m pytest -q -p no:cacheprovider \
+            tests/programs/test_program_store.py \
+            tests/programs/test_seat_store.py \
+            tests/programs/test_attempt_store.py \
+            tests/programs/test_concurrency.py
+
+      - name: Upload junit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-${{ matrix.job_group }}-junit
+          path: ledger-${{ matrix.job_group }}-junit.xml
+          if-no-files-found: ignore

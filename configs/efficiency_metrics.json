@@ -1,0 +1,205 @@
+{
+  "collected_at": "2026-11-26T04:59:55.829837+00:00",
+  "cross_domain_smoke": {
+    "checks": {
+      "ai_lab": {
+        "ok": true
+      },
+      "chat_intervention": {
+        "ok": true
+      },
+      "cs_benchmark": {
+        "ok": true,
+        "rows": 3
+      },
+      "invention_workflow": {
+        "no_discovery": true,
+        "ok": true
+      },
+      "math_check": {
+        "no_proof_claim": true,
+        "ok": true
+      },
+      "molecular_3d": {
+        "ok": true,
+        "renderable": true
+      },
+      "physics_lab": {
+        "has_series": true,
+        "ok": true
+      },
+      "unified_lab_shell": {
+        "multi_panel": true,
+        "ok": true
+      }
+    },
+    "elapsed_ms": 188.64859999985129,
+    "failed": [],
+    "ok": true
+  },
+  "disclaimer": "Metrics measured from scripted/offline suite runs in this repository. Do not cite historical 440 scripted tokens as a product efficiency claim. Numeric product targets are deferred until live baselines under spend caps.",
+  "efficiency_hardening": {
+    "cache": {
+      "entries": 2,
+      "first_hit": false,
+      "hit_rate": 0.3333333333333333,
+      "hits": 1,
+      "instrumented": true,
+      "max_entries": 32,
+      "misses": 2,
+      "second_hit": true,
+      "second_reused": true,
+      "third_hit": false
+    },
+    "call_ledger": {
+      "instrumented": true,
+      "redundant_call_rate": 0.3333333333333333,
+      "redundant_calls": 1,
+      "total_calls": 3,
+      "unique_fingerprints": 2
+    },
+    "default_cache_stats": {
+      "entries": 0,
+      "hit_rate": null,
+      "hits": 0,
+      "instrumented": true,
+      "max_entries": 256,
+      "misses": 0
+    },
+    "prompt_budget": {
+      "estimated_chars_after": 2156,
+      "history_omitted": true,
+      "max_total_chars": 2400,
+      "mode": "economical",
+      "truncated_fields": [],
+      "within_budget": true
+    },
+    "redundant_offline": {
+      "instrumented": true,
+      "kind": "redundant_call_detection",
+      "note": "Identical operation fingerprints within a run are counted as redundant.",
+      "redundant_call_rate": 0.3333333333333333,
+      "redundant_calls": 1,
+      "redundant_details": [
+        {
+          "fingerprint": "search_papers:c9",
+          "operation": "search_papers",
+          "prior_count": 1,
+          "redundant": true,
+          "redundant_calls": 1,
+          "total_calls": 2
+        }
+      ],
+      "total_calls": 3,
+      "unique_fingerprints": 2
+    }
+  },
+  "kind": "efficiency_metrics",
+  "live_spend_enabled": false,
+  "owner_gates": {
+    "D57-01": "live provider spend capped \u2014 not approved; scripted meters only",
+    "D57-03": "live scholarly connectors \u2014 not enabled; Scenario 5 offline + owner block"
+  },
+  "quality_at_cost": {
+    "cache_hit_rate": 0.3333333333333333,
+    "economical_tokens": 48,
+    "fewer_tokens": true,
+    "high_rigor_tokens": 384,
+    "lower_labelled_coverage": true,
+    "redundant_call_rate": 0.3333333333333333,
+    "rigor_equivalence_claimed": false,
+    "token_ratio_eco_over_high": 0.125
+  },
+  "scenario_suite": {
+    "failed_count": 0,
+    "overall": "green",
+    "owner_blocks": [],
+    "passed_count": 7,
+    "per_scenario": [
+      {
+        "checks": {
+          "curves": true,
+          "efficiency_no_rigor_equiv": true,
+          "no_discovery": true,
+          "ok": true,
+          "train_eval": true
+        },
+        "elapsed_ms": 4.415899999912654,
+        "passed": true,
+        "scenario": "scenario_1_aiml",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "has_trajectory_or_sim": true,
+          "no_discovery": true,
+          "ok": true,
+          "sim_not_physical_labelled": true
+        },
+        "elapsed_ms": 0.696200000220415,
+        "passed": true,
+        "scenario": "scenario_2_physics",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "no_biological_claim": true,
+          "no_discovery": true,
+          "ok": true,
+          "structure_ok": true
+        },
+        "elapsed_ms": 24.574200000188284,
+        "passed": true,
+        "scenario": "scenario_3_molecular",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "benchmarks_ran": true,
+          "no_discovery": true,
+          "ok": true
+        },
+        "elapsed_ms": 0.30740000011064694,
+        "passed": true,
+        "scenario": "scenario_4_cs",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "has_formalisation": true,
+          "interpreted": true,
+          "no_false_live_claim": true
+        },
+        "elapsed_ms": 0.23559999999633874,
+        "passed": true,
+        "scenario": "scenario_5_gap",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "change_parameter_detected": true,
+          "explanation_nonempty": true,
+          "revise_hypothesis_detected": true
+        },
+        "elapsed_ms": 0.025100000129896216,
+        "passed": true,
+        "scenario": "scenario_6_intervention",
+        "status": "green"
+      },
+      {
+        "checks": {
+          "fewer_tokens": true,
+          "lower_coverage": true,
+          "no_rigor_equivalence": true,
+          "quality_at_cost_built": true,
+          "scenario7_passed": true
+        },
+        "elapsed_ms": 0.641399999949499,
+        "passed": true,
+        "scenario": "scenario_7_token_constrained",
+        "status": "green"
+      }
+    ]
+  },
+  "targets_invented": false
+}

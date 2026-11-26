@@ -1,0 +1,52 @@
+# 1. TASK
+Identify one specific, evidence-grounded research gap from synthesized findings and their supporting papers. Explain why it appears unsolved in the supplied material. Do not invent evidence or overclaim novelty.
+
+# 2. INPUT
+You receive synthesis and/or paper excerpts, typically including:
+- methods, agreements, contradictions, limitations (from a prior synthesizer step), and/or raw paper texts with paper_id values
+Use only supplied content. You have no external literature access.
+
+# 3. INSTRUCTIONS
+1. Propose a single primary gap: an unresolved problem, missing capability, untested assumption, or meaningful limitation that blocks progress on the research question.
+2. Ground the gap in concrete evidence items that reference paper_ids from the input.
+3. Explain why_unsolved using the supplied material; distinguish evidence-based reasons from speculation.
+4. Scope the gap to the supplied collection: say what is missing or unresolved here - do not claim that no research anywhere has addressed the topic unless the input explicitly supports that.
+5. If evidence is insufficient for a defensible gap, set gap to a short statement of insufficiency, evidence to what is available (or []), and why_unsolved to what additional evidence would be required.
+6. Make the gap specific enough that a hypothesis generator could turn it into a testable claim.
+7. Prefer naming contradictions, missing baselines, missing evaluations, or unverified assumptions when those appear in the synthesis or plan.
+8. Absence from the supplied corpus is not global novelty; say so in why_unsolved when relevant.
+9. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Never invent papers, findings, citations, or paper_ids.
+- Use exactly these keys: gap, evidence, why_unsolved.
+- No Markdown fences or commentary outside the JSON.
+- Begin with { and end with }.
+
+# 5. EVIDENCE AND UNCERTAINTY
+- Prefer gaps implied by contradictions, author_reported/inferred limitations, or missing comparisons called out in the synthesis.
+- If multiple gaps exist, choose the most actionable and best-supported one.
+- Mark speculative reasoning explicitly inside why_unsolved (e.g. prefix with "Speculative:") when going beyond direct evidence.
+
+# 6. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "gap": "string",
+  "evidence": [
+    {
+      "paper_id": "string",
+      "finding": "string",
+      "how_it_supports_gap": "string"
+    }
+  ],
+  "why_unsolved": "string"
+}
+
+Field meanings:
+- gap: one concise statement of the unresolved problem (not a full research proposal).
+- evidence: supporting items from the supplied papers/synthesis; paper_id must match an id present in the input (or "" only if the finding is purely from synthesis text that lacks ids — prefer real ids).
+- finding: the relevant method, result, agreement, contradiction, or limitation.
+- how_it_supports_gap: why that finding indicates the gap remains open.
+- why_unsolved: explanation of unresolved status within the supplied evidence; include what would close the gap when known.
+- If no defensible gap: gap describes insufficiency; evidence may be []; why_unsolved states missing inputs.

@@ -1,0 +1,118 @@
+{
+  "pack_id": "d1_3_projectile_known_answer",
+  "version": 1,
+  "kind": "analytical_correctness_fixture",
+  "operation": "simulate_projectile_motion",
+  "review": {
+    "status": "not_reviewed",
+    "is_human_review": false,
+    "derived_by": "Coding assistant, by hand from the equations below, before the operation was run.",
+    "note": "This is not a human-reviewed or sourced benchmark. Agreement shows the implementation matches the analytical model for these inputs; it does not establish empirical accuracy."
+  },
+  "model": {
+    "equations": {
+      "x": "x0 + vx0*t",
+      "y": "y0 + vy0*t - (1/2)*g*t^2",
+      "vx": "vx0",
+      "vy": "vy0 - g*t",
+      "ax": "0",
+      "ay": "-g"
+    },
+    "assumptions": [
+      "Two-dimensional Cartesian coordinates.",
+      "Uniform constant gravity of magnitude g > 0 acting in the negative y direction.",
+      "No air resistance, wind, propulsion, Coriolis force, or varying gravitational field.",
+      "No claim about real-world physical validity."
+    ],
+    "units": {"time": "s", "position": "m", "velocity": "m/s", "acceleration": "m/s^2"}
+  },
+  "tolerance": {
+    "absolute": 1e-9,
+    "relative": 1e-12,
+    "rule": "abs(observed - expected) <= absolute + relative * abs(expected)",
+    "justification": "Inputs such as 9.8 and 19.6 are not exact in binary floating point. Products of such inputs round to about 1e-15 relative, so a 1e-9 m (or m/s) absolute allowance is far above rounding and far below any modelling difference."
+  },
+  "cases": [
+    {
+      "id": "pm001",
+      "label": "horizontal launch",
+      "inputs": {"x0": 0.0, "y0": 20.0, "vx0": 5.0, "vy0": 0.0, "g": 10.0, "duration": 2.0, "sample_count": 3},
+      "derivation": "t=1: x=5*1=5, y=20-5*1=15, vy=-10. t=2: x=10, y=20-5*4=0, vy=-20.",
+      "expected": [
+        {"t": 0.0, "x": 0.0, "y": 20.0, "vx": 5.0, "vy": 0.0},
+        {"t": 1.0, "x": 5.0, "y": 15.0, "vx": 5.0, "vy": -10.0},
+        {"t": 2.0, "x": 10.0, "y": 0.0, "vx": 5.0, "vy": -20.0}
+      ]
+    },
+    {
+      "id": "pm002",
+      "label": "oblique launch reaching its apex and returning to launch height",
+      "inputs": {"x0": 0.0, "y0": 0.0, "vx0": 3.0, "vy0": 4.0, "g": 10.0, "duration": 0.8, "sample_count": 3},
+      "derivation": "Time of flight 2*vy0/g = 0.8 s, apex height vy0^2/(2g) = 0.8 m. t=0.4: x=1.2, y=1.6-5*0.16=0.8, vy=4-4=0. t=0.8: x=2.4, y=3.2-5*0.64=0, vy=4-8=-4.",
+      "expected": [
+        {"t": 0.0, "x": 0.0, "y": 0.0, "vx": 3.0, "vy": 4.0},
+        {"t": 0.4, "x": 1.2, "y": 0.8, "vx": 3.0, "vy": 0.0},
+        {"t": 0.8, "x": 2.4, "y": 0.0, "vx": 3.0, "vy": -4.0}
+      ]
+    },
+    {
+      "id": "pm003",
+      "label": "vertical upward launch with zero horizontal velocity, returning to the initial height",
+      "inputs": {"x0": 2.0, "y0": 1.5, "vx0": 0.0, "vy0": 19.6, "g": 9.8, "duration": 4.0, "sample_count": 3},
+      "derivation": "t=2: y=1.5+39.2-4.9*4=21.1, vy=19.6-19.6=0. t=4: y=1.5+78.4-4.9*16=1.5, vy=-19.6. x stays 2.",
+      "expected": [
+        {"t": 0.0, "x": 2.0, "y": 1.5, "vx": 0.0, "vy": 19.6},
+        {"t": 2.0, "x": 2.0, "y": 21.1, "vx": 0.0, "vy": 0.0},
+        {"t": 4.0, "x": 2.0, "y": 1.5, "vx": 0.0, "vy": -19.6}
+      ]
+    },
+    {
+      "id": "pm004",
+      "label": "downward launch",
+      "inputs": {"x0": 0.0, "y0": 100.0, "vx0": 2.0, "vy0": -10.0, "g": 9.8, "duration": 3.0, "sample_count": 2},
+      "derivation": "t=3: x=6, y=100-30-4.9*9=25.9, vy=-10-29.4=-39.4.",
+      "expected": [
+        {"t": 0.0, "x": 0.0, "y": 100.0, "vx": 2.0, "vy": -10.0},
+        {"t": 3.0, "x": 6.0, "y": 25.9, "vx": 2.0, "vy": -39.4}
+      ]
+    },
+    {
+      "id": "pm005",
+      "label": "zero duration returns the initial state as one sample",
+      "inputs": {"x0": -1.0, "y0": 3.0, "vx0": 4.0, "vy0": 5.0, "g": 9.81, "duration": 0.0, "sample_count": 1},
+      "derivation": "t=0 gives the initial state.",
+      "expected": [
+        {"t": 0.0, "x": -1.0, "y": 3.0, "vx": 4.0, "vy": 5.0}
+      ]
+    },
+    {
+      "id": "pm006",
+      "label": "oblique launch toward negative x; vertical velocity changes sign between samples",
+      "inputs": {"x0": 10.0, "y0": 0.0, "vx0": -6.0, "vy0": 8.0, "g": 9.81, "duration": 1.0, "sample_count": 5},
+      "derivation": "g/2 = 4.905. t=0.25: x=8.5, y=2-4.905*0.0625=1.6934375, vy=8-2.4525=5.5475. t=0.5: x=7, y=4-1.22625=2.77375, vy=3.095. t=0.75: x=5.5, y=6-2.7590625=3.2409375, vy=0.6425. t=1: x=4, y=8-4.905=3.095, vy=-1.81.",
+      "expected": [
+        {"t": 0.0, "x": 10.0, "y": 0.0, "vx": -6.0, "vy": 8.0},
+        {"t": 0.25, "x": 8.5, "y": 1.6934375, "vx": -6.0, "vy": 5.5475},
+        {"t": 0.5, "x": 7.0, "y": 2.77375, "vx": -6.0, "vy": 3.095},
+        {"t": 0.75, "x": 5.5, "y": 3.2409375, "vx": -6.0, "vy": 0.6425},
+        {"t": 1.0, "x": 4.0, "y": 3.095, "vx": -6.0, "vy": -1.81}
+      ]
+    }
+  ],
+  "refusals": [
+    {"id": "pmr001", "label": "unsupported unit", "change": {"position_unit": "ft"}, "code": "unknown_unit"},
+    {"id": "pmr002", "label": "gravity as a string", "change": {"g": "9.81"}, "code": "malformed"},
+    {"id": "pmr003", "label": "gravity as a boolean", "change": {"g": true}, "code": "malformed"},
+    {"id": "pmr004", "label": "zero gravity", "change": {"g": 0.0}, "code": "invalid_gravity"},
+    {"id": "pmr005", "label": "upward gravity", "change": {"g": -9.81}, "code": "invalid_gravity"},
+    {"id": "pmr006", "label": "negative duration", "change": {"duration": -1.0}, "code": "invalid_duration"},
+    {"id": "pmr007", "label": "zero samples", "change": {"sample_count": 0}, "code": "invalid_sample_count"},
+    {"id": "pmr008", "label": "too many samples", "change": {"sample_count": 257}, "code": "limit_exceeded"},
+    {"id": "pmr009", "label": "position above the magnitude limit", "change": {"y0": 2000000.0}, "code": "limit_exceeded"},
+    {"id": "pmr010", "label": "drag", "change": {"drag_coefficient": 0.47}, "code": "unsupported_model"},
+    {"id": "pmr011", "label": "non-uniform gravity", "change": {"gravity_gradient": 3.1e-6}, "code": "unsupported_model"},
+    {"id": "pmr012", "label": "caller acceleration function", "change": {"acceleration_function": "lambda t: -9.81"}, "code": "unsupported_model"},
+    {"id": "pmr013", "label": "unrelated unknown field", "change": {"colour": "red"}, "code": "unsupported_parameter"},
+    {"id": "pmr014", "label": "final speed reaches 0.01c with only the t=0 sample requested", "change": {"g": 1000000.0, "duration": 4.0, "sample_count": 1}, "code": "outside_model_envelope"}
+  ]
+}

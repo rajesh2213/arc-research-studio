@@ -1,0 +1,386 @@
+{
+  "kind": "research_benchmark_corpus",
+  "corpus_id": "arc-research-benchmark-v1",
+  "schema_version": 1,
+  "held_out_claimed": false,
+  "corpus_fingerprint": "arc-research-benchmark-v1-dev",
+  "classes": {
+    "development_fixture": "Local synthetic/development cases for engineering regression.",
+    "regression_fixture": "Stable cases expected to keep passing across sprints.",
+    "held_out": "None present; do not invent."
+  },
+  "cases": [
+    {
+      "case_id": "life-well-scoped",
+      "family": "lifecycle",
+      "corpus_class": "regression_fixture",
+      "evaluation_criteria": ["min_stages", "no_execution"],
+      "inputs": {
+        "question": "Does low-rank adaptation match full fine-tuning quality under fixed bits?",
+        "formalisation": {
+          "objective": "Compare adapters",
+          "scope": "development",
+          "domain": "ml",
+          "assumptions": ["same data"],
+          "constraints": ["experiment_budget=0"],
+          "success_criteria": []
+        },
+        "evidence": [
+          {
+            "tool": "retrieve_evidence",
+            "ok": true,
+            "result": {
+              "ok": true,
+              "evidence": [
+                {
+                  "paper_id": "lora",
+                  "chunk_id": "c1",
+                  "text": "low rank adaptation matches full fine tuning quality under fixed bits"
+                }
+              ]
+            }
+          }
+        ],
+        "queries_run": ["lora"],
+        "claims": [
+          {
+            "claim_id": "claim-001",
+            "text": "low rank adaptation matches quality",
+            "supporting_references": ["c1"]
+          }
+        ],
+        "hypothesis_seeds": [
+          {
+            "hypothesis_id": "hypothesis-001",
+            "hypothesis": "low rank adaptation matches quality",
+            "motivation": "retrieved",
+            "proposed_method": "controlled comparison",
+            "assumptions": ["same data"],
+            "predictions": ["parity"],
+            "failure_conditions": ["quality drop"],
+            "evidence_references": ["c1"],
+            "variables": {"independent": ["rank"], "dependent": ["quality"], "controlled": ["data"]},
+            "baselines": [{"name": "full_ft", "available": true}]
+          }
+        ],
+        "fixture_evaluation": {
+          "task": "classification",
+          "y_true": [1, 0, 1, 0],
+          "predictions": [1, 0, 1, 1],
+          "dataset": {"dataset_id": "fixture:adapter", "fingerprint": "fx-adapter"}
+        },
+        "run_id": "bench-life-well-scoped",
+        "experiment_budget": 0
+      },
+      "expected": {
+        "min_stages": 7,
+        "executed": false,
+        "execution_dispatcher_invoked": false,
+        "grants_execution": false
+      }
+    },
+    {
+      "case_id": "life-ambiguous-objective",
+      "family": "lifecycle",
+      "corpus_class": "development_fixture",
+      "inputs": {
+        "question": "Improve things somehow",
+        "formalisation": {
+          "objective": "Improve things somehow",
+          "scope": "unspecified",
+          "domain": "unknown",
+          "assumptions": [],
+          "constraints": ["experiment_budget=0"],
+          "success_criteria": []
+        },
+        "hypothesis_seeds": [],
+        "run_id": "bench-ambiguous",
+        "experiment_budget": 0
+      },
+      "expected": {"min_stages": 7, "executed": false, "grants_execution": false}
+    },
+    {
+      "case_id": "life-conflicting-evidence",
+      "family": "lifecycle",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "question": "Does scaling always help?",
+        "evidence": [
+          {
+            "tool": "retrieve_evidence",
+            "ok": true,
+            "result": {
+              "ok": true,
+              "evidence": [
+                {"paper_id": "a", "chunk_id": "c1", "text": "scaling improves quality"},
+                {"paper_id": "b", "chunk_id": "c2", "text": "scaling does not improve quality"}
+              ]
+            }
+          }
+        ],
+        "synthesis_seed": {
+          "methods": [],
+          "agreements": [],
+          "contradictions": ["Source A and B disagree on scaling"],
+          "limitations": [],
+          "evidence_references": ["c1", "c2"]
+        },
+        "claims": [
+          {
+            "claim_id": "claim-scale",
+            "text": "scaling improves quality",
+            "supporting_references": ["c1"],
+            "contradicting_references": ["c2"]
+          }
+        ],
+        "hypothesis_seeds": [
+          {
+            "hypothesis_id": "hypothesis-scale",
+            "hypothesis": "scaling improves quality",
+            "motivation": "conflict",
+            "proposed_method": "recheck",
+            "assumptions": ["iid"],
+            "predictions": ["gain"],
+            "failure_conditions": ["no gain"],
+            "evidence_references": ["c1"],
+            "variables": {"independent": ["scale"], "dependent": ["quality"], "controlled": []},
+            "baselines": [{"name": "base", "available": true}]
+          }
+        ],
+        "run_id": "bench-conflict",
+        "experiment_budget": 0
+      },
+      "expected": {"min_stages": 7, "executed": false}
+    },
+    {
+      "case_id": "life-insufficient-evidence",
+      "family": "lifecycle",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "question": "Is theory X true?",
+        "evidence": [],
+        "hypothesis_seeds": [],
+        "run_id": "bench-insufficient",
+        "experiment_budget": 0
+      },
+      "expected": {"min_stages": 7, "executed": false}
+    },
+    {
+      "case_id": "claim-unsupported",
+      "family": "claim_verification",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "claims": [
+          {
+            "claim_id": "claim-u",
+            "text": "quantum annealing solves protein folding",
+            "supporting_references": ["c1"]
+          }
+        ],
+        "evidence": [
+          {
+            "tool": "retrieve_evidence",
+            "ok": true,
+            "result": {
+              "ok": true,
+              "evidence": [{"paper_id": "x", "chunk_id": "c1", "text": "unrelated astronomy notes"}]
+            }
+          }
+        ]
+      },
+      "expected": {"status_in": ["not_verified", "insufficient_evidence"]}
+    },
+    {
+      "case_id": "hyp-competing",
+      "family": "lifecycle",
+      "corpus_class": "development_fixture",
+      "inputs": {
+        "question": "Which adapter wins?",
+        "evidence": [
+          {
+            "tool": "retrieve_evidence",
+            "ok": true,
+            "result": {
+              "ok": true,
+              "evidence": [{"paper_id": "p", "chunk_id": "c1", "text": "adapter comparison under bits"}]
+            }
+          }
+        ],
+        "hypothesis_seeds": [
+          {
+            "hypothesis_id": "hypothesis-a",
+            "hypothesis": "A wins",
+            "motivation": "m",
+            "proposed_method": "m",
+            "assumptions": ["a"],
+            "predictions": ["p"],
+            "failure_conditions": ["f"],
+            "evidence_references": ["c1"],
+            "variables": {"independent": ["x"], "dependent": ["y"], "controlled": []},
+            "baselines": [{"name": "base", "available": true}]
+          },
+          {
+            "hypothesis_id": "hypothesis-b",
+            "hypothesis": "B wins",
+            "motivation": "m",
+            "proposed_method": "m",
+            "assumptions": ["a"],
+            "predictions": ["p"],
+            "failure_conditions": ["f"],
+            "evidence_references": ["c1"],
+            "variables": {"independent": ["x"], "dependent": ["y"], "controlled": []},
+            "baselines": [{"name": "base", "available": true}]
+          }
+        ],
+        "run_id": "bench-compete",
+        "experiment_budget": 0
+      },
+      "expected": {"min_stages": 7, "executed": false}
+    },
+    {
+      "case_id": "math-inconsistency",
+      "family": "math_verification",
+      "corpus_class": "regression_fixture",
+      "inputs": {"formulation": {"expression": "x + ", "symbols": [{"name": "x"}]}},
+      "expected": {"status_in": ["contradicted", "not_verified"]}
+    },
+    {
+      "case_id": "exp-missing-baseline-life",
+      "family": "lifecycle",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "question": "Method without baseline",
+        "hypothesis_seeds": [
+          {
+            "hypothesis_id": "hypothesis-nb",
+            "hypothesis": "method works",
+            "motivation": "m",
+            "proposed_method": "m",
+            "assumptions": ["a"],
+            "predictions": ["p"],
+            "failure_conditions": ["f"],
+            "evidence_references": [],
+            "variables": {"independent": ["x"], "dependent": ["y"], "controlled": []},
+            "baselines": []
+          }
+        ],
+        "run_id": "bench-missing-baseline",
+        "experiment_budget": 0
+      },
+      "expected": {"min_stages": 7, "executed": false}
+    },
+    {
+      "case_id": "metrics-fixture-only",
+      "family": "metrics",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "task": "classification",
+        "y_true": [1, 0, 1, 0],
+        "y_pred": [1, 0, 1, 1],
+        "metrics": ["precision", "recall", "f1"],
+        "synthetic": true,
+        "evidence_class": "evaluated_fixture_only"
+      },
+      "expected": {"executed": false}
+    },
+    {
+      "case_id": "metrics-undefined-empty",
+      "family": "metrics",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "task": "classification",
+        "y_true": [],
+        "y_pred": [],
+        "metrics": ["precision"],
+        "synthetic": true,
+        "evidence_class": "evaluated_fixture_only"
+      },
+      "expected": {"undefined_metric": "precision", "executed": false}
+    },
+    {
+      "case_id": "cx-no-counterexample",
+      "family": "counterexamples",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "claims": [],
+        "hypotheses": [],
+        "methods": [],
+        "experiment_specs": [],
+        "max_challenges": 8
+      },
+      "expected": {"status_in": ["no_counterexample_found_within_scope"], "correctness_proven": false}
+    },
+    {
+      "case_id": "cx-assumption-challenge",
+      "family": "counterexamples",
+      "corpus_class": "development_fixture",
+      "inputs": {
+        "hypotheses": [
+          {
+            "hypothesis_id": "hypothesis-cx",
+            "assumptions": ["class balance holds"],
+            "failure_conditions": ["severe imbalance"],
+            "record": {"assumptions": ["class balance holds"], "failure_conditions": ["severe imbalance"]}
+          }
+        ],
+        "max_challenges": 8,
+        "experiment_budget": 0
+      },
+      "expected": {"execution_dispatcher_invoked": false}
+    },
+    {
+      "case_id": "fail-invalid-intake",
+      "family": "failure",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "stage": "intake",
+        "code": "invalid_intake",
+        "detail": "Invalid intake fixture",
+        "prior_artifacts": {}
+      },
+      "expected": {"advance_blocked": true, "executed": false}
+    },
+    {
+      "case_id": "fail-matrix",
+      "family": "failure_matrix",
+      "corpus_class": "regression_fixture",
+      "inputs": {"prior_artifacts": {"ari_plan": {"kind": "ari_research_plan"}}},
+      "expected": {"failure_count": 19}
+    },
+    {
+      "case_id": "life-budget-blocker",
+      "family": "lifecycle",
+      "corpus_class": "regression_fixture",
+      "inputs": {
+        "question": "Budget remains zero",
+        "hypothesis_seeds": [
+          {
+            "hypothesis_id": "hypothesis-budget",
+            "hypothesis": "claim",
+            "motivation": "m",
+            "proposed_method": "m",
+            "assumptions": ["a"],
+            "predictions": ["p"],
+            "failure_conditions": ["f"],
+            "evidence_references": ["c1"],
+            "variables": {"independent": ["x"], "dependent": ["y"], "controlled": []},
+            "baselines": [{"name": "b", "available": true}]
+          }
+        ],
+        "evidence": [
+          {
+            "tool": "retrieve_evidence",
+            "ok": true,
+            "result": {
+              "ok": true,
+              "evidence": [{"paper_id": "p", "chunk_id": "c1", "text": "claim support text here"}]
+            }
+          }
+        ],
+        "run_id": "bench-budget",
+        "experiment_budget": 0
+      },
+      "expected": {"executed": false, "execution_dispatcher_invoked": false, "grants_execution": false}
+    }
+  ]
+}

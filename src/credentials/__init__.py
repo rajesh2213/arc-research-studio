@@ -1,0 +1,83 @@
+"""Credentials stored outside the workspace, resolved only for provider construction, never returned to callers."""
+
+from credentials.errors import (
+    CredentialCollision,
+    CredentialError,
+    CredentialExists,
+    CredentialNotFound,
+    CredentialStoreCorrupt,
+    CredentialStoreFailure,
+    CredentialStoreInsecure,
+    CredentialStoreUnavailable,
+    InvalidCredentialReference,
+    InvalidCredentialValue,
+)
+from credentials.management import (
+    CredentialDeleted,
+    CredentialFailure,
+    CredentialListing,
+    CredentialManager,
+    CredentialState,
+    CredentialStatus,
+    CredentialStored,
+    CredentialSubmission,
+)
+from credentials.openai_key import (
+    ALLOW_ENV_FLAG,
+    DEFAULT_OPENAI_REFERENCE,
+    OpenAIKeyUnavailable,
+    env_fallback_allowed,
+    openai_credential_reference,
+    resolve_openai_api_key,
+)
+from credentials.redaction import RedactingLogFilter, contains_known_secret, install_log_redaction, redact, redact_text
+from credentials.secret import Credential
+from credentials.store import (
+    CredentialResolver,
+    CredentialStore,
+    InMemoryCredentialStore,
+    KeyringCredentialStore,
+    StoreSelection,
+    default_directory,
+    select_credential_store,
+)
+
+__all__ = [
+    "ALLOW_ENV_FLAG",
+    "Credential",
+    "CredentialCollision",
+    "CredentialDeleted",
+    "CredentialError",
+    "CredentialExists",
+    "CredentialFailure",
+    "CredentialListing",
+    "CredentialManager",
+    "CredentialNotFound",
+    "CredentialResolver",
+    "CredentialState",
+    "CredentialStatus",
+    "CredentialStore",
+    "CredentialStoreCorrupt",
+    "CredentialStoreFailure",
+    "CredentialStoreInsecure",
+    "CredentialStoreUnavailable",
+    "CredentialStored",
+    "CredentialSubmission",
+    "DEFAULT_OPENAI_REFERENCE",
+    "InMemoryCredentialStore",
+    "InvalidCredentialReference",
+    "InvalidCredentialValue",
+    "KeyringCredentialStore",
+    "OpenAIKeyUnavailable",
+    "RedactingLogFilter",
+    "StoreSelection",
+    "contains_known_secret",
+    "default_directory",
+    "env_fallback_allowed",
+    "install_log_redaction",
+    "openai_credential_reference",
+    "redact",
+    "redact_text",
+    "resolve_openai_api_key",
+    "select_credential_store",
+]

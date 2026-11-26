@@ -1,0 +1,31 @@
+{
+  "claims": {
+    "independence_ref_const_accel_v1": {
+      "allowed": true,
+      "assessment": {
+        "kind": "independence_evidence_assessment",
+        "missing": [],
+        "notes": [
+          "independent verification ( / D57-04) must record an independence mechanism before advertising discovery.",
+          "Same-model critique and mechanical-only checks are not independence for advertising.",
+          "Owner flag owner_allows_discovery_advertising must be explicit; defaults false."
+        ],
+        "owner_allows_discovery_advertising": true,
+        "present": {
+          "held_out_evaluation_record": true,
+          "independence_mechanism": true,
+          "preregistration_fingerprint": true
+        },
+        "ready": true
+      },
+      "audit_ref": "configs/discovery_claim_allowlist.json",
+      "independence_sealed": true
+    }
+  },
+  "kind": "discovery_claim_allowlist",
+  "notes": [
+    "Claim-scoped discovery advertising only. Product-wide breakthrough ads remain forbidden.",
+    "D81-03 amended only for registered claim_ids."
+  ],
+  "schema_version": 1
+}

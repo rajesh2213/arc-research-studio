@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "match_contains": "api.crossref.org/works/10.48550",
+  "status": 200,
+  "headers": {"Content-Type": "application/json"},
+  "body": "{\"status\":\"ok\",\"message-type\":\"work\",\"message\":{\"DOI\":\"10.48550/arXiv.2106.09685\",\"title\":[\"LoRA: Low-Rank Adaptation of Large Language Models\"],\"author\":[{\"given\":\"Edward J.\",\"family\":\"Hu\"}],\"issued\":{\"date-parts\":[[2021,6,17]]},\"container-title\":[\"arXiv\"],\"is-referenced-by-count\":5000,\"abstract\":\"<jats:p>We propose Low-Rank Adaptation (LoRA), which freezes pre-trained weights.</jats:p>\"}}"
+}

@@ -1,0 +1,21 @@
+{
+  "score": 0.12140000000000001,
+  "metrics": {
+    "accuracy": 0.167,
+    "f1": 0.091,
+    "train_loss": 1.828,
+    "val_loss": 1.819,
+    "training_time_seconds": 79.6,
+    "trainable_pct": 2.39,
+    "trainable_params": 2683398.0
+  },
+  "errors": [],
+  "meta": {
+    "name": "lora_topic_cls",
+    "task": "topic_classification",
+    "method": "lora",
+    "r": 16,
+    "model": "bert-base-uncased",
+    "source": "experiments/lora/train_lora.py --r 16"
+  }
+}

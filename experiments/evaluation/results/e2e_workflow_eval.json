@@ -1,0 +1,123 @@
+{
+  "measurement": "deterministic_workflow_control",
+  "status": "completed",
+  "live_model": false,
+  "case_failures": [],
+  "cases": [
+    {
+      "case": "answerable_with_evidence",
+      "measurement": "deterministic_workflow_control",
+      "error": null,
+      "rounds": 1,
+      "schema_valid": true,
+      "evidence_references": [
+        "lora_2021_chunk_001",
+        "lora_2021"
+      ],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": false,
+      "contradiction_represented": true,
+      "leaked_exception": false
+    },
+    {
+      "case": "multi_paper",
+      "measurement": "deterministic_workflow_control",
+      "error": null,
+      "rounds": 1,
+      "schema_valid": true,
+      "evidence_references": [
+        "lora_2021",
+        "QLoRA_2023"
+      ],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": false,
+      "papers_referenced": [
+        "QLoRA_2023",
+        "lora_2021"
+      ],
+      "leaked_exception": false
+    },
+    {
+      "case": "insufficient_evidence",
+      "measurement": "deterministic_workflow_control",
+      "error": "Insufficient evidence",
+      "rounds": 2,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": true,
+      "leaked_exception": false
+    },
+    {
+      "case": "empty_retrieval",
+      "measurement": "deterministic_workflow_control",
+      "error": "Insufficient evidence",
+      "rounds": 2,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": true,
+      "leaked_exception": false
+    },
+    {
+      "case": "tool_failure",
+      "measurement": "deterministic_workflow_control",
+      "error": "Evidence gathering failed",
+      "rounds": 1,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": false,
+      "leaked_exception": false
+    },
+    {
+      "case": "invalid_evidence_reference",
+      "measurement": "deterministic_workflow_control",
+      "error": "Invalid evidence reference",
+      "rounds": 1,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": false,
+      "leaked_exception": false
+    },
+    {
+      "case": "synthesis_schema_failure",
+      "measurement": "deterministic_workflow_control",
+      "error": "Synthesis failed",
+      "rounds": 1,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": false,
+      "leaked_exception": false
+    },
+    {
+      "case": "maximum_gather_rounds",
+      "measurement": "deterministic_workflow_control",
+      "error": "Insufficient evidence",
+      "rounds": 2,
+      "schema_valid": false,
+      "evidence_references": [],
+      "claim_groundedness": null,
+      "claim_groundedness_reason": "SynthesisResult has no claim-level citations to score",
+      "abstained": true,
+      "leaked_exception": false
+    }
+  ],
+  "notes": [
+    "Scripted model outputs are not answer quality.",
+    "claim_groundedness is unavailable because the graph synthesis schema has no claim citations.",
+    "A contradiction string in the scripted synthesis shows the field is preserved, not that a model judged a conflict.",
+    "A retrieval exception is caught inside retrieve_evidence. The graph reads the nested ok field and records Evidence gathering failed."
+  ],
+  "generated_at": "2026-10-19T10:30:25.447137+00:00",
+  "command": ".\\.venv\\Scripts\\python.exe experiments\\evaluation\\run_e2e_workflow_eval.py"
+}

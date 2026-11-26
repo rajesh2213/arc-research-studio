@@ -1,0 +1,7 @@
+{
+  "well": "A1",
+  "absorbance": 0.42,
+  "wavelength_nm": 450,
+  "source": "mock_plate_reader",
+  "units": "AU"
+}

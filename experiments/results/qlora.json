@@ -1,0 +1,16 @@
+{
+  "score": 0.0,
+  "metrics": {},
+  "errors": [
+    "No recorded QLoRA topic-classification metrics yet; run experiments/qlora/train_qlora.py on CUDA and overwrite this file.",
+    "No metrics recorded."
+  ],
+  "meta": {
+    "name": "qlora_topic_cls",
+    "task": "topic_classification",
+    "method": "qlora",
+    "model": "bert-base-uncased",
+    "source": "experiments/qlora/train_qlora.py",
+    "status": "not_run_or_unrecorded"
+  }
+}

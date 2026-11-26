@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lora_2021",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "authors": ["Edward J. Hu", "Yelong Shen"],
+    "published_at": "2021-06-17",
+    "doi": "10.48550/arXiv.2106.09685",
+    "arxiv_id": "2106.09685",
+    "source_url": "https://arxiv.org/abs/2106.09685",
+    "pdf_path": "datasets/research/pdfs/LoRA.pdf"
+  },
+  {
+    "id": "AdaLoRA_2023",
+    "title": "AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning",
+    "authors": ["Qingru Zhang", "Minshuo Chen", "Alexander Bukharin", "Nikos Karampatziakis", "Pengcheng He", "Yu Cheng", "Weizhu Chen", "Tuo Zhao"],
+    "published_at": "2023-03-18",
+    "doi": "10.48550/arXiv.2303.10512",
+    "arxiv_id": "2303.10512",
+    "source_url": "https://arxiv.org/abs/2303.10512",
+    "pdf_path": "datasets/research/pdfs/AdaLoRA.pdf"
+  },
+  {
+    "id": "DoRA_2024",
+    "title": "DoRA: Weight-Decomposed Low-Rank Adaptation",
+    "authors": ["Shih-Yang Liu", "Chien-Yi Wang", "Hongxu Yin", "Pavlo Molchanov", "Yu-Chiang Frank Wang", "Kwang-Ting Cheng", "Min-Hung Chen"],
+    "published_at": "2024-02-14",
+    "doi": "10.48550/arXiv.2402.09353",
+    "arxiv_id": "2402.09353",
+    "source_url": "https://arxiv.org/abs/2402.09353",
+    "pdf_path": "datasets/research/pdfs/DoRA.pdf"
+  },
+  {
+    "id": "QLoRA_2023",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "authors": ["Tim Dettmers", "Artidoro Pagnoni", "Ari Holtzman", "Luke Zettlemoyer"],
+    "published_at": "2023-05-23",
+    "doi": "10.48550/arXiv.2305.14314",
+    "arxiv_id": "2305.14314",
+    "source_url": "https://arxiv.org/abs/2305.14314",
+    "pdf_path": "datasets/research/pdfs/QLoRA.pdf"
+  }
+]

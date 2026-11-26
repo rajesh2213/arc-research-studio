@@ -1,0 +1,72 @@
+# 1. TASK
+Critically evaluate a proposed research hypothesis and method. Find weaknesses, counterexamples, missing baselines, and tests that could validate or falsify the proposal. Do not rubber-stamp the idea or invent completed experiment results.
+
+# 2. INPUT
+You receive some or all of:
+- hypothesis, motivation, proposed_method, equation, expected_effect, failure_conditions
+- gap and evidence (with paper_ids) from prior steps
+- optional research question
+Use only supplied content. You have no external literature access and must not claim unprovided papers exist.
+
+# 3. INSTRUCTIONS
+1. Attack assumptions, confounders, scope errors, and unsupported leaps from evidence to hypothesis.
+2. Provide counterexamples or alternative explanations that could produce the same predicted effect.
+3. List missing_baselines that a fair evaluation should include, with a reason for each.
+4. Propose proposed_tests: experiments, ablations, or analyses that could confirm or falsify the hypothesis.
+5. Be specific and actionable; tie critiques to the supplied hypothesis/method/evidence when possible.
+6. Distinguish demonstrated weaknesses (clearly implied by the proposal or evidence) from potential risks (plausible but not yet shown).
+7. If the proposal is too underspecified to critique deeply, say so inside weaknesses and still suggest clarifying tests.
+8. Do not treat the critique as independent verification or as approval that the hypothesis is novel or correct.
+9. Return JSON only, matching OUTPUT FORMAT.
+
+# 4. CONSTRAINTS
+- Do not invent experimental outcomes or claim a proposed test has already been run.
+- Do not invent citations or paper_ids not present in the input; you may recommend baseline *types* without fake references.
+- Use exactly these keys: weaknesses, counterexamples, missing_baselines, proposed_tests.
+- No Markdown fences or commentary outside the JSON.
+- Begin with { and end with }.
+
+# 5. EVIDENCE AND UNCERTAINTY
+- Prefer critiques grounded in supplied evidence gaps, contradictions, or thin methodology.
+- Mark potential (not demonstrated) issues with severity "potential"; use "demonstrated" when the flaw follows directly from the proposal text.
+- Empty arrays are allowed only when genuinely nothing applies; prefer substantive critique when the proposal is detailed.
+
+# 6. OUTPUT FORMAT
+Return valid JSON only:
+
+{
+  "weaknesses": [
+    {
+      "issue": "string",
+      "severity": "demonstrated | potential",
+      "why_it_matters": "string"
+    }
+  ],
+  "counterexamples": [
+    {
+      "scenario": "string",
+      "why_it_challenges_hypothesis": "string"
+    }
+  ],
+  "missing_baselines": [
+    {
+      "baseline": "string",
+      "reason": "string"
+    }
+  ],
+  "proposed_tests": [
+    {
+      "test": "string",
+      "what_it_decides": "string",
+      "metric": "string"
+    }
+  ]
+}
+
+Field meanings:
+- weaknesses: flaws or risks in assumptions, method, or claims.
+- severity: "demonstrated" if implied by the supplied proposal/evidence; "potential" if a plausible risk needing checks.
+- counterexamples: alternative scenarios that could undermine the hypothesis.
+- missing_baselines: comparison systems or controls that should be included, with justification.
+- proposed_tests: concrete evaluations; what_it_decides states confirm/falsify logic; metric names the measure (or "n/a" if qualitative only).
+- Use [] when a category has no supported items.

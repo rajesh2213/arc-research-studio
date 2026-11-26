@@ -1,0 +1,71 @@
+# Virtual environments and caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# Local env / IDE
+.env
+.idea/
+.vscode/
+
+# Frontend dependencies (keep ui/dist and src/api/ui_dist)
+ui/node_modules/
+
+# Build / dist outputs
+/build/
+/dist/
+/ci-dist/
+/*.whl
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Operator workspaces (never commit)
+/arc-projects/
+/ui/arc-projects/
+
+# Local scratch
+.pytest-deps/
+.tmp-*/
+tmp_*.json
+.arc_ui_*.log
+.arc-ui-*.txt
+.arc-ui-*.log
+
+# Training artifacts / large weights
+artifacts/
+models/research-lora/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+.public_dist/
+
+
+# E2E / Playwright generated runtime (never commit)
+tests/e2e/.runtime/
+ui/e2e/test-results/
+ui/e2e/playwright-report/
+ui/e2e/.auth/
+*.pid
+*.sqlite-shm
+*.sqlite-wal
+.public_dist/
+
+# Packaged Playwright generated local state
+ui/e2e/.auth.json
+ui/e2e/playwright-report/
+ui/e2e/test-results/
+

@@ -1,0 +1,58 @@
+{
+  "purpose": "Test expectation for tests/science/test_d3_problem_set.py: identifies the scripted-generator baseline on the frozen D3 development set by its result fingerprint, so the tests can recompute the baseline and detect drift. It is not the baseline report and is not evaluation evidence.",
+  "dataset": {
+    "dataset_id": "d3-development",
+    "dataset_version": "1.0.0",
+    "fingerprint": "5570557d54ab0a321f472d199e80ca161ac485cab9860b22c7a32c3ea09d0c15"
+  },
+  "code_fingerprints": {
+    "src/science/comparison_programs.py": "08d064fae94e0db638f50e015cd38e1ddbd491fe3c1b91d012a0715d68b3df6a",
+    "src/science/comparison_generator.py": "cb6f682a14df4ba11fdc880f8f5bcbb5ed64f7352f290455a43d2bf60fca8b67",
+    "src/science/comparison_candidates.py": "af1d32e811f201830689d814d26d7428e4e7de7ed8d2060718ada7f44e9b7cd5",
+    "src/science/comparison_seeding.py": "8781a187d49ae0caa89cf998b4b41eca31ee088fcc1d16205a0ef9e5e0db95cd",
+    "src/science/d3_baseline.py": "2d422e5e3a454f327a37f5260a3826417ff5f5ef9a9c58ca5c3e05c9992596a1",
+    "src/agents/method_development.py": "6d034311faedf64e56b56eddc29265dc822331e950b4b6409a4f0dfdfd8d8eee",
+    "src/agents/method_stage.py": "b3e9f57a5279fc12d5a0d6e7d915670593872dd2ec00444a561e70f5640082e5",
+    "src/agents/decision_record.py": "ef8f291ee0c6bb2f647719f84f009f9f9867f7e38bb7b2d6fdb62cb053f6edf0"
+  },
+  "result_fingerprint": "26bf9a34948aa97791c5212b7e7bb817e83d2cd7f9ba0caa5ed12f7231af21a0",
+  "summary": {
+    "problems": 25,
+    "outcomes": {
+      "candidate_selected": 13,
+      "no_admissible_generated_candidate": 3,
+      "no_candidate_met_criteria": 9
+    },
+    "case_status": {
+      "inconclusive": 1,
+      "measured": 24
+    },
+    "optimality": {
+      "above_lower_bound": 8,
+      "matches_lower_bound": 14,
+      "no_correct_generated_candidate": 3
+    },
+    "generated_selected": 13,
+    "by_family": {
+      "merge": {
+        "candidate_selected": 2,
+        "no_admissible_generated_candidate": 1,
+        "no_candidate_met_criteria": 4
+      },
+      "min_max": {
+        "candidate_selected": 3,
+        "no_admissible_generated_candidate": 1,
+        "no_candidate_met_criteria": 1
+      },
+      "select": {
+        "candidate_selected": 5,
+        "no_admissible_generated_candidate": 1,
+        "no_candidate_met_criteria": 1
+      },
+      "sort": {
+        "candidate_selected": 3,
+        "no_candidate_met_criteria": 3
+      }
+    }
+  }
+}

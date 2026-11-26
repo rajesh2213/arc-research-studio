@@ -1,0 +1,1707 @@
+{
+  "status": "completed",
+  "measurement": "development_set_production_retrieval_confirmation",
+  "held_out": false,
+  "generated_at": "2026-10-19T05:35:47.383172+00:00",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dataset_sha256": "b8abecc1c1f6272028bf68d2f88f1488daa16139899b7fe7e6498745ca2e24fd",
+  "catalog_sha256": "dc9e715d93c2a9106a5be4ea88c8d72a11d8034acb41e39997e3400ad3c5d569",
+  "dataset_path": "datasets/research/research_eval.json",
+  "catalog_path": "datasets/research/chunk_catalog.jsonl",
+  "eligible_query_ids": [
+    "q001",
+    "q002",
+    "q003",
+    "q004",
+    "q005",
+    "q006",
+    "q007",
+    "q008",
+    "q009",
+    "q010",
+    "q011",
+    "q012",
+    "q013",
+    "q014",
+    "q015",
+    "q016",
+    "q020",
+    "q021",
+    "q022",
+    "q023",
+    "q024",
+    "q025",
+    "q026",
+    "q027",
+    "q028",
+    "q029",
+    "q030",
+    "q032"
+  ],
+  "eligible_query_count": 28,
+  "excluded_query_ids": [
+    "q017",
+    "q018",
+    "q019",
+    "q031"
+  ],
+  "retrieval_configuration": {
+    "mode": "hybrid_rrf_rerank",
+    "candidate_k": 20,
+    "pre_fusion_k": 30,
+    "k0": 60,
+    "bm25_weight": 1.0,
+    "vector_weight": 1.0,
+    "expand": false
+  },
+  "models": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "similarity": "cosine via dot product of L2-normalized vectors",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_device": "cpu"
+  },
+  "metric_definitions": {
+    "recall@5": "relevant chunks in the reranked top 5 divided by the label count",
+    "precision@5": "relevant chunks in the reranked top 5 divided by 5",
+    "mrr": "reciprocal rank of the first relevant reranked hit; 0 when none",
+    "recall@20": "relevant chunks in the fused top 20 divided by the label count",
+    "unavailable": "empty relevant labels are excluded before retrieval and are not zeros"
+  },
+  "validation": {
+    "fused_top20_matches_depth30": true,
+    "reranked_top5_matches_depth30": true,
+    "fused_top20_mismatch_query_ids": [],
+    "reranked_top5_mismatch_query_ids": []
+  },
+  "mean_recall@20": 0.7839285714285714,
+  "recall@20_scored": 28,
+  "retrieval": {
+    "query_count": 32,
+    "eligible_query_count": 28,
+    "evaluated_query_count": 28,
+    "excluded_query_count": 4,
+    "failure_count": 0,
+    "excluded": [
+      {
+        "query_id": "q017",
+        "reason": "empty_relevant_chunk_ids",
+        "answerable": false
+      },
+      {
+        "query_id": "q018",
+        "reason": "empty_relevant_chunk_ids",
+        "answerable": false
+      },
+      {
+        "query_id": "q019",
+        "reason": "empty_relevant_chunk_ids",
+        "answerable": false
+      },
+      {
+        "query_id": "q031",
+        "reason": "empty_relevant_chunk_ids",
+        "answerable": false
+      }
+    ],
+    "failures": [],
+    "top_k": 5,
+    "ks": [
+      5
+    ],
+    "per_query": [
+      {
+        "query_id": "q001",
+        "question": "What does LoRA propose for adapting large language models, and how does it change which parameters are trained?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_003",
+          "lora_2021_chunk_008"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_028",
+          "DoRA_2024_chunk_003",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_008"
+        ],
+        "latency_ms": 3183.36,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.6666666666666666,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6508205185601091,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q002",
+        "question": "How does QLoRA reduce fine-tuning memory usage enough to train a 65B model on a single 48GB GPU?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_007"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_003",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_017",
+          "QLoRA_2023_chunk_011"
+        ],
+        "latency_ms": 2750.19,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5855700749881525,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q003",
+        "question": "What does AdaLoRA propose that differs from evenly distributing a LoRA parameter budget across weight matrices?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_006",
+          "AdaLoRA_2023_chunk_008"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_024"
+        ],
+        "latency_ms": 2625.9,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.4144299250118475,
+          "reciprocal_rank": 0.5,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q004",
+        "question": "What does DoRA propose relative to standard LoRA for weight updates?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_003",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_009"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_003",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_002",
+          "DoRA_2024_chunk_017"
+        ],
+        "latency_ms": 2877.4,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6366824387328317,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q005",
+        "question": "According to the LoRA paper, what is the low-rank reparameterization of a pretrained weight update?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_008"
+        ],
+        "n_relevant": 1,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_002",
+          "lora_2021_chunk_008",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_005"
+        ],
+        "latency_ms": 2727.17,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6309297535714575,
+          "reciprocal_rank": 0.5,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q006",
+        "question": "How do LoRA and AdaLoRA differ in how they assign trainable low-rank capacity across Transformer weight matrices?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_015",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_006",
+          "AdaLoRA_2023_chunk_025"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "lora_2021_chunk_003",
+          "DoRA_2024_chunk_021",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_017",
+          "lora_2021_chunk_009"
+        ],
+        "latency_ms": 2667.21,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.25,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.19519002499605084,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q007",
+        "question": "How do LoRA and DoRA differ in what they adapt when updating pretrained weights?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_008",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_007",
+          "DoRA_2024_chunk_008"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_010",
+          "DoRA_2024_chunk_002",
+          "DoRA_2024_chunk_046",
+          "DoRA_2024_chunk_023"
+        ],
+        "latency_ms": 2777.93,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q008",
+        "question": "How do AdaLoRA and DoRA each try to improve upon vanilla LoRA?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_005",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_003"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_045",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_008"
+        ],
+        "latency_ms": 2755.35,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q009",
+        "question": "What are the trade-offs between LoRA and QLoRA for fine-tuning large language models?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_010",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_005",
+          "QLoRA_2023_chunk_012"
+        ],
+        "n_relevant": 6,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_004",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_033"
+        ],
+        "latency_ms": 2686.17,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 0.8333333333333334
+        }
+      },
+      {
+        "query_id": "q010",
+        "question": "Compared with adapter layers, what inference-time advantage does LoRA claim?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_006",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_021"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "lora_2021_chunk_038",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_021",
+          "lora_2021_chunk_007",
+          "lora_2021_chunk_003"
+        ],
+        "latency_ms": 2656.96,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.6666666666666666,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5307212739772434,
+          "reciprocal_rank": 0.5,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q011",
+        "question": "What memory and storage benefits does the LoRA paper report for GPT-3 175B training and checkpoints?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_010"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "lora_2021_chunk_010",
+          "lora_2021_chunk_001",
+          "QLoRA_2023_chunk_007",
+          "lora_2021_chunk_018",
+          "DoRA_2024_chunk_025"
+        ],
+        "latency_ms": 2766.61,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q012",
+        "question": "What innovations does QLoRA introduce beyond applying LoRA on a quantized backbone?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_009",
+          "QLoRA_2023_chunk_010"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_003",
+          "DoRA_2024_chunk_026",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_027",
+          "QLoRA_2023_chunk_033"
+        ],
+        "latency_ms": 2654.71,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q013",
+        "question": "What practical limitations or deferred investigations does the LoRA paper acknowledge?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_006",
+          "lora_2021_chunk_010"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "lora_2021_chunk_010",
+          "lora_2021_chunk_009",
+          "DoRA_2024_chunk_044",
+          "AdaLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_032"
+        ],
+        "latency_ms": 3004.63,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q014",
+        "question": "According to AdaLoRA, why is evenly distributing the LoRA parameter budget across all weight matrices suboptimal?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "AdaLoRA_2023_chunk_003",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_025"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_001",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_017"
+        ],
+        "latency_ms": 2942.43,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.6666666666666666,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.7653606369886217,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q015",
+        "question": "What limitation of LoRA's learning pattern does DoRA identify relative to full fine-tuning?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "DoRA_2024_chunk_007",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_010"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_006",
+          "DoRA_2024_chunk_038"
+        ],
+        "latency_ms": 3065.27,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.46927872602275644,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q016",
+        "question": "What evaluation or training caveats does the QLoRA paper discuss regarding chatbot benchmarks and automated judges?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_002",
+          "QLoRA_2023_chunk_029"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_031",
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_002",
+          "QLoRA_2023_chunk_023"
+        ],
+        "latency_ms": 2602.03,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.2640681225725909,
+          "reciprocal_rank": 0.25,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q020",
+        "question": "Do LoRA and QLoRA agree on whether applying LoRA only to query and value projection matrices is sufficient?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_015",
+          "lora_2021_chunk_023",
+          "lora_2021_chunk_024",
+          "QLoRA_2023_chunk_004",
+          "QLoRA_2023_chunk_012"
+        ],
+        "n_relevant": 5,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_006",
+          "lora_2021_chunk_009",
+          "AdaLoRA_2023_chunk_017",
+          "AdaLoRA_2023_chunk_009"
+        ],
+        "latency_ms": 2681.09,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.2,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.3391602052736161,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q021",
+        "question": "How do reported relationships between LoRA and full fine-tuning quality differ across LoRA and DoRA under their respective experimental analyses?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_019",
+          "DoRA_2024_chunk_001",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_010"
+        ],
+        "n_relevant": 5,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_017",
+          "DoRA_2024_chunk_023",
+          "DoRA_2024_chunk_021"
+        ],
+        "latency_ms": 2883.18,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q022",
+        "question": "What does AdaLoRA's resulting rank allocation prefer across modules and layers?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_025"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_005",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_024",
+          "AdaLoRA_2023_chunk_023"
+        ],
+        "latency_ms": 2857.24,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q023",
+        "question": "What is Double Quantization in QLoRA and why is it used?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_009",
+          "QLoRA_2023_chunk_010",
+          "QLoRA_2023_chunk_013"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_013",
+          "QLoRA_2023_chunk_003",
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_001"
+        ],
+        "latency_ms": 2875.09,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.46927872602275644,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q024",
+        "question": "How do QLoRA and DoRA each relate to combining quantization with improved LoRA-style adapters?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_001",
+          "QLoRA_2023_chunk_005",
+          "DoRA_2024_chunk_025"
+        ],
+        "n_relevant": 3,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_026",
+          "DoRA_2024_chunk_025",
+          "DoRA_2024_chunk_027",
+          "QLoRA_2023_chunk_033",
+          "DoRA_2024_chunk_024"
+        ],
+        "latency_ms": 2962.17,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.3333333333333333,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.2960819109658652,
+          "reciprocal_rank": 0.5,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q025",
+        "question": "According to the LoRA paper, which attention weight types were adapted in most experiments and why?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_015",
+          "lora_2021_chunk_023"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "lora_2021_chunk_023",
+          "lora_2021_chunk_009",
+          "lora_2021_chunk_022",
+          "DoRA_2024_chunk_006",
+          "AdaLoRA_2023_chunk_005"
+        ],
+        "latency_ms": 2841.28,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.6131471927654584,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q026",
+        "question": "What does QLoRA report about NF4 with Double Quantization recovering 16-bit LoRA MMLU performance?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "QLoRA_2023_chunk_015"
+        ],
+        "n_relevant": 1,
+        "retrieved_ids": [
+          "QLoRA_2023_chunk_015",
+          "QLoRA_2023_chunk_013",
+          "QLoRA_2023_chunk_007",
+          "QLoRA_2023_chunk_016",
+          "QLoRA_2023_chunk_011"
+        ],
+        "latency_ms": 2944.38,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q027",
+        "question": "How does AdaLoRA's reported low-budget GLUE behavior compare to baselines according to the paper?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "AdaLoRA_2023_chunk_018"
+        ],
+        "n_relevant": 1,
+        "retrieved_ids": [
+          "AdaLoRA_2023_chunk_018",
+          "AdaLoRA_2023_chunk_022",
+          "AdaLoRA_2023_chunk_021",
+          "AdaLoRA_2023_chunk_025",
+          "AdaLoRA_2023_chunk_017"
+        ],
+        "latency_ms": 2805.13,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q028",
+        "question": "What shared motivation do LoRA and QLoRA give for avoiding full fine-tuning of very large models?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_001",
+          "lora_2021_chunk_002",
+          "QLoRA_2023_chunk_002",
+          "QLoRA_2023_chunk_003"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_026",
+          "QLoRA_2023_chunk_033",
+          "QLoRA_2023_chunk_017",
+          "DoRA_2024_chunk_025",
+          "QLoRA_2023_chunk_015"
+        ],
+        "latency_ms": 2865.1,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "hit@5": 0.0,
+          "ndcg@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q029",
+        "question": "What limitation of prefix-tuning style methods does the LoRA paper highlight for production use?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_007",
+          "lora_2021_chunk_019"
+        ],
+        "n_relevant": 2,
+        "retrieved_ids": [
+          "lora_2021_chunk_009",
+          "DoRA_2024_chunk_008",
+          "DoRA_2024_chunk_044",
+          "lora_2021_chunk_019",
+          "QLoRA_2023_chunk_004"
+        ],
+        "latency_ms": 3246.94,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.2640681225725909,
+          "reciprocal_rank": 0.25,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q030",
+        "question": "Do LoRA's GPT-3 attention ablations and QLoRA's LLaMA adapter-placement findings agree on whether adapting only Wq/Wv is enough?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "lora_2021_chunk_023",
+          "lora_2021_chunk_024",
+          "QLoRA_2023_chunk_012",
+          "QLoRA_2023_chunk_004"
+        ],
+        "n_relevant": 4,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_024",
+          "QLoRA_2023_chunk_012",
+          "DoRA_2024_chunk_026",
+          "DoRA_2024_chunk_025",
+          "lora_2021_chunk_023"
+        ],
+        "latency_ms": 3105.01,
+        "error": null,
+        "metrics": {
+          "recall@5": 0.5,
+          "precision@5": 0.4,
+          "hit@5": 1.0,
+          "ndcg@5": 0.3973220069685352,
+          "reciprocal_rank": 0.5,
+          "recall_at_5_ceiling": 1.0
+        }
+      },
+      {
+        "query_id": "q032",
+        "question": "What does DoRA report when combining its idea with VeRA (DVoRA) versus VeRA alone?",
+        "retriever": "production",
+        "relevant_chunk_ids": [
+          "DoRA_2024_chunk_021"
+        ],
+        "n_relevant": 1,
+        "retrieved_ids": [
+          "DoRA_2024_chunk_022",
+          "DoRA_2024_chunk_023",
+          "DoRA_2024_chunk_021",
+          "DoRA_2024_chunk_027",
+          "DoRA_2024_chunk_044"
+        ],
+        "latency_ms": 2871.52,
+        "error": null,
+        "metrics": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "hit@5": 1.0,
+          "ndcg@5": 0.5,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5_ceiling": 1.0
+        }
+      }
+    ],
+    "summary": {
+      "production": {
+        "mean_recall@5": 0.48035714285714287,
+        "mean_precision@5": 0.2214285714285715,
+        "mean_hit@5": 0.7857142857142857,
+        "mean_ndcg@5": 0.4512591733127122,
+        "mrr": 0.5952380952380951,
+        "n_scored": 28,
+        "n_excluded_labels": 0,
+        "n_evaluated": 28,
+        "mean_latency_ms": 2845.77
+      }
+    }
+  },
+  "pool_per_query": [
+    {
+      "query_id": "q001",
+      "fused_top20": [
+        "lora_2021_chunk_028",
+        "lora_2021_chunk_009",
+        "DoRA_2024_chunk_003",
+        "lora_2021_chunk_001",
+        "lora_2021_chunk_008",
+        "QLoRA_2023_chunk_004",
+        "DoRA_2024_chunk_008",
+        "QLoRA_2023_chunk_029",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_002",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_027",
+        "QLoRA_2023_chunk_027",
+        "QLoRA_2023_chunk_046",
+        "DoRA_2024_chunk_029",
+        "AdaLoRA_2023_chunk_012",
+        "lora_2021_chunk_021",
+        "QLoRA_2023_chunk_023",
+        "QLoRA_2023_chunk_020"
+      ],
+      "recall@20": 0.6666666666666666,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q002",
+      "fused_top20": [
+        "QLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_053",
+        "QLoRA_2023_chunk_010",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_033",
+        "lora_2021_chunk_010",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_002",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_013",
+        "QLoRA_2023_chunk_007",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_004",
+        "AdaLoRA_2023_chunk_036",
+        "AdaLoRA_2023_chunk_037",
+        "QLoRA_2023_chunk_021",
+        "QLoRA_2023_chunk_005",
+        "QLoRA_2023_chunk_015"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q003",
+      "fused_top20": [
+        "AdaLoRA_2023_chunk_017",
+        "AdaLoRA_2023_chunk_025",
+        "AdaLoRA_2023_chunk_020",
+        "AdaLoRA_2023_chunk_018",
+        "AdaLoRA_2023_chunk_005",
+        "lora_2021_chunk_009",
+        "AdaLoRA_2023_chunk_006",
+        "AdaLoRA_2023_chunk_024",
+        "DoRA_2024_chunk_040",
+        "AdaLoRA_2023_chunk_022",
+        "AdaLoRA_2023_chunk_023",
+        "lora_2021_chunk_023",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_009",
+        "DoRA_2024_chunk_008",
+        "AdaLoRA_2023_chunk_035",
+        "AdaLoRA_2023_chunk_001",
+        "lora_2021_chunk_022",
+        "AdaLoRA_2023_chunk_033",
+        "AdaLoRA_2023_chunk_014"
+      ],
+      "recall@20": 0.75,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q004",
+      "fused_top20": [
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_024",
+        "DoRA_2024_chunk_009",
+        "DoRA_2024_chunk_006",
+        "DoRA_2024_chunk_002",
+        "DoRA_2024_chunk_008",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_005",
+        "lora_2021_chunk_023",
+        "DoRA_2024_chunk_040",
+        "DoRA_2024_chunk_046",
+        "DoRA_2024_chunk_016",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_038",
+        "DoRA_2024_chunk_003",
+        "QLoRA_2023_chunk_010"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q005",
+      "fused_top20": [
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_005",
+        "DoRA_2024_chunk_002",
+        "DoRA_2024_chunk_017",
+        "lora_2021_chunk_009",
+        "DoRA_2024_chunk_009",
+        "lora_2021_chunk_008",
+        "QLoRA_2023_chunk_006",
+        "lora_2021_chunk_017",
+        "AdaLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_030",
+        "DoRA_2024_chunk_006",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_025",
+        "DoRA_2024_chunk_008",
+        "AdaLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_021",
+        "QLoRA_2023_chunk_025",
+        "lora_2021_chunk_015"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q006",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "AdaLoRA_2023_chunk_017",
+        "lora_2021_chunk_015",
+        "lora_2021_chunk_003",
+        "lora_2021_chunk_028",
+        "lora_2021_chunk_008",
+        "DoRA_2024_chunk_005",
+        "lora_2021_chunk_051",
+        "DoRA_2024_chunk_006",
+        "DoRA_2024_chunk_001",
+        "lora_2021_chunk_010",
+        "DoRA_2024_chunk_017",
+        "AdaLoRA_2023_chunk_025",
+        "AdaLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_003",
+        "lora_2021_chunk_022",
+        "AdaLoRA_2023_chunk_035",
+        "QLoRA_2023_chunk_012",
+        "DoRA_2024_chunk_010"
+      ],
+      "recall@20": 0.75,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q007",
+      "fused_top20": [
+        "DoRA_2024_chunk_024",
+        "lora_2021_chunk_009",
+        "DoRA_2024_chunk_025",
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_002",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_009",
+        "DoRA_2024_chunk_023",
+        "lora_2021_chunk_023",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_041",
+        "DoRA_2024_chunk_040",
+        "DoRA_2024_chunk_005",
+        "DoRA_2024_chunk_046",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_021",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_038",
+        "QLoRA_2023_chunk_026",
+        "DoRA_2024_chunk_001"
+      ],
+      "recall@20": 0.25,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q008",
+      "fused_top20": [
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_041",
+        "DoRA_2024_chunk_018",
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_008",
+        "DoRA_2024_chunk_022",
+        "AdaLoRA_2023_chunk_024",
+        "DoRA_2024_chunk_009",
+        "AdaLoRA_2023_chunk_023",
+        "DoRA_2024_chunk_003",
+        "DoRA_2024_chunk_046",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_026",
+        "DoRA_2024_chunk_045",
+        "DoRA_2024_chunk_016",
+        "DoRA_2024_chunk_005",
+        "AdaLoRA_2023_chunk_020",
+        "AdaLoRA_2023_chunk_005"
+      ],
+      "recall@20": 0.5,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q009",
+      "fused_top20": [
+        "DoRA_2024_chunk_026",
+        "lora_2021_chunk_028",
+        "QLoRA_2023_chunk_046",
+        "QLoRA_2023_chunk_004",
+        "QLoRA_2023_chunk_033",
+        "DoRA_2024_chunk_027",
+        "QLoRA_2023_chunk_023",
+        "QLoRA_2023_chunk_001",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_047",
+        "QLoRA_2023_chunk_012",
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_011",
+        "DoRA_2024_chunk_020",
+        "QLoRA_2023_chunk_032",
+        "AdaLoRA_2023_chunk_021",
+        "QLoRA_2023_chunk_025",
+        "lora_2021_chunk_022",
+        "AdaLoRA_2023_chunk_020"
+      ],
+      "recall@20": 0.5,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q010",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "lora_2021_chunk_038",
+        "lora_2021_chunk_015",
+        "lora_2021_chunk_028",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_021",
+        "lora_2021_chunk_006",
+        "lora_2021_chunk_021",
+        "DoRA_2024_chunk_024",
+        "lora_2021_chunk_003",
+        "DoRA_2024_chunk_005",
+        "QLoRA_2023_chunk_023",
+        "lora_2021_chunk_022",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_032",
+        "AdaLoRA_2023_chunk_017",
+        "lora_2021_chunk_007",
+        "DoRA_2024_chunk_014",
+        "lora_2021_chunk_017",
+        "lora_2021_chunk_050"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q011",
+      "fused_top20": [
+        "lora_2021_chunk_010",
+        "QLoRA_2023_chunk_007",
+        "QLoRA_2023_chunk_010",
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_012",
+        "lora_2021_chunk_003",
+        "QLoRA_2023_chunk_053",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_015",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_003",
+        "lora_2021_chunk_001",
+        "lora_2021_chunk_043",
+        "DoRA_2024_chunk_007",
+        "QLoRA_2023_chunk_017",
+        "lora_2021_chunk_018",
+        "lora_2021_chunk_051",
+        "AdaLoRA_2023_chunk_037",
+        "lora_2021_chunk_022"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q012",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_001",
+        "DoRA_2024_chunk_025",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_010",
+        "QLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_006",
+        "QLoRA_2023_chunk_030",
+        "lora_2021_chunk_028",
+        "QLoRA_2023_chunk_007",
+        "DoRA_2024_chunk_027",
+        "QLoRA_2023_chunk_033",
+        "DoRA_2024_chunk_003",
+        "QLoRA_2023_chunk_046",
+        "DoRA_2024_chunk_017",
+        "lora_2021_chunk_015",
+        "AdaLoRA_2023_chunk_017"
+      ],
+      "recall@20": 0.75,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q013",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_023",
+        "QLoRA_2023_chunk_012",
+        "DoRA_2024_chunk_022",
+        "DoRA_2024_chunk_017",
+        "lora_2021_chunk_024",
+        "QLoRA_2023_chunk_046",
+        "DoRA_2024_chunk_044",
+        "lora_2021_chunk_015",
+        "DoRA_2024_chunk_043",
+        "AdaLoRA_2023_chunk_017",
+        "DoRA_2024_chunk_021",
+        "lora_2021_chunk_010",
+        "AdaLoRA_2023_chunk_037",
+        "AdaLoRA_2023_chunk_023",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_020",
+        "AdaLoRA_2023_chunk_004",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_023"
+      ],
+      "recall@20": 0.5,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q014",
+      "fused_top20": [
+        "AdaLoRA_2023_chunk_017",
+        "AdaLoRA_2023_chunk_025",
+        "AdaLoRA_2023_chunk_020",
+        "AdaLoRA_2023_chunk_023",
+        "AdaLoRA_2023_chunk_005",
+        "AdaLoRA_2023_chunk_033",
+        "AdaLoRA_2023_chunk_035",
+        "AdaLoRA_2023_chunk_018",
+        "lora_2021_chunk_009",
+        "AdaLoRA_2023_chunk_006",
+        "lora_2021_chunk_023",
+        "AdaLoRA_2023_chunk_024",
+        "DoRA_2024_chunk_005",
+        "AdaLoRA_2023_chunk_004",
+        "AdaLoRA_2023_chunk_010",
+        "DoRA_2024_chunk_009",
+        "AdaLoRA_2023_chunk_001",
+        "lora_2021_chunk_015",
+        "AdaLoRA_2023_chunk_022",
+        "AdaLoRA_2023_chunk_014"
+      ],
+      "recall@20": 0.6666666666666666,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q015",
+      "fused_top20": [
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_008",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_006",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_011",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_009",
+        "DoRA_2024_chunk_002",
+        "DoRA_2024_chunk_022",
+        "DoRA_2024_chunk_038",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_046",
+        "DoRA_2024_chunk_024",
+        "DoRA_2024_chunk_012",
+        "DoRA_2024_chunk_041",
+        "QLoRA_2023_chunk_020",
+        "DoRA_2024_chunk_044"
+      ],
+      "recall@20": 0.6666666666666666,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q016",
+      "fused_top20": [
+        "QLoRA_2023_chunk_032",
+        "QLoRA_2023_chunk_004",
+        "QLoRA_2023_chunk_018",
+        "QLoRA_2023_chunk_023",
+        "QLoRA_2023_chunk_019",
+        "QLoRA_2023_chunk_050",
+        "QLoRA_2023_chunk_020",
+        "QLoRA_2023_chunk_047",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_031",
+        "QLoRA_2023_chunk_029",
+        "QLoRA_2023_chunk_002",
+        "QLoRA_2023_chunk_028",
+        "QLoRA_2023_chunk_024",
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_036",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_033",
+        "DoRA_2024_chunk_043"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q020",
+      "fused_top20": [
+        "AdaLoRA_2023_chunk_017",
+        "DoRA_2024_chunk_017",
+        "lora_2021_chunk_009",
+        "lora_2021_chunk_003",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_046",
+        "AdaLoRA_2023_chunk_003",
+        "DoRA_2024_chunk_025",
+        "AdaLoRA_2023_chunk_008",
+        "QLoRA_2023_chunk_006",
+        "DoRA_2024_chunk_006",
+        "lora_2021_chunk_023",
+        "DoRA_2024_chunk_024",
+        "lora_2021_chunk_024",
+        "AdaLoRA_2023_chunk_035",
+        "DoRA_2024_chunk_040",
+        "lora_2021_chunk_010",
+        "lora_2021_chunk_015",
+        "DoRA_2024_chunk_021",
+        "AdaLoRA_2023_chunk_009"
+      ],
+      "recall@20": 0.8,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q021",
+      "fused_top20": [
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_023",
+        "DoRA_2024_chunk_041",
+        "DoRA_2024_chunk_025",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_022",
+        "DoRA_2024_chunk_018",
+        "AdaLoRA_2023_chunk_020",
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_040",
+        "DoRA_2024_chunk_006",
+        "DoRA_2024_chunk_001",
+        "DoRA_2024_chunk_019",
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_024",
+        "DoRA_2024_chunk_007",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_046",
+        "lora_2021_chunk_028",
+        "lora_2021_chunk_009"
+      ],
+      "recall@20": 0.4,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q022",
+      "fused_top20": [
+        "AdaLoRA_2023_chunk_025",
+        "AdaLoRA_2023_chunk_024",
+        "AdaLoRA_2023_chunk_023",
+        "AdaLoRA_2023_chunk_005",
+        "AdaLoRA_2023_chunk_022",
+        "AdaLoRA_2023_chunk_036",
+        "AdaLoRA_2023_chunk_015",
+        "AdaLoRA_2023_chunk_033",
+        "AdaLoRA_2023_chunk_020",
+        "AdaLoRA_2023_chunk_035",
+        "DoRA_2024_chunk_043",
+        "DoRA_2024_chunk_037",
+        "DoRA_2024_chunk_042",
+        "AdaLoRA_2023_chunk_018",
+        "AdaLoRA_2023_chunk_006",
+        "AdaLoRA_2023_chunk_014",
+        "AdaLoRA_2023_chunk_037",
+        "AdaLoRA_2023_chunk_001",
+        "DoRA_2024_chunk_017",
+        "AdaLoRA_2023_chunk_034"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q023",
+      "fused_top20": [
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_009",
+        "QLoRA_2023_chunk_007",
+        "QLoRA_2023_chunk_013",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_033",
+        "QLoRA_2023_chunk_005",
+        "QLoRA_2023_chunk_010",
+        "QLoRA_2023_chunk_006",
+        "QLoRA_2023_chunk_049",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_008",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_026",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_043",
+        "AdaLoRA_2023_chunk_036"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q024",
+      "fused_top20": [
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_006",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_033",
+        "DoRA_2024_chunk_024",
+        "QLoRA_2023_chunk_010",
+        "DoRA_2024_chunk_021",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_041",
+        "QLoRA_2023_chunk_016",
+        "QLoRA_2023_chunk_053",
+        "QLoRA_2023_chunk_030",
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_018",
+        "DoRA_2024_chunk_042",
+        "QLoRA_2023_chunk_012",
+        "DoRA_2024_chunk_046"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q025",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "lora_2021_chunk_023",
+        "AdaLoRA_2023_chunk_005",
+        "DoRA_2024_chunk_027",
+        "AdaLoRA_2023_chunk_017",
+        "DoRA_2024_chunk_006",
+        "lora_2021_chunk_017",
+        "lora_2021_chunk_015",
+        "DoRA_2024_chunk_024",
+        "QLoRA_2023_chunk_046",
+        "lora_2021_chunk_007",
+        "DoRA_2024_chunk_007",
+        "AdaLoRA_2023_chunk_025",
+        "QLoRA_2023_chunk_052",
+        "AdaLoRA_2023_chunk_003",
+        "AdaLoRA_2023_chunk_001",
+        "lora_2021_chunk_010",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_017",
+        "QLoRA_2023_chunk_011"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q026",
+      "fused_top20": [
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_007",
+        "QLoRA_2023_chunk_011",
+        "QLoRA_2023_chunk_016",
+        "QLoRA_2023_chunk_013",
+        "QLoRA_2023_chunk_010",
+        "QLoRA_2023_chunk_001",
+        "QLoRA_2023_chunk_014",
+        "QLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_012",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_009",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_033",
+        "QLoRA_2023_chunk_005",
+        "QLoRA_2023_chunk_002",
+        "lora_2021_chunk_041",
+        "QLoRA_2023_chunk_032",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_049"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q027",
+      "fused_top20": [
+        "AdaLoRA_2023_chunk_018",
+        "lora_2021_chunk_017",
+        "AdaLoRA_2023_chunk_025",
+        "AdaLoRA_2023_chunk_033",
+        "AdaLoRA_2023_chunk_036",
+        "AdaLoRA_2023_chunk_024",
+        "AdaLoRA_2023_chunk_023",
+        "AdaLoRA_2023_chunk_021",
+        "AdaLoRA_2023_chunk_022",
+        "lora_2021_chunk_016",
+        "AdaLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_013",
+        "AdaLoRA_2023_chunk_006",
+        "lora_2021_chunk_011",
+        "AdaLoRA_2023_chunk_017",
+        "AdaLoRA_2023_chunk_001",
+        "AdaLoRA_2023_chunk_020",
+        "AdaLoRA_2023_chunk_035",
+        "QLoRA_2023_chunk_027",
+        "lora_2021_chunk_043"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q028",
+      "fused_top20": [
+        "lora_2021_chunk_003",
+        "QLoRA_2023_chunk_033",
+        "QLoRA_2023_chunk_046",
+        "DoRA_2024_chunk_026",
+        "lora_2021_chunk_009",
+        "DoRA_2024_chunk_025",
+        "DoRA_2024_chunk_001",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_015",
+        "QLoRA_2023_chunk_023",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_020",
+        "lora_2021_chunk_017",
+        "QLoRA_2023_chunk_032",
+        "AdaLoRA_2023_chunk_017",
+        "DoRA_2024_chunk_006",
+        "QLoRA_2023_chunk_026",
+        "QLoRA_2023_chunk_017",
+        "DoRA_2024_chunk_024",
+        "QLoRA_2023_chunk_011"
+      ],
+      "recall@20": 0.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q029",
+      "fused_top20": [
+        "lora_2021_chunk_009",
+        "QLoRA_2023_chunk_012",
+        "QLoRA_2023_chunk_046",
+        "lora_2021_chunk_019",
+        "lora_2021_chunk_007",
+        "AdaLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_032",
+        "QLoRA_2023_chunk_004",
+        "DoRA_2024_chunk_020",
+        "lora_2021_chunk_022",
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_044",
+        "DoRA_2024_chunk_024",
+        "DoRA_2024_chunk_008",
+        "lora_2021_chunk_017",
+        "DoRA_2024_chunk_043",
+        "DoRA_2024_chunk_006",
+        "QLoRA_2023_chunk_025",
+        "lora_2021_chunk_050",
+        "QLoRA_2023_chunk_031"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q030",
+      "fused_top20": [
+        "lora_2021_chunk_023",
+        "lora_2021_chunk_009",
+        "lora_2021_chunk_024",
+        "DoRA_2024_chunk_024",
+        "QLoRA_2023_chunk_046",
+        "DoRA_2024_chunk_025",
+        "QLoRA_2023_chunk_053",
+        "QLoRA_2023_chunk_017",
+        "QLoRA_2023_chunk_011",
+        "AdaLoRA_2023_chunk_035",
+        "QLoRA_2023_chunk_015",
+        "AdaLoRA_2023_chunk_003",
+        "QLoRA_2023_chunk_023",
+        "DoRA_2024_chunk_021",
+        "lora_2021_chunk_050",
+        "DoRA_2024_chunk_026",
+        "QLoRA_2023_chunk_012",
+        "DoRA_2024_chunk_017",
+        "lora_2021_chunk_017",
+        "lora_2021_chunk_046"
+      ],
+      "recall@20": 0.75,
+      "bm25_count": 30,
+      "dense_count": 30
+    },
+    {
+      "query_id": "q032",
+      "fused_top20": [
+        "DoRA_2024_chunk_021",
+        "DoRA_2024_chunk_022",
+        "DoRA_2024_chunk_023",
+        "DoRA_2024_chunk_041",
+        "DoRA_2024_chunk_020",
+        "DoRA_2024_chunk_027",
+        "DoRA_2024_chunk_010",
+        "DoRA_2024_chunk_017",
+        "DoRA_2024_chunk_008",
+        "AdaLoRA_2023_chunk_020",
+        "DoRA_2024_chunk_016",
+        "DoRA_2024_chunk_038",
+        "DoRA_2024_chunk_046",
+        "DoRA_2024_chunk_044",
+        "DoRA_2024_chunk_018",
+        "DoRA_2024_chunk_042",
+        "DoRA_2024_chunk_045",
+        "DoRA_2024_chunk_040",
+        "QLoRA_2023_chunk_025",
+        "DoRA_2024_chunk_024"
+      ],
+      "recall@20": 1.0,
+      "bm25_count": 30,
+      "dense_count": 30
+    }
+  ],
+  "answer_quality": {
+    "citation_correctness": null,
+    "claim_groundedness": null,
+    "abstention_correctness": null,
+    "reason": "No answer model was called."
+  }
+}

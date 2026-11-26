@@ -1,0 +1,23 @@
+{
+  "kind": "container_isolation_status",
+  "accepted": false,
+  "configured_image": "arc-experiment-worker@sha256:0554d9cdd339fc17b43114668b2c555b80bf3d34d4ec198980fdc3d9dd9838c6",
+  "pinned_image": "arc-experiment-worker@sha256:0554d9cdd339fc17b43114668b2c555b80bf3d34d4ec198980fdc3d9dd9838c6",
+  "docker_cli": false,
+  "engine_ok": false,
+  "engine_error": "not verified for this public release",
+  "image_ok": false,
+  "image_error": "not verified for this public release",
+  "integration_passed_flag": false,
+  "live_flag": false,
+  "host_worker_must_not_inherit": true,
+  "product_flags_enabled_after_accept": false,
+  "platform": "win32",
+  "residuals": [
+    "public_release_default_unaccepted"
+  ],
+  "notes": [
+    "Skipped container_integration tests are not isolation evidence.",
+    "Set accepted=true only after a green live integration pytest on the target platform."
+  ]
+}

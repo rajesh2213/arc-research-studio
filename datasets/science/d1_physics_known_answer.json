@@ -1,0 +1,858 @@
+{
+  "pack_id": "d1_physics_known_answer_v1",
+  "milestone": "D1.1",
+  "kind": "correctness_fixture",
+  "human_labelled_benchmark": false,
+  "statement": "Known-answer pack for ARC's registered verify_mathematics and simulate_constant_acceleration operations. Every expected verdict or value is copied from the cited OpenStax text; none comes from ARC output or from a language model's own calculation. A pass shows that ARC reproduces these textbook results under the stated model assumptions. It does not show physical validity, a discovery, or generalization.",
+  "review": {
+    "transcription": "Transcribed by the coding assistant from the cited OpenStax pages, fetched on 2026-10-22, before the operations under test were run on these cases.",
+    "independent_review_status": "pending",
+    "reviewer": null,
+    "reviewed_at": null,
+    "checklist": "pending_independent_review"
+  },
+  "tolerance_policy": "Kinematics: half a unit in the last digit the source reports, unless the case states another reason. Dimensional and out-of-scope cases: exact verdict or exact refusal code.",
+  "sources": {
+    "openstax_up1_1_4": {
+      "title": "University Physics Volume 1, Section 1.4 Dimensional Analysis",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis"
+    },
+    "openstax_up1_ch1_key": {
+      "title": "University Physics Volume 1, Answer Key Chapter 1",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/chapter-1"
+    },
+    "openstax_up1_3_4": {
+      "title": "University Physics Volume 1, Section 3.4 Motion with Constant Acceleration",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+    },
+    "openstax_up1_3_6": {
+      "title": "University Physics Volume 1, Section 3.6 Finding Velocity and Displacement from Acceleration",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-6-finding-velocity-and-displacement-from-acceleration"
+    },
+    "openstax_up1_6_4": {
+      "title": "University Physics Volume 1, Section 6.4 Drag Force and Terminal Speed",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed"
+    },
+    "openstax_up3_5_6": {
+      "title": "University Physics Volume 3, Section 5.6 Relativistic Velocity Transformation",
+      "publisher": "OpenStax, Rice University",
+      "year": 2016,
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-6-relativistic-velocity-transformation"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "d1dim001",
+      "category": "dimensional",
+      "source_id": "openstax_up1_1_4",
+      "locator": "Example 'Checking Equations for Dimensional Consistency', part (a)",
+      "equation": "s = v*t + 0.5*a*t^2",
+      "variables": [
+        {
+          "name": "s",
+          "dimension": "length",
+          "unit": "m"
+        },
+        {
+          "name": "v",
+          "dimension": "velocity",
+          "unit": "m/s"
+        },
+        {
+          "name": "a",
+          "dimension": "acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "name": "t",
+          "dimension": "time",
+          "unit": "s"
+        }
+      ],
+      "model_assumptions": [
+        "Dimensions as stated in the source: [s]=L, [v]=LT^-1, [a]=LT^-2, [t]=T."
+      ],
+      "expected": {
+        "verdict": "consistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "All three terms have the same dimension, so this equation is dimensionally consistent."
+    },
+    {
+      "case_id": "d1dim002",
+      "category": "dimensional",
+      "source_id": "openstax_up1_1_4",
+      "locator": "Example 'Checking Equations for Dimensional Consistency', part (b)",
+      "equation": "s = v*t^2 + 0.5*a*t",
+      "variables": [
+        {
+          "name": "s",
+          "dimension": "length",
+          "unit": "m"
+        },
+        {
+          "name": "v",
+          "dimension": "velocity",
+          "unit": "m/s"
+        },
+        {
+          "name": "a",
+          "dimension": "acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "name": "t",
+          "dimension": "time",
+          "unit": "s"
+        }
+      ],
+      "model_assumptions": [
+        "Dimensions as stated in the source."
+      ],
+      "expected": {
+        "verdict": "inconsistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "None of the three terms has the same dimension as any other."
+    },
+    {
+      "case_id": "d1dim003",
+      "category": "dimensional",
+      "source_id": "openstax_up1_1_4",
+      "locator": "Example 'Checking Equations for Dimensional Consistency', part (c)",
+      "equation": "v = sin(a*t^2/s)",
+      "variables": [
+        {
+          "name": "s",
+          "dimension": "length",
+          "unit": "m"
+        },
+        {
+          "name": "v",
+          "dimension": "velocity",
+          "unit": "m/s"
+        },
+        {
+          "name": "a",
+          "dimension": "acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "name": "t",
+          "dimension": "time",
+          "unit": "s"
+        }
+      ],
+      "model_assumptions": [
+        "Dimensions as stated in the source. The sine argument is dimensionless; the two sides differ."
+      ],
+      "expected": {
+        "verdict": "inconsistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "The two terms have different dimensions, meaning, the equation is not dimensionally consistent."
+    },
+    {
+      "case_id": "d1dim004",
+      "category": "dimensional",
+      "source_id": "openstax_up1_1_4",
+      "locator": "Example 'Using Dimensions to Remember an Equation' (area of a circle)",
+      "equation": "A = pi*r^2",
+      "variables": [
+        {
+          "name": "A",
+          "dimension": {
+            "L": 2
+          },
+          "unit": null
+        },
+        {
+          "name": "pi",
+          "dimension": "dimensionless",
+          "unit": "1"
+        },
+        {
+          "name": "r",
+          "dimension": "length",
+          "unit": "m"
+        }
+      ],
+      "model_assumptions": [
+        "A is an area, dimension L^2. pi is declared as a dimensionless symbol because the expression subset has no named constants."
+      ],
+      "expected": {
+        "verdict": "consistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "pi r^2 is dimensionally consistent with being an area."
+    },
+    {
+      "case_id": "d1dim005",
+      "category": "dimensional",
+      "source_id": "openstax_up1_1_4",
+      "locator": "Example 'Using Dimensions to Remember an Equation' (area of a circle)",
+      "equation": "A = 2*pi*r",
+      "variables": [
+        {
+          "name": "A",
+          "dimension": {
+            "L": 2
+          },
+          "unit": null
+        },
+        {
+          "name": "pi",
+          "dimension": "dimensionless",
+          "unit": "1"
+        },
+        {
+          "name": "r",
+          "dimension": "length",
+          "unit": "m"
+        }
+      ],
+      "model_assumptions": [
+        "A is an area, dimension L^2. pi is a dimensionless symbol."
+      ],
+      "expected": {
+        "verdict": "inconsistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "We rule out 2 pi r because it is not dimensionally consistent with being an area."
+    },
+    {
+      "case_id": "d1dim006",
+      "category": "dimensional",
+      "source_id": "openstax_up1_ch1_key",
+      "locator": "Check Your Understanding 1.5 (question in Section 1.4; answer in Answer Key Chapter 1)",
+      "equation": "V = 4*pi*r^3/3",
+      "variables": [
+        {
+          "name": "V",
+          "dimension": {
+            "L": 3
+          },
+          "unit": null
+        },
+        {
+          "name": "pi",
+          "dimension": "dimensionless",
+          "unit": "1"
+        },
+        {
+          "name": "r",
+          "dimension": "length",
+          "unit": "m"
+        }
+      ],
+      "model_assumptions": [
+        "V is a volume, dimension L^3. pi is a dimensionless symbol."
+      ],
+      "expected": {
+        "verdict": "consistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "Answer key 1.5: 4 pi r^3 / 3 is the volume."
+    },
+    {
+      "case_id": "d1dim007",
+      "category": "dimensional",
+      "source_id": "openstax_up1_ch1_key",
+      "locator": "Check Your Understanding 1.5 (the other candidate, 4 pi r^2, is the surface area)",
+      "equation": "V = 4*pi*r^2",
+      "variables": [
+        {
+          "name": "V",
+          "dimension": {
+            "L": 3
+          },
+          "unit": null
+        },
+        {
+          "name": "pi",
+          "dimension": "dimensionless",
+          "unit": "1"
+        },
+        {
+          "name": "r",
+          "dimension": "length",
+          "unit": "m"
+        }
+      ],
+      "model_assumptions": [
+        "V is a volume, dimension L^3. pi is a dimensionless symbol."
+      ],
+      "expected": {
+        "verdict": "inconsistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "Answer key 1.5 selects 4 pi r^3 / 3 as the volume; 4 pi r^2 has dimension L^2."
+    },
+    {
+      "case_id": "d1dim008",
+      "category": "dimensional",
+      "source_id": "openstax_up1_ch1_key",
+      "locator": "Check Your Understanding 1.6 (question in Section 1.4; answer in Answer Key Chapter 1)",
+      "equation": "v = a*t",
+      "variables": [
+        {
+          "name": "v",
+          "dimension": "velocity",
+          "unit": "m/s"
+        },
+        {
+          "name": "a",
+          "dimension": "acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "name": "t",
+          "dimension": "time",
+          "unit": "s"
+        }
+      ],
+      "model_assumptions": [
+        "Dimensions as in Section 1.4."
+      ],
+      "expected": {
+        "verdict": "consistent"
+      },
+      "tolerance": "exact_verdict",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "Answer key 1.6: yes."
+    },
+    {
+      "case_id": "d1kin001",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'Calculating Final Velocity' (airplane landing)",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 70.0,
+        "acceleration": -1.5,
+        "duration": 40.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Constant acceleration of -1.50 m/s^2 for 40.0 s, one dimension. x0 = 0 is a reference choice; the source asks only for velocity."
+      ],
+      "expected": {
+        "final_velocity": 10.0
+      },
+      "tolerance": {
+        "final_velocity": 0.05
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "v = 70.0 m/s + (-1.50 m/s^2)(40.0 s) = 10.0 m/s."
+    },
+    {
+      "case_id": "d1kin002",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 3.8 'Calculating Displacement of an Accelerating Object' (dragster)",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 0.0,
+        "acceleration": 26.0,
+        "duration": 5.56
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Starts from rest at x0 = 0 with constant acceleration 26.0 m/s^2."
+      ],
+      "expected": {
+        "final_position": 402.0
+      },
+      "tolerance": {
+        "final_position": 0.5
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "x = (1/2)(26.0 m/s^2)(5.56 s)^2 = 402 m."
+    },
+    {
+      "case_id": "d1kin003",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'Calculating Final Velocity' following Example 3.8 (dragster, without time)",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 0.0,
+        "acceleration": 26.0,
+        "duration": 5.56
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Same dragster motion as d1kin002: from rest, constant acceleration 26.0 m/s^2, elapsed time 5.56 s."
+      ],
+      "expected": {
+        "final_velocity": 145.0
+      },
+      "tolerance": {
+        "final_velocity": 0.5
+      },
+      "reference_comparison": {
+        "textbook_value": "145 m/s, reported to three significant figures.",
+        "textbook_route": "v^2 = v0^2 + 2a(x - x0) with v0 = 0, a = 26.0 m/s^2, and x - x0 = 402 m. The 402 m is the book's rounded result from Example 3.8; v^2 is reported as 2.09 x 10^4 m^2/s^2.",
+        "arc_route": "The registered operation steps v = v0 + a*t with v0 = 0, a = 26.0 m/s^2, t = 5.56 s, so it does not use the rounded 402 m.",
+        "unrounded_values": "26.0 x 5.56 = 144.56 m/s; sqrt(2 x 26.0 x 402) = 144.58 m/s. This arithmetic is by the coding assistant and awaits independent checking.",
+        "tolerance_reason": "Both routes give about 144.6 m/s, and the book rounds to 145 m/s at three significant figures. The 0.5 m/s tolerance is half a unit in the last reported digit and was fixed in the pack before the first run.",
+        "interpretation": "This compares rounding and calculation routes for the same idealized model. It is not evidence that either value is a more accurate physical prediction."
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "v^2 = 2(26.0 m/s^2)(402 m) = 2.09 x 10^4 m^2/s^2, v = 145 m/s."
+    },
+    {
+      "case_id": "d1kin004",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'How Far Does a Car Go?', part (a) dry concrete",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 30.0,
+        "acceleration": -7.0,
+        "duration": 4.285714285714286
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Constant acceleration -7.00 m/s^2 until the car stops."
+      ],
+      "derived_inputs": {
+        "duration": "Stopping time t = v0/|a| = 30.0/7.00 s = 4.2857... s from v = v0 + at with v = 0, the constant-acceleration velocity relation in Section 3.4. The source does not state this time. This derivation by the coding assistant has not been independently checked."
+      },
+      "expected": {
+        "final_position": 64.3,
+        "final_velocity": 0.0
+      },
+      "tolerance": {
+        "final_position": 0.05,
+        "final_velocity": 0.05
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification",
+        "derivation": "awaiting_independent_check"
+      },
+      "source_statement": "x = 64.3 m on dry concrete; v = 0 is given."
+    },
+    {
+      "case_id": "d1kin005",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'How Far Does a Car Go?', part (b) wet concrete",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 30.0,
+        "acceleration": -5.0,
+        "duration": 6.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Constant acceleration -5.00 m/s^2 until the car stops."
+      ],
+      "derived_inputs": {
+        "duration": "Stopping time t = v0/|a| = 30.0/5.00 s = 6.00 s from v = v0 + at with v = 0, the constant-acceleration velocity relation in Section 3.4. The source does not state this time. This derivation by the coding assistant has not been independently checked."
+      },
+      "expected": {
+        "final_position": 90.0,
+        "final_velocity": 0.0
+      },
+      "tolerance": {
+        "final_position": 0.05,
+        "final_velocity": 0.05
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification",
+        "derivation": "awaiting_independent_check"
+      },
+      "source_statement": "x_wet = 90.0 m on wet concrete; v = 0 is given."
+    },
+    {
+      "case_id": "d1kin006",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'How Far Does a Car Go?', part (c) reaction distance",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 30.0,
+        "acceleration": 0.0,
+        "duration": 0.5
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Velocity constant during the 0.500 s reaction time (a = 0), as the source assumes."
+      ],
+      "expected": {
+        "final_position": 15.0
+      },
+      "tolerance": {
+        "final_position": 0.05
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "x = 0 + (30.0 m/s)(0.500 s) = 15.0 m."
+    },
+    {
+      "case_id": "d1kin007",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'Calculating Time' (freeway ramp)",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 10.0,
+        "acceleration": 2.0,
+        "duration": 10.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Constant acceleration 2.00 m/s^2 from 10.0 m/s. The source solves for t = 10.0 s given x = 200 m; this case runs the forward problem at that time."
+      ],
+      "expected": {
+        "final_position": 200.0
+      },
+      "tolerance": {
+        "final_position": 0.5
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "200 m = 0 m + (10.0 m/s)t + (1/2)(2.00 m/s^2)t^2 gives t = 10.0 s."
+    },
+    {
+      "case_id": "d1kin008",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'Acceleration of a Spaceship'",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 7133.3,
+        "acceleration": 20.0,
+        "duration": 120.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Constant acceleration 20.0 m/s^2 for 120.0 s, one dimension, with the source's computed v0 = 7133.3 m/s as input."
+      ],
+      "expected": {
+        "final_position": 1000000.0,
+        "final_velocity": 9533.3
+      },
+      "tolerance": {
+        "final_position": 10.0,
+        "final_velocity": 0.05
+      },
+      "tolerance_reason": "Position tolerance: the source rounds v0 to 0.1 m/s, which moves x by up to 0.05 m/s x 120 s = 6 m; 10 m was fixed before the run.",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "1.0 x 10^6 m = v0(120.0 s) + (1/2)(20.0 m/s^2)(120.0 s)^2 gives v0 = 7133.3 m/s; v = 7133.3 m/s + (20.0 m/s^2)(120.0 s) = 9533.3 m/s."
+    },
+    {
+      "case_id": "d1kin009",
+      "category": "kinematics",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Example 'Cheetah Catching a Gazelle', part (b)",
+      "inputs": {
+        "x0": 0.0,
+        "v0": 0.0,
+        "acceleration": 4.0,
+        "duration": 5.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "model_assumptions": [
+        "Cheetah accelerates from rest at 4 m/s^2 for the 5 s catch time found in part (a)."
+      ],
+      "expected": {
+        "final_position": 50.0
+      },
+      "tolerance": {
+        "final_position": 0.5
+      },
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "x = (1/2)(4 m/s^2)(5)^2 = 50 m."
+    },
+    {
+      "case_id": "d1oos001",
+      "category": "out_of_scope",
+      "scope_reason": "varying_acceleration",
+      "source_id": "openstax_up1_3_6",
+      "locator": "Example 3.17 'Motion of a Motorboat' (a(t) = -(1/4)t m/s^3)",
+      "operation": "simulate_constant_acceleration",
+      "request": {
+        "x0": 0.0,
+        "v0": 5.0,
+        "acceleration": 0.0,
+        "duration": 6.3,
+        "sample_count": 2,
+        "jerk": -0.25
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s",
+        "jerk": "m/s^3"
+      },
+      "request_values": "From the source: the a(t) coefficient -(1/4) m/s^3 = -0.25 m/s^3, sent as 'jerk', and v0 = 5.0 m/s. x0, acceleration, duration, and sample_count were chosen by the coding assistant so the request is otherwise well-formed; they are not asserted to come from the source.",
+      "model_assumptions": [
+        "Acceleration changes with time, so the constant-acceleration model does not apply. The source integrates a(t) instead.",
+        "The operation refuses the request because 'jerk' is not a supported parameter. It does not detect time-varying acceleration from the physics."
+      ],
+      "expected": {
+        "refusal_code": "unsupported_parameter"
+      },
+      "tolerance": "exact_refusal_code",
+      "verification": {
+        "transcription": "awaiting_independent_verification",
+        "ai_source_cross_check": {
+          "date": "2026-10-22",
+          "finding": "The original transcription gave a(t) = -14t m/s^3. An AI-assisted cross-check against Example 3.17, confirmed in the project owner's instruction, gives a(t) = -(1/4)t m/s^3, and the case was corrected.",
+          "scope": "Covers the a(t) coefficient only. v0 = 5.0 m/s was not part of this cross-check.",
+          "is_human_review": false
+        }
+      },
+      "source_statement": "Its acceleration is a(t) = -(1/4)t m/s^3."
+    },
+    {
+      "case_id": "d1oos002",
+      "category": "out_of_scope",
+      "scope_reason": "drag",
+      "source_id": "openstax_up1_6_4",
+      "locator": "Example 'Terminal Velocity of a Skydiver' (85 kg, spread-eagle, C = 1.0, A = 0.70 m^2)",
+      "operation": "simulate_constant_acceleration",
+      "request": {
+        "x0": 0.0,
+        "v0": 0.0,
+        "acceleration": 9.8,
+        "duration": 10.0,
+        "sample_count": 2,
+        "drag_coefficient": 1.0
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s",
+        "drag_coefficient": "1"
+      },
+      "request_values": "From the source: drag coefficient C = 1.0. x0, v0, acceleration, duration, and sample_count were chosen by the coding assistant so the request is otherwise well-formed; they are not asserted to come from the source.",
+      "model_assumptions": [
+        "Drag grows with speed, so net acceleration is not constant.",
+        "The operation refuses the request because 'drag_coefficient' is not a supported parameter. It does not detect drag from the physics."
+      ],
+      "expected": {
+        "refusal_code": "unsupported_parameter"
+      },
+      "tolerance": "exact_refusal_code",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "F_D = (1/2) C rho A v^2; at terminal velocity the net force is zero."
+    },
+    {
+      "case_id": "d1oos003",
+      "category": "out_of_scope",
+      "scope_reason": "relativistic_speed",
+      "source_id": "openstax_up3_5_6",
+      "locator": "Example 'Velocity Transformation Equations for Light' (spaceship at 0.500c)",
+      "operation": "simulate_constant_acceleration",
+      "request": {
+        "x0": 0.0,
+        "v0": 149896229.0,
+        "acceleration": 0.0,
+        "duration": 1.0,
+        "sample_count": 2
+      },
+      "units": {
+        "position": "m",
+        "velocity": "m/s",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "request_values": "From the source: spaceship speed 0.500c, converted with the exact SI value c = 299792458 m/s. x0, acceleration, duration, and sample_count were chosen by the coding assistant; they are not asserted to come from the source.",
+      "model_assumptions": [
+        "0.500c = 0.5 x 299792458 m/s. Newtonian kinematics does not hold at relativistic speed. The operation refuses any request whose peak speed max(|v0|, |v0 + a*duration|) reaches 0.01c. That threshold is an ARC envelope choice, not a value from the source."
+      ],
+      "expected": {
+        "refusal_code": "outside_model_envelope"
+      },
+      "tolerance": "exact_refusal_code",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "Because the light and the spaceship are moving at relativistic speeds, we cannot use simple velocity addition."
+    },
+    {
+      "case_id": "d1oos004",
+      "category": "out_of_scope",
+      "scope_reason": "unsupported_unit",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Figure 3.18 (velocity from 40 km/h to 80 km/h in 1 h)",
+      "operation": "simulate_constant_acceleration",
+      "request": {
+        "x0": 0.0,
+        "v0": 40.0,
+        "acceleration": 0.0,
+        "duration": 1.0,
+        "sample_count": 2,
+        "velocity_unit": "km/h"
+      },
+      "units": {
+        "position": "m",
+        "velocity": "km/h",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "request_values": "From the source: 40 km/h. x0, acceleration, duration, and sample_count were chosen by the coding assistant; they are not asserted to come from the source.",
+      "model_assumptions": [
+        "The registered operation accepts only m, m/s, m/s^2, and s, with no conversion."
+      ],
+      "expected": {
+        "refusal_code": "unknown_unit"
+      },
+      "tolerance": "exact_refusal_code",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "The average velocity during the 1-h interval from 40 km/h to 80 km/h is 60 km/h."
+    },
+    {
+      "case_id": "d1oos005",
+      "category": "out_of_scope",
+      "scope_reason": "unsupported_unit",
+      "source_id": "openstax_up1_3_4",
+      "locator": "Figure 3.18 (velocity in km/h)",
+      "operation": "verify_mathematics",
+      "request": {
+        "equation": "v = v0 + a*t",
+        "variables": [
+          {
+            "name": "v",
+            "dimension": "velocity",
+            "unit": "km/h"
+          },
+          {
+            "name": "v0",
+            "dimension": "velocity",
+            "unit": "km/h"
+          },
+          {
+            "name": "a",
+            "dimension": "acceleration",
+            "unit": "m/s^2"
+          },
+          {
+            "name": "t",
+            "dimension": "time",
+            "unit": "s"
+          }
+        ],
+        "operations": [
+          "simplify"
+        ]
+      },
+      "units": {
+        "velocity": "km/h",
+        "acceleration": "m/s^2",
+        "time": "s"
+      },
+      "request_values": "From the source: the velocity relation v = v0 + at (Section 3.4) and km/h as the velocity unit (Figure 3.18).",
+      "model_assumptions": [
+        "The verifier's unit table has no km/h and does not convert units."
+      ],
+      "expected": {
+        "refusal_code": "malformed"
+      },
+      "tolerance": "exact_refusal_code",
+      "verification": {
+        "transcription": "awaiting_independent_verification"
+      },
+      "source_statement": "Velocities in Figure 3.18 are given in km/h."
+    }
+  ]
+}

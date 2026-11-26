@@ -1,0 +1,18 @@
+# Lexical worker closure. Versions are the releases installed in the
+# project environment whose metadata allows Python 3.11.
+# pydantic 2.14.0 requires pydantic-core==2.50.0.
+# rank-bm25 0.2.2 does not declare Requires-Python. Its module is pure Python.
+#
+# The image build installs these only from wheelhouse/ with pip --no-index.
+# Required Linux artifacts, which are not the Windows wheels in .venv:
+#   numpy==1.26.4 and pydantic-core==2.50.0 as cp311 linux/amd64 wheels
+#   the other pins as py3-none-any wheels
+# Do not add torch or sentence-transformers. Vector and rerank modes stay unsupported.
+
+annotated-types==0.8.0
+numpy==1.26.4
+pydantic==2.14.0
+pydantic-core==2.50.0
+rank-bm25==0.2.2
+typing-extensions==4.16.0
+typing-inspection==0.4.4

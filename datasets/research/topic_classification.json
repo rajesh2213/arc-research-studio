@@ -1,0 +1,842 @@
+[
+  {
+    "text": "This paper proposes a new reranking model for multi-stage search pipelines.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Dense bi-encoders map queries and documents into a shared embedding space.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We fuse BM25 sparse scores with dense vector similarity for hybrid retrieval.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Hard-negative mining improves contrastive training of dual-encoder retrievers.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Approximate nearest neighbor indexes enable fast top-k document lookup at scale.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Cross-encoder rerankers jointly encode query-document pairs for precision at small k.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Late interaction models like ColBERT score token-level matches efficiently.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Query expansion with pseudo-relevance feedback boosts recall on rare entities.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We compare SPLADE sparse lexical models against classic TF-IDF baselines.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Document chunking strategies affect retrieval granularity for long PDFs.",
+    "label": "retrieval"
+  },
+  {
+    "text": "In-batch negatives and mined hard negatives shape embedding discrimination.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Semantic search outperforms keyword matching when queries paraphrase abstracts.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We evaluate Recall@k and nDCG for scientific literature search systems.",
+    "label": "retrieval"
+  },
+  {
+    "text": "FAISS and HNSW indexes trade recall against latency in production retrieval.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Title-aware encoding improves ranking of research papers for conceptual queries.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Multi-hop retrieval iteratively rewrites queries using previously found passages.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Passage-level indexing recovers section-specific evidence better than whole-doc vectors.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Learned sparse representations combine interpretability with semantic matching.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We study domain-adapted retrievers fine-tuned on academic citation graphs.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Listwise losses train rerankers to optimize ordered candidate lists.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Entity-centric retrieval helps locate papers mentioning specific datasets or metrics.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Negative sampling strategies reduce false negatives in overlapping abstract corpora.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We benchmark dense retrieval against lexical baselines on synonym-heavy queries.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Metadata filters (year, venue) combine with vector search for constrained lookup.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Distilled student retrievers approximate teacher cross-encoder rankings cheaply.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Query intent detection routes find-paper versus survey-topic search behaviors.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Embedding dimensionality reduction preserves ranking quality while cutting storage.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We analyze failure cases where dense retrievers miss exact acronym matches.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Hybrid fusion normalizes heterogeneous scores before combining sparse and dense signals.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Maximal marginal relevance diversifies retrieved papers to reduce near-duplicate abstracts.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We introduce a distillation pipeline that compresses cross-encoder rankings into a fast bi-encoder.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Sharding dense indexes geographically reduces cross-region retrieval latency.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Term importance weights from learned sparse models improve explainable search hits.",
+    "label": "retrieval"
+  },
+  {
+    "text": "We filter near-duplicate abstracts before indexing to clean the candidate pool.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Asymmetric dual encoders use a deeper query tower than the document tower.",
+    "label": "retrieval"
+  },
+  {
+    "text": "Low-Rank Adaptation inserts trainable matrices while freezing the base model weights.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Supervised fine-tuning adapts pretrained LMs using curated instruction-response pairs.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "QLoRA enables 4-bit quantized fine-tuning of large models on consumer GPUs.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We compare full fine-tuning against parameter-efficient adapters on domain tasks.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Rank and alpha hyperparameters strongly affect LoRA adapter quality.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Continued pretraining on unlabeled papers shifts token distributions toward science.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Instruction tuning teaches task formats after domain continued pretraining.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Catastrophic forgetting appears when domain SFT overwrites general chat skills.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Adapter merging combines summarization and claim-extraction specialists.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Target module choice (attention vs MLP) changes LoRA performance on reranking.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Learning-rate schedules for adapters differ from full-model fine-tuning defaults.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We study mixture ratios of domain and general data during supervised fine-tuning.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Prefix tuning and prompt tuning offer alternatives to LoRA for PEFT.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Gradient checkpointing and mixed precision make research-scale fine-tuning feasible.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Multi-adapter routing selects task specialists without loading full model copies.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Overfitting on small academic corpora shows up as rising validation loss early.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We fine-tune a bi-encoder with contrastive loss for domain retrieval.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "NF4 quantization and double quantization reduce memory in QLoRA setups.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Paged optimizers help train longer sequences under tight VRAM budgets.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "DoRA and LoRA+ variants claim better adapter convergence than vanilla LoRA.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We freeze early transformer layers and update only the upper blocks.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Label smoothing and dropout regularization stabilize small-data fine-tuning.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Domain adaptation for scientific summarization uses high-quality SFT examples.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Weight decay and LoRA dropout mitigate adapter overfitting on narrow tasks.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We evaluate whether modest ranks match full fine-tuning on claim extraction.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Curriculum fine-tuning starts from easy instructions then adds harder critiques.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "BitFit updates only bias terms as an ultra-light fine-tuning baseline.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We measure forgetting of general capabilities after scientific domain SFT.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Adapter storage costs matter when shipping many task specialists per base model.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Sequence packing increases token efficiency during supervised fine-tuning runs.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We sweep LoRA ranks from 4 to 64 on a scientific instruction-following suite.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Selective layer freezing keeps early representations while adapting later blocks.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Soft prompts are optimized as continuous vectors prepended to input embeddings.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "We resume interrupted QLoRA runs using optimizer state checkpoints.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Task arithmetic on adapter weights composes summarization and rewriting skills.",
+    "label": "fine_tuning"
+  },
+  {
+    "text": "Tool-using agents plan multi-step literature reviews with search and PDF parsers.",
+    "label": "agents"
+  },
+  {
+    "text": "Planner-executor loops decide when to call retrieval versus synthesis tools.",
+    "label": "agents"
+  },
+  {
+    "text": "Multi-agent systems assign librarian, critic, and writer roles for research QA.",
+    "label": "agents"
+  },
+  {
+    "text": "Shared scratchpads coordinate evidence across collaborating research agents.",
+    "label": "agents"
+  },
+  {
+    "text": "Agent memory stores visited paper ids and open questions beyond context limits.",
+    "label": "agents"
+  },
+  {
+    "text": "We study stop criteria and budgets to prevent looping search behavior.",
+    "label": "agents"
+  },
+  {
+    "text": "Tool schemas constrain function calls for citation lookup and paper download.",
+    "label": "agents"
+  },
+  {
+    "text": "ReAct-style agents interleave reasoning traces with external tool invocations.",
+    "label": "agents"
+  },
+  {
+    "text": "Human checkpoints interrupt long-horizon agents before irreversible writes.",
+    "label": "agents"
+  },
+  {
+    "text": "Message-passing protocols let critic agents challenge unsupported claims.",
+    "label": "agents"
+  },
+  {
+    "text": "Episodic logs help agents recall contradictions found in earlier papers.",
+    "label": "agents"
+  },
+  {
+    "text": "We evaluate whether role specialization beats a single monolithic research agent.",
+    "label": "agents"
+  },
+  {
+    "text": "Browser and code-execution tools extend agents beyond static corpora.",
+    "label": "agents"
+  },
+  {
+    "text": "Failure modes include over-trusting abstracts and incomplete citation graphs.",
+    "label": "agents"
+  },
+  {
+    "text": "Vector-store memory supports semantic recall of prior agent notes.",
+    "label": "agents"
+  },
+  {
+    "text": "Graph memory links papers, authors, and claims for structured exploration.",
+    "label": "agents"
+  },
+  {
+    "text": "Delegation policies route subquestions to specialized retrieval agents.",
+    "label": "agents"
+  },
+  {
+    "text": "We measure task success under tool latency and rate-limit constraints.",
+    "label": "agents"
+  },
+  {
+    "text": "Self-reflection prompts let agents revise plans after failed tool calls.",
+    "label": "agents"
+  },
+  {
+    "text": "Long-horizon surveys need write policies that avoid cluttering agent memory.",
+    "label": "agents"
+  },
+  {
+    "text": "Swarm-style multi-agents debate conflicting findings before final synthesis.",
+    "label": "agents"
+  },
+  {
+    "text": "Function-calling APIs standardize how agents invoke search and parse tools.",
+    "label": "agents"
+  },
+  {
+    "text": "We ablate memory backends: notes file versus vector DB versus knowledge graph.",
+    "label": "agents"
+  },
+  {
+    "text": "Guardrails block agents from fabricating citations when tools return empty hits.",
+    "label": "agents"
+  },
+  {
+    "text": "Hierarchical agents decompose a research question into parallel subtasks.",
+    "label": "agents"
+  },
+  {
+    "text": "Tool-use traces are logged for debugging erroneous literature workflows.",
+    "label": "agents"
+  },
+  {
+    "text": "Agents that cite tool outputs reduce hallucination versus free-form answers.",
+    "label": "agents"
+  },
+  {
+    "text": "We compare reactive agents against deliberative planners on review tasks.",
+    "label": "agents"
+  },
+  {
+    "text": "Budgeted exploration limits how many papers an agent may fetch per query.",
+    "label": "agents"
+  },
+  {
+    "text": "Critique agents request additional retrieval when evidence is insufficient.",
+    "label": "agents"
+  },
+  {
+    "text": "An orchestrator agent assigns retrieval subgoals to parallel worker agents.",
+    "label": "agents"
+  },
+  {
+    "text": "We log tool latency histograms to diagnose slow literature review sessions.",
+    "label": "agents"
+  },
+  {
+    "text": "Sandboxing code tools prevents agents from executing unsafe shell commands.",
+    "label": "agents"
+  },
+  {
+    "text": "Persistent notebooks let agents accumulate structured findings across sessions.",
+    "label": "agents"
+  },
+  {
+    "text": "Conflict resolution rules prefer primary sources when agents disagree on claims.",
+    "label": "agents"
+  },
+  {
+    "text": "We report Recall@k, MRR, and nDCG on graded relevance judgments.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Faithfulness metrics check whether generated claims are supported by retrieved spans.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Citation precision and recall measure attribution quality in RAG answers.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Human protocols for span-level attribution remain the gold standard.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Pooling bias can inflate offline retrieval metrics on incomplete judgments.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Synthetic queries from abstracts bootstrap early retrieval evaluation.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We design a research QA benchmark with multi-document gold answers.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Answerability labels mark questions that lack sufficient evidence in the corpus.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Inter-annotator agreement exposes noise in graded relevance labels.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Leakage controls prevent test papers from overlapping model pretraining sets.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Automated entailment scores approximate faithfulness without full human review.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We analyze metric sensitivity across factoid versus synthesis question types.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Ablation studies isolate retriever versus generator contributions to end quality.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Latency and cost are reported alongside accuracy for practical system comparison.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Bootstrap confidence intervals quantify uncertainty on small evaluation sets.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Error analysis taxonomies categorize hallucination, miss, and ranking failures.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Held-out venues test generalization of scientific search evaluation suites.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We compare automated judges against expert raters on citation accuracy.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Diversity-aware metrics penalize redundant near-duplicate retrieved papers.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Calibration plots show whether model confidence tracks true relevance.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Pairwise preference evaluation ranks system outputs without absolute scores.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We release judgment guidelines for multi-hop research questions.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Negative cases with insufficient evidence stress-test abstention behavior.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Statistical significance tests accompany leaderboard-style retrieval comparisons.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Online A/B metrics complement offline nDCG for production search quality.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We measure citation hallucination rates under weak versus strong evidence.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Robustness evaluation injects OCR noise into PDF-derived passages.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Cross-domain transfer tests evaluate models trained on one corpus elsewhere.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Human-in-the-loop scoring rubrics cover clarity, grounding, and completeness.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We track regression suites so embedding updates do not silently hurt recall.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We publish a leaderboard with hidden test queries for scientific RAG systems.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Stratified sampling ensures rare topics appear in the evaluation slice.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Side-by-side human preference studies compare two research assistants.",
+    "label": "evaluation"
+  },
+  {
+    "text": "We track abstention accuracy when models correctly refuse unanswerable questions.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Jackknife resampling estimates variance of nDCG on small judgment pools.",
+    "label": "evaluation"
+  },
+  {
+    "text": "Convolutional networks extract hierarchical visual features from image patches.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Vision transformers split images into tokens and apply self-attention globally.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We pretrain a ViT with masked image modeling on large unlabeled photo sets.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Object detection frameworks localize and classify multiple instances per frame.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Semantic segmentation assigns a class label to every pixel in a scene.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Contrastive image-text models align visual encoders with language embeddings.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Data augmentation with crops, flips, and color jitter improves generalization.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We study few-shot recognition when labeled images are scarce.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Optical flow estimates dense motion between consecutive video frames.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "3D reconstruction from multi-view images recovers scene geometry.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Diffusion models generate high-fidelity images by iterative denoising.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We benchmark ImageNet classification accuracy under distribution shift.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Depth estimation from monocular images supports robotics navigation.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Pose estimation tracks human keypoints for action recognition pipelines.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Self-supervised visual pretraining reduces reliance on manual labels.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We compare CNN backbones against transformers for medical image diagnosis.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Instance segmentation separates overlapping objects of the same category.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Video action recognition models temporal dynamics across frame sequences.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Neural radiance fields synthesize novel views of 3D scenes.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We evaluate robustness of classifiers to adversarial pixel perturbations.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Feature pyramid networks fuse multi-scale maps for small-object detection.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "CLIP-style encoders enable zero-shot classification via text prompts.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We compress vision models with pruning and quantization for edge devices.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Domain adaptation transfers detectors from synthetic to real camera data.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Attention maps visualize which image regions drive classification decisions.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Multi-modal fusion combines RGB and depth streams for scene understanding.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We train a U-Net for biomedical cell segmentation on microscopy slides.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Super-resolution networks reconstruct high-res images from low-res inputs.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Tracking algorithms maintain object identities across long video sequences.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We measure mAP and IoU as primary metrics for detection and segmentation.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We train a Siamese network for fine-grained bird species identification.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Panoptic segmentation unifies instance and semantic labeling in one output.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Event cameras provide high-temporal-resolution input for motion estimation.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "We distill a large vision teacher into a mobile-friendly student backbone.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Occlusion-aware detectors improve recall for partially hidden pedestrians.",
+    "label": "computer_vision"
+  },
+  {
+    "text": "Named entity recognition tags people, organizations, and locations in text.",
+    "label": "nlp"
+  },
+  {
+    "text": "Dependency parsing recovers syntactic relations between words in a sentence.",
+    "label": "nlp"
+  },
+  {
+    "text": "We fine-tune a sequence labeler for biomedical named entity recognition.",
+    "label": "nlp"
+  },
+  {
+    "text": "Machine translation systems map sentences from a source to a target language.",
+    "label": "nlp"
+  },
+  {
+    "text": "Coreference resolution links mentions that refer to the same real-world entity.",
+    "label": "nlp"
+  },
+  {
+    "text": "Part-of-speech tagging assigns grammatical categories to each token.",
+    "label": "nlp"
+  },
+  {
+    "text": "We study morphological analyzers for richly inflected languages.",
+    "label": "nlp"
+  },
+  {
+    "text": "Sentiment analysis classifies reviews as positive, negative, or neutral.",
+    "label": "nlp"
+  },
+  {
+    "text": "Text summarization models produce abstractive or extractive condensations.",
+    "label": "nlp"
+  },
+  {
+    "text": "Question answering over passages selects answer spans from context.",
+    "label": "nlp"
+  },
+  {
+    "text": "We build a tokenizer vocabulary suited to code-mixed social media text.",
+    "label": "nlp"
+  },
+  {
+    "text": "Word sense disambiguation picks the correct meaning of ambiguous terms.",
+    "label": "nlp"
+  },
+  {
+    "text": "Constituency parsers produce hierarchical phrase-structure trees.",
+    "label": "nlp"
+  },
+  {
+    "text": "Dialogue state tracking maintains slot values across multi-turn conversations.",
+    "label": "nlp"
+  },
+  {
+    "text": "We evaluate BLEU and COMET for neural machine translation quality.",
+    "label": "nlp"
+  },
+  {
+    "text": "Relation extraction identifies semantic links between entity pairs in text.",
+    "label": "nlp"
+  },
+  {
+    "text": "Language identification routes documents to the correct monolingual pipeline.",
+    "label": "nlp"
+  },
+  {
+    "text": "Spell correction models fix typos using contextual language model scores.",
+    "label": "nlp"
+  },
+  {
+    "text": "We compare CRF sequence models against transformer token classifiers.",
+    "label": "nlp"
+  },
+  {
+    "text": "Paraphrase detection decides whether two sentences convey the same meaning.",
+    "label": "nlp"
+  },
+  {
+    "text": "Discourse parsing models rhetorical structure across paragraph boundaries.",
+    "label": "nlp"
+  },
+  {
+    "text": "Low-resource NLP techniques transfer from high-resource languages via adapters.",
+    "label": "nlp"
+  },
+  {
+    "text": "We annotate a corpus for event extraction with temporal arguments.",
+    "label": "nlp"
+  },
+  {
+    "text": "Grammar error correction rewrites learner essays into fluent English.",
+    "label": "nlp"
+  },
+  {
+    "text": "Topic modeling discovers latent themes in large unlabeled document collections.",
+    "label": "nlp"
+  },
+  {
+    "text": "We measure F1 for NER and exact-match accuracy for extractive QA.",
+    "label": "nlp"
+  },
+  {
+    "text": "Multilingual models share subword vocabularies across dozens of languages.",
+    "label": "nlp"
+  },
+  {
+    "text": "Lexical semantic resources like WordNet support classic NLP pipelines.",
+    "label": "nlp"
+  },
+  {
+    "text": "We study gender bias in coreference systems on occupational stereotypes.",
+    "label": "nlp"
+  },
+  {
+    "text": "Open-domain chat models generate responses but may lack factual grounding.",
+    "label": "nlp"
+  },
+  {
+    "text": "We release a parallel corpus for low-resource neural machine translation.",
+    "label": "nlp"
+  },
+  {
+    "text": "Aspect-based sentiment analysis attributes polarity to specific product features.",
+    "label": "nlp"
+  },
+  {
+    "text": "Unsupervised word alignment links tokens across bilingual sentence pairs.",
+    "label": "nlp"
+  },
+  {
+    "text": "We detect propaganda techniques in political news with multi-label classifiers.",
+    "label": "nlp"
+  },
+  {
+    "text": "Keyphrase extraction surfaces important phrases for document indexing.",
+    "label": "nlp"
+  }
+]

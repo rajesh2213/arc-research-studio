@@ -1,0 +1,21 @@
+# Frozen environment for reproducing the recorded RAGAS 0.2.6 smoke result
+# (experiments/evaluation/ragas_isolated_smoke.py, evaluate_dataset mode).
+# It is not the package dependency definition: RAGAS 0.4 installs with the
+# core package through pip install -e ".[ragas]".
+# Do not install into the main ARC environment; langchain-core 0.2 conflicts
+# with the core langchain-core 1.x requirement.
+#
+# Create:
+#   python -m venv .venv-ragas
+#   .venv-ragas\Scripts\python.exe -m pip install -r requirements-ragas.txt
+#
+ragas==0.2.6
+langchain-core==0.2.43
+langchain-openai==0.1.25
+langchain-community==0.2.17
+openai>=1.40.0,<2
+tiktoken>=0.7.0
+numpy>=1.24
+datasets>=2.19.0
+pydantic>=2.0
+nest-asyncio>=1.6.0

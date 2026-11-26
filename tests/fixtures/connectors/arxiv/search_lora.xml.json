@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "match_contains": "export.arxiv.org/api/query",
+  "match_url": "http://export.arxiv.org/api/query",
+  "url": "http://export.arxiv.org/api/query",
+  "status": 200,
+  "headers": {"Content-Type": "application/atom+xml; charset=utf-8"},
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\">\n  <title>ArXiv Query: LoRA</title>\n  <entry>\n    <id>http://arxiv.org/abs/2106.09685v2</id>\n    <updated>2021-10-01T00:00:00Z</updated>\n    <published>2021-06-17T00:00:00Z</published>\n    <title>LoRA: Low-Rank Adaptation of Large Language Models</title>\n    <summary>We propose Low-Rank Adaptation (LoRA), which freezes the pre-trained model weights and injects trainable rank decomposition matrices.</summary>\n    <author><name>Edward J. Hu</name></author>\n    <author><name>Yelong Shen</name></author>\n    <arxiv:doi>10.48550/arXiv.2106.09685</arxiv:doi>\n    <link href=\"https://arxiv.org/abs/2106.09685\" rel=\"alternate\" type=\"text/html\"/>\n    <link title=\"pdf\" href=\"https://arxiv.org/pdf/2106.09685\" rel=\"related\" type=\"application/pdf\"/>\n    <category term=\"cs.CL\" scheme=\"http://arxiv.org/schemas/atom\"/>\n  </entry>\n  <entry>\n    <id>http://arxiv.org/abs/2305.14314v1</id>\n    <updated>2023-05-23T00:00:00Z</updated>\n    <published>2023-05-23T00:00:00Z</published>\n    <title>QLoRA: Efficient Finetuning of Quantized LLMs</title>\n    <summary>We present QLoRA, an efficient finetuning approach that reduces memory usage.</summary>\n    <author><name>Tim Dettmers</name></author>\n    <link href=\"https://arxiv.org/abs/2305.14314\" rel=\"alternate\" type=\"text/html\"/>\n    <link title=\"pdf\" href=\"https://arxiv.org/pdf/2305.14314\" rel=\"related\" type=\"application/pdf\"/>\n    <category term=\"cs.LG\" scheme=\"http://arxiv.org/schemas/atom\"/>\n  </entry>\n</feed>\n"
+}
